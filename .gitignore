@@ -1,17 +1,7 @@
-# PDK、标准单元库及其分发包
-tsmc180*/
-*tsmc18*
-*[Tt][Ss][Mm][Cc]18*
-*pdk*
-*[Pp][Dd][Kk]*
-*.tar
-*.tgz
-*.gz
-*.zip
 cds.lib
 ppt/
 
-# Cadence 会话与 Spectre 波形
+# Cadence 会话、编辑备份与 Spectre 波形
 *.cdslck
 *.cdslck.*
 *.lck
@@ -19,6 +9,9 @@ CDS.log*
 panic.log
 .cadence/
 *.log
+*.oa-
+*~
+cadence/**/maestro/results/
 simulation/
 psf/
 *.psf/
@@ -26,6 +19,7 @@ psf/
 *.wdb
 *.dc
 *.tran*
+!*.tran.csv
 *.ac
 
 # Calibre 数据库及临时验证结果
@@ -49,3 +43,16 @@ Thumbs.db
 *.out
 *.fls
 *.fdb_latexmk
+
+# PDK、标准单元库及其分发包（安全红线）
+# 本段必须留在文件末尾：Git 以最后匹配的规则为准，前面的 ! 放行规则不能覆盖这里。
+# 路径或文件名含 pdk、tsmc18 字样的文件会被静默忽略，团队文件命名须避开这些字样。
+tsmc180*/
+*tsmc18*
+*[Tt][Ss][Mm][Cc]18*
+*pdk*
+*[Pp][Dd][Kk]*
+*.tar
+*.tgz
+*.gz
+*.zip
