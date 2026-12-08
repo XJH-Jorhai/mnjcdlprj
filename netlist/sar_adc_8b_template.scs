@@ -1,0 +1,188 @@
+// 8-bit fully differential monotonic SAR ADC -- Spectre include library.
+// No sources at file scope. Instantiate sar_adc_8b_top in a PDK testbench.
+// PDK mapping: include the TSMC 180 nm 1.8 V model library/corner in the bench.
+// Verify nmos2v, pmos2v, D G S B order and width convention against that PDK.
+// Capacitors use Spectre's capacitor primitive in farads; map to the PDK mimcap
+// with equivalent area/multiplicity and physical plate order during capture.
+// MOS instance order everywhere: (drain gate source bulk).
+simulator lang=spectre
+parameters lch=180n cu_sar=20f cb_sar=750f
+
+// Standard cells. vdd is the positive rail; vss is the local return.
+subckt inv (a y vdd vss)
+parameters wn=0.6u wp=1.5u
+Mn (y a vss vss) nmos2v w=wn l=lch
+Mp (y a vdd vdd) pmos2v w=wp l=lch
+ends inv
+
+subckt nand2 (a b y vdd vss)
+MnA (y a ns vss) nmos2v w=1.2u l=lch
+MnB (ns b vss vss) nmos2v w=1.2u l=lch
+MpA (y a vdd vdd) pmos2v w=1.5u l=lch
+MpB (y b vdd vdd) pmos2v w=1.5u l=lch
+ends nand2
+
+subckt nor2 (a b y vdd vss)
+MnA (y a vss vss) nmos2v w=0.6u l=lch
+MnB (y b vss vss) nmos2v w=0.6u l=lch
+MpA (ps a vdd vdd) pmos2v w=3u l=lch
+MpB (y b ps vdd) pmos2v w=3u l=lch
+ends nor2
+
+// Bilateral transmission gate. en=1 and en_b=0 close the switch.
+subckt tg (a b en en_b vdd vss)
+Mn (b en a vss) nmos2v w=0.6u l=lch
+Mp (b en_b a vdd) pmos2v w=1.5u l=lch
+ends tg
+
+// Positive-edge master/slave DFF. arst and aset are active high and
+// mutually exclusive. Asynchronous controls act on BOTH storage loops.
+subckt dff_rst (d clk arst aset q vdd vss)
+XIck (clk clkb vdd vss) inv
+XIr (arst rb vdd vss) inv
+XIs (aset sb vdd vss) inv
+XMpass (d mx clkb clk vdd vss) tg
+XMfeedback (mq mx clk clkb vdd vss) tg
+XMr (mx rb mb vdd vss) nand2
+XMs (mb sb mq vdd vss) nand2
+XSpass (mq sx clk clkb vdd vss) tg
+XSfeedback (q sx clkb clk vdd vss) tg
+XSr (sx rb qb vdd vss) nand2
+XSs (qb sb q vdd vss) nand2
+ends dff_rst
+
+// Enable selects incoming data during the entire low-clock master phase.
+subckt dff_en (d en clk arst q vdd vss)
+XIen (en en_b vdd vss) inv
+Xwrite (d selected en en_b vdd vss) tg
+Xhold (q selected en_b en vdd vss) tg
+Xff (selected clk arst vss q vdd vss) dff_rst
+ends dff_en
+
+// eval=0 precharges four nodes; eval=1 regenerates. For vip>vin,
+// left internal node xp falls first, set_b falls, and outp is latched high.
+// m represents parallel 2-um fingers with the indicated TOTAL report width.
+// Convert to nf and the correct total/per-finger w convention in the PDK cell.
+subckt strong_arm_comp (vip vin eval outp outn vdd vss)
+Mtail (tail eval vss vss) nmos2v w=2u l=lch m=2
+M1 (xp vip tail vss) nmos2v w=2u l=lch m=4
+M2 (xn vin tail vss) nmos2v w=2u l=lch m=4
+M3 (set_b reset_b xp vss) nmos2v w=2u l=lch m=2
+M4 (reset_b set_b xn vss) nmos2v w=2u l=lch m=2
+M5 (set_b reset_b vdd vdd) pmos2v w=2u l=lch m=2
+M6 (reset_b set_b vdd vdd) pmos2v w=2u l=lch m=2
+M7 (xp eval vdd vdd) pmos2v w=2u l=lch
+M8 (xn eval vdd vdd) pmos2v w=2u l=lch
+M9 (set_b eval vdd vdd) pmos2v w=2u l=lch
+M10 (reset_b eval vdd vdd) pmos2v w=2u l=lch
+Xset (set_b outn outp vdd vss) nand2
+Xreset (reset_b outp outn vdd vss) nand2
+ends strong_arm_comp
+
+// smp=0: discharge vg and low plate, charge Cboot from vdd through T3.
+// smp=1: Mselect kickstarts link_ctl toward low_plate, turning Mlink on; once
+// vg rises to boost, Mtrack_link keeps link_ctl tied to low_plate (=vi) across
+// the full 0..vdd input range so Mlink never exceeds Vsg=vdd (1.8 V).
+// T3's isolated N-well is tied to boost, the highest local potential.
+// Check startup, body effect and all terminal stresses with actual PDK devices.
+subckt bootstrapped_sw (vi vo smp vdd vss)
+XIphase (smp hold vdd vss) inv wn=1u wp=2u
+Cboot (boost low_plate) capacitor c=cb_sar
+MT3 (boost vg vdd boost) pmos2v w=2u l=lch
+Mbottom0 (low_plate hold vss vss) nmos2v w=2u l=lch
+MbottomIn (low_plate vg vi vss) nmos2v w=2u l=lch
+Mlink (vg link_ctl boost boost) pmos2v w=2u l=lch
+Mkeeper (link_ctl vg boost boost) pmos2v w=1u l=lch
+Mselect (link_ctl smp low_plate vss) nmos2v w=2u l=lch
+Mtrack_link (link_ctl vg low_plate vss) nmos2v w=2u l=lch
+Mshield (vg vdd vg_dis vss) nmos2v w=2u l=lch
+Mdischarge (vg_dis hold vss vss) nmos2v w=2u l=lch
+MT12 (vo vg vi vss) nmos2v w=10u l=lch
+ends bootstrapped_sw
+
+// Single 128-Cu array. s6 controls 64Cu (decision D7), s0 controls
+// 1Cu (D1). A low control drives the bottom plate to vref, high to vss.
+// The unswitched termination stays at vref. vref=vdd=1.8 V by design.
+subckt cdac_8b_single (top s6 s5 s4 s3 s2 s1 s0 vref vss)
+Xdrv6 (s6 bp6 vref vss) inv wn=8u wp=16u
+Cbit6 (top bp6) capacitor c=64*cu_sar
+Xdrv5 (s5 bp5 vref vss) inv wn=4u wp=8u
+Cbit5 (top bp5) capacitor c=32*cu_sar
+Xdrv4 (s4 bp4 vref vss) inv wn=2u wp=4u
+Cbit4 (top bp4) capacitor c=16*cu_sar
+Xdrv3 (s3 bp3 vref vss) inv wn=1u wp=2u
+Cbit3 (top bp3) capacitor c=8*cu_sar
+Xdrv2 (s2 bp2 vref vss) inv wn=0.6u wp=1.5u
+Cbit2 (top bp2) capacitor c=4*cu_sar
+Xdrv1 (s1 bp1 vref vss) inv wn=0.6u wp=1.5u
+Cbit1 (top bp1) capacitor c=2*cu_sar
+Xdrv0 (s0 bp0 vref vss) inv wn=0.6u wp=1.5u
+Cbit0 (top bp0) capacitor c=1*cu_sar
+Cterm (top vref) capacitor c=cu_sar
+ends cdac_8b_single
+
+// Ring phases q0,q1 track; q2..q9 resolve D7..D0. Assert rst (active high)
+// before conversion; release away from the rising edge. Only q0 is preset.
+// State changes on rising clk; evaluation occupies the LOW clock half of
+// q2..q9. The next rising edge captures the settled SR result and changes
+// the bottom plate. smp is registered to avoid a glitch between q0 and q1.
+// Positive decisions set sp, negative decisions set sn. A switched plate
+// remains low until q1 (second track cycle) or rst clears XP/XN via cdac_rst.
+// Clearing on q1 instead of smp eliminates any hold-time race at the q9 -> q0
+// rising edge when Xword7..1 sample sp6..sp0, while still providing a full
+// 100-ns CDAC bottom-plate reset and top-plate tracking window before q2.
+// Parallel output bank updates together at the q9 -> q0 edge, then holds
+// the completed conversion during the entire next frame.
+subckt sar_logic_8b_sync (clk rst outp outn smp eval sp6 sp5 sp4 sp3 sp2 sp1 sp0 sn6 sn5 sn4 sn3 sn2 sn1 sn0 d7 d6 d5 d4 d3 d2 d1 d0 vdd vss)
+Xphase0 (q9 clk vss rst q0 vdd vss) dff_rst
+Xphase1 (q0 clk rst vss q1 vdd vss) dff_rst
+Xphase2 (q1 clk rst vss q2 vdd vss) dff_rst
+Xphase3 (q2 clk rst vss q3 vdd vss) dff_rst
+Xphase4 (q3 clk rst vss q4 vdd vss) dff_rst
+Xphase5 (q4 clk rst vss q5 vdd vss) dff_rst
+Xphase6 (q5 clk rst vss q6 vdd vss) dff_rst
+Xphase7 (q6 clk rst vss q7 vdd vss) dff_rst
+Xphase8 (q7 clk rst vss q8 vdd vss) dff_rst
+Xphase9 (q8 clk rst vss q9 vdd vss) dff_rst
+XtrackNor (q9 q0 track_next_b vdd vss) nor2
+XtrackInv (track_next_b track_next vdd vss) inv
+Xtrack (track_next clk vss rst smp vdd vss) dff_rst
+XcdacRstNor (q1 rst cdac_rst_b vdd vss) nor2
+XcdacRstInv (cdac_rst_b cdac_rst vdd vss) inv
+Xeval (smp clk eval vdd vss) nor2
+XP6 (outp q2 clk cdac_rst sp6 vdd vss) dff_en
+XN6 (outn q2 clk cdac_rst sn6 vdd vss) dff_en
+XP5 (outp q3 clk cdac_rst sp5 vdd vss) dff_en
+XN5 (outn q3 clk cdac_rst sn5 vdd vss) dff_en
+XP4 (outp q4 clk cdac_rst sp4 vdd vss) dff_en
+XN4 (outn q4 clk cdac_rst sn4 vdd vss) dff_en
+XP3 (outp q5 clk cdac_rst sp3 vdd vss) dff_en
+XN3 (outn q5 clk cdac_rst sn3 vdd vss) dff_en
+XP2 (outp q6 clk cdac_rst sp2 vdd vss) dff_en
+XN2 (outn q6 clk cdac_rst sn2 vdd vss) dff_en
+XP1 (outp q7 clk cdac_rst sp1 vdd vss) dff_en
+XN1 (outn q7 clk cdac_rst sn1 vdd vss) dff_en
+XP0 (outp q8 clk cdac_rst sp0 vdd vss) dff_en
+XN0 (outn q8 clk cdac_rst sn0 vdd vss) dff_en
+Xword7 (sp6 q9 clk rst d7 vdd vss) dff_en
+Xword6 (sp5 q9 clk rst d6 vdd vss) dff_en
+Xword5 (sp4 q9 clk rst d5 vdd vss) dff_en
+Xword4 (sp3 q9 clk rst d4 vdd vss) dff_en
+Xword3 (sp2 q9 clk rst d3 vdd vss) dff_en
+Xword2 (sp1 q9 clk rst d2 vdd vss) dff_en
+Xword1 (sp0 q9 clk rst d1 vdd vss) dff_en
+Xword0 (outp q9 clk rst d0 vdd vss) dff_en
+ends sar_logic_8b_sync
+
+// Pins: differential input vip/vin, 10-MHz master clock, active-high reset,
+// held parallel outputs MSB first, supply, DAC reference, ground.
+// Example bench instance (drive all input/supply pins from the testbench):
+// Xadc (ip in clk rst d7 d6 d5 d4 d3 d2 d1 d0 vdd vdd 0) sar_adc_8b_top
+subckt sar_adc_8b_top (vip vin clk rst d7 d6 d5 d4 d3 d2 d1 d0 vdd vref vss)
+XsampleP (vip vtop_p smp vdd vss) bootstrapped_sw
+XsampleN (vin vtop_n smp vdd vss) bootstrapped_sw
+XdacP (vtop_p sp6 sp5 sp4 sp3 sp2 sp1 sp0 vref vss) cdac_8b_single
+XdacN (vtop_n sn6 sn5 sn4 sn3 sn2 sn1 sn0 vref vss) cdac_8b_single
+Xcomp (vtop_p vtop_n eval outp outn vdd vss) strong_arm_comp
+Xcontrol (clk rst outp outn smp eval sp6 sp5 sp4 sp3 sp2 sp1 sp0 sn6 sn5 sn4 sn3 sn2 sn1 sn0 d7 d6 d5 d4 d3 d2 d1 d0 vdd vss) sar_logic_8b_sync
+ends sar_adc_8b_top

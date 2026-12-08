@@ -1,0 +1,7 @@
+SOFTINCLUDE $CDSHOME/share/cdssetup/dfII/cds.lib
+# DEFINE tsmc18rf <替换为你的本地 TSMC180 PDK 路径>
+
+DEFINE lib_fe_a ./cadence/lib_fe_a
+DEFINE lib_comp_b ./cadence/lib_comp_b
+DEFINE lib_logic_c ./cadence/lib_logic_c
+DEFINE lib_top ./cadence/lib_top

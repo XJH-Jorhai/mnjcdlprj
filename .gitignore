@@ -1,0 +1,51 @@
+# PDK、标准单元库及其分发包
+tsmc180*/
+*tsmc18*
+*[Tt][Ss][Mm][Cc]18*
+*pdk*
+*[Pp][Dd][Kk]*
+*.tar
+*.tgz
+*.gz
+*.zip
+cds.lib
+ppt/
+
+# Cadence 会话与 Spectre 波形
+*.cdslck
+*.cdslck.*
+*.lck
+CDS.log*
+panic.log
+.cadence/
+*.log
+simulation/
+psf/
+*.psf/
+*.raw
+*.wdb
+*.dc
+*.tran*
+*.ac
+
+# Calibre 数据库及临时验证结果
+svdb/
+*.calibre.db
+*.drc.results
+*.lvs.report
+*.pex.netlist*
+lvs.rep*
+/sim/outputs/demo/
+/sim/outputs/tsmc180_nmos_dc/
+
+# Python、LaTeX 与系统文件
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
+*.aux
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
