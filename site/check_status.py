@@ -8,6 +8,7 @@
 仅使用 Python 标准库。
 """
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -134,6 +135,27 @@ def main():
             warn(f"{where}.role = {g['role']!r} 不在 modules 中")
         if g.get("image"):
             check_path(g["image"], where)
+
+    netlist = project.get("netlist")
+    if netlist:
+        check_path(netlist, "project.netlist")
+        if (ROOT / netlist).exists():
+            ports = {}
+            for line in (ROOT / netlist).read_text(encoding="utf-8").splitlines():
+                m = re.match(r"\s*subckt\s+(\w+)\s*\(([^)]*)\)", line.split("//")[0])
+                if m:
+                    ports[m.group(1)] = m.group(2).split()
+            for m in data.get("modules", []):
+                for entry in m.get("subckts", []):
+                    for part in entry.split("·"):
+                        k = re.match(r"\s*(\w+)\s*\(([^)]*)\)", part)
+                        if not k or ".." in k.group(2):
+                            continue
+                        name, got = k.group(1), k.group(2).split()
+                        if name not in ports:
+                            warn(f"modules[{m.get('id')}].subckts: 网表中没有子电路 {name}")
+                        elif got != ports[name]:
+                            err(f"modules[{m.get('id')}].subckts: {name} 端口顺序与网表不一致 → 网表为 ({' '.join(ports[name])})")
 
     doc_ids = set()
     for d in data.get("documents", []):

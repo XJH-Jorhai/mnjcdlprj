@@ -8,9 +8,11 @@
 site/
 ├── index.html              看板首页
 ├── docs.html               文档中心（在线阅读仓库里的 Markdown 文档）
+├── netlist.html            网表浏览器（解析 Spectre 网表）
 ├── assets/css/style.css    样式（浅色 / 深色主题）
 ├── assets/js/app.js        看板渲染逻辑（读取 JSON）
 ├── assets/js/docs.js       文档中心渲染逻辑
+├── assets/js/netlist.js    Spectre 网表解析与渲染
 ├── assets/vendor/          随仓库打包的 marked（Markdown）与 KaTeX（公式），不依赖外部 CDN
 ├── data/project_status.json  ← 唯一需要维护的文件
 └── check_status.py         JSON 校验脚本
@@ -27,6 +29,17 @@ site/
 ```
 
 文档里的相对链接会自动处理：指向其他已收录文档的链接在站内打开，图片和 `sim/`、`netlist/` 下的文件直接从网站读取，其余路径跳转到 GitHub。
+
+## 网表浏览器
+
+`netlist.html` 打开时读取 `project.netlist`（默认 `netlist/sar_adc_8b_template.scs`）并实时解析，网表文件本身就是唯一来源：
+
+- 自顶向下的层级树，每个子电路的展开 MOS 管数；
+- 每个子电路的端口顺序、默认参数、网表中的设计注释、MOS 管 D/G/S/B 与 W/L/m 表、电容表、子电路例化的端口映射，参数表达式（如 `64*cu_sar`）自动求值；
+- 点击任意节点名，高亮它在该子电路中的全部连接，方便照着网表画原理图；
+- 一致性检查：例化端口数、未定义主体、单连接节点 / 未用端口，以及 JSON 里 `modules[].subckts` 记录的端口顺序是否与网表一致。
+
+看板首页模块详情里的子电路条目会直接跳到对应的网表卡片。网表改了端口但 JSON 没同步时，`check_status.py` 会报错，阻止部署。
 
 ## 本地预览
 
@@ -89,6 +102,7 @@ python3 site/check_status.py
 | `galleryTabs`、`gallery` | 图库分组与条目 |
 | `resources` | 文档与文献入口 |
 | `documents` | 文档中心收录的 Markdown 列表。`project.reportPdf` 是侧栏里的 PDF 下载入口 |
+| `project.netlist` | 网表浏览器读取的 Spectre 网表路径 |
 
 ## 与行为级数据的联动
 
