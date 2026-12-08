@@ -1,0 +1,14 @@
+# 文本文件统一以 LF 入库；Cadence 与 Spectre 在 Linux 下读取的源文件检出时也保持 LF
+* text=auto
+*.scs text eol=lf
+*.va text eol=lf
+*.py text eol=lf
+cds.lib.template text eol=lf
+
+# Cadence OpenAccess 数据库与报告素材：不做文本 diff，不尝试自动合并
+*.oa binary
+*.dm binary
+*.png binary
+*.jpg binary
+*.pdf binary
+*.pptx binary
