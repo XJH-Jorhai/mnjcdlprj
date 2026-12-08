@@ -1,5 +1,6 @@
 cds.lib
 ppt/
+clouddisk/
 
 # Cadence 会话、编辑备份与 Spectre 波形
 *.cdslck
