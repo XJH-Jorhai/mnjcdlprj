@@ -100,6 +100,7 @@
   function tree(p) { return repoUrl() ? repoUrl() + '/tree/' + (D.project.defaultBranch || 'main') + '/' + p : asset(p); }
   // 仓库内 Markdown 若已列入 documents，则在站内文档中心打开
   function docHref(p) {
+    if (p && p === D.project.netlist) return 'netlist.html';
     var d = (D.documents || []).filter(function (x) { return x.path === p; })[0];
     return d ? 'docs.html?doc=' + encodeURIComponent(d.id) : null;
   }
@@ -539,7 +540,14 @@
       '</dl></div>' +
       '<div class="detail-body">' +
       '<h4>模块状态</h4>' + stepper +
-      ((m.subckts || []).length ? '<h4>网表子电路（端口顺序）</h4>' + m.subckts.map(function (c) { return '<code class="subckt">' + esc(c) + '</code>'; }).join('') : '') +
+      ((m.subckts || []).length ? '<h4>网表子电路（端口顺序）</h4>' + m.subckts.map(function (c) {
+        return c.split(/\s*·\s*/).map(function (part) {
+          var nm = /^(\w+)\s*\(/.exec(part);
+          return nm && D.project.netlist
+            ? '<a class="subckt" href="netlist.html#sub-' + esc(nm[1]) + '" title="在网表浏览器中查看 ' + esc(nm[1]) + '">' + esc(part) + '</a>'
+            : '<code class="subckt">' + esc(part) + '</code>';
+        }).join('');
+      }).join('') : '') +
       '<h4>相关工程决策</h4>' + decHtml +
       '</div></div>' +
       '<div class="detail-right detail-body">' +
@@ -1030,8 +1038,8 @@
           primary = r.url;
         } else if (reader) {
           primary = reader;
-          k = KIND.md;
-          links.push('<a href="' + esc(reader) + '">在线阅读</a>');
+          if (r.kind === 'md') k = KIND.md;
+          links.push('<a href="' + esc(reader) + '">' + (reader === 'netlist.html' ? '网表浏览器' : '在线阅读') + '</a>');
           links.push('<a href="' + esc(blob(r.path)) + '" target="_blank" rel="noopener">GitHub</a>');
         } else if (r.kind === 'pdf' || r.kind === 'data') {
           primary = asset(r.path);
