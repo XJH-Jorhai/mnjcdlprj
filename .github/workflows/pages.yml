@@ -1,0 +1,60 @@
+# 将 site/ 工程看板部署到 GitHub Pages。
+# 首次使用：仓库 Settings → Pages → Build and deployment → Source 选择 “GitHub Actions”。
+# 部署后访问 https://<owner>.github.io/<repo>/ （自动跳转到 /site/）。
+name: Deploy dashboard to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "sim/**"
+      - "docs/**"
+      - "netlist/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}site/
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate project_status.json
+        run: python3 site/check_status.py
+
+      # 看板用 ../sim/outputs、../docs 等相对路径引用仓库文件，因此保持仓库目录结构，
+      # 只打包看板会引用到的目录（不含 cadence/ 等工程库）。
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp -r site sim docs netlist _site/
+          rm -rf _site/sim/__pycache__
+          cat > _site/index.html <<'HTML'
+          <!DOCTYPE html>
+          <html lang="zh-CN"><head><meta charset="utf-8">
+          <meta http-equiv="refresh" content="0; url=site/">
+          <title>8-bit SAR ADC · 工程看板</title></head>
+          <body><a href="site/">进入工程看板 →</a></body></html>
+          HTML
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

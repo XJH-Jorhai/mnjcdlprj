@@ -15,6 +15,7 @@
 | [veriloga/](veriloga/) | 角色 A 编写的理想模块源文件交付位置 |
 | [netlist/](netlist/) | Spectre 子电路网表骨架，用于核对端口顺序 |
 | [cadence/](cadence/) | 三个模块库与一个按周交接的顶层集成库 |
+| [site/](site/) | 工程看板与成果展示页（GitHub Pages），只需维护 `site/data/project_status.json` |
 
 ## 三人分工与交接清单
 
