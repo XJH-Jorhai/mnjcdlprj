@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8-bit SAR ADC · 工程看板</title>
+  <meta name="description" content="TSMC 180nm 8-bit 1 MS/s 全差分单调开关 SAR ADC 团队工程看板与成果展示">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' rx='5' fill='%230d1b2e'/%3E%3Cpath d='M9 22h3v-4h3v-4h3v-4h3v-2h2' fill='none' stroke='%2353c556' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    // 主题在首帧前确定，避免闪烁
+    (function () {
+      try { var t = localStorage.getItem('sar-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="sr-only" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="返回顶部">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="7" fill="#0d1b2e"/>
+          <path d="M8 23h3.5v-4.5H15V14h3.5V9.5H22V8h2" fill="none" stroke="#53c556" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <span id="brand-name">SAR ADC 看板</span>
+      </a>
+      <nav class="nav" aria-label="页面导航">
+        <a href="#overview">指标演进</a>
+        <a href="#architecture">架构与接口</a>
+        <a href="#gallery">仿真与版图</a>
+        <a href="#progress">进度与决策</a>
+        <a href="#resources">文档与文献</a>
+        <a href="docs.html">文档中心</a>
+      </nav>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换深色 / 浅色主题" title="切换主题">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="icon-btn" id="repo-link" href="#" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <div id="top"></div>
+  <div id="app">
+    <div class="boot" id="boot">正在加载 <code>data/project_status.json</code> …</div>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片查看器">
+    <div class="lb-top">
+      <span class="lb-count mono" id="lb-count"></span>
+      <span class="lb-title" id="lb-title"></span>
+      <button class="lb-btn" type="button" id="lb-zoom" title="原始尺寸 / 适应窗口（Z）">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg><span>1:1</span>
+      </button>
+      <a class="lb-btn" id="lb-open" href="#" target="_blank" rel="noopener" title="新标签页打开原图">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
+      </a>
+      <button class="lb-btn" type="button" id="lb-close" title="关闭（Esc）" aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="lb-stage" id="lb-stage"><img id="lb-img" alt=""></div>
+    <div class="lb-caption" id="lb-caption"></div>
+    <button class="lb-btn lb-nav lb-prev" type="button" id="lb-prev" aria-label="上一张（←）">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
+    <button class="lb-btn lb-nav lb-next" type="button" id="lb-next" aria-label="下一张（→）">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+
+  <div class="chart-tip" id="chart-tip" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
