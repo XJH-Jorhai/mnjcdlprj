@@ -130,7 +130,7 @@ ends cdac_8b_single
 // remains low until q1 (second track cycle) or rst clears XP/XN via cdac_rst.
 // Clearing on q1 instead of smp eliminates any hold-time race at the q9 -> q0
 // rising edge when Xword7..1 sample sp6..sp0, while still providing a full
-// 100-ns CDAC bottom-plate reset and top-plate tracking window before q2.
+// 10-ns CDAC bottom-plate reset and top-plate tracking window before q2 (at 100 MHz).
 // Parallel output bank updates together at the q9 -> q0 edge, then holds
 // the completed conversion during the entire next frame.
 subckt sar_logic_8b_sync (clk rst outp outn smp eval sp6 sp5 sp4 sp3 sp2 sp1 sp0 sn6 sn5 sn4 sn3 sn2 sn1 sn0 d7 d6 d5 d4 d3 d2 d1 d0 vdd vss)
@@ -174,7 +174,7 @@ Xword1 (sp0 q9 clk rst d1 vdd vss) dff_en
 Xword0 (outp q9 clk rst d0 vdd vss) dff_en
 ends sar_logic_8b_sync
 
-// Pins: differential input vip/vin, 10-MHz master clock, active-high reset,
+// Pins: differential input vip/vin, 100-MHz master clock (10 MS/s), active-high reset,
 // held parallel outputs MSB first, supply, DAC reference, ground.
 // Example bench instance (drive all input/supply pins from the testbench):
 // Xadc (ip in clk rst d7 d6 d5 d4 d3 d2 d1 d0 vdd vdd 0) sar_adc_8b_top

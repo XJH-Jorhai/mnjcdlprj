@@ -19,7 +19,7 @@
 ## 二、 五大核心功能模块（信息架构）
 
 ### 模块 1：项目总览与“四阶段指标演进”面板（Showcase 核心）
-* **项目头信息**：芯片标题（TSMC 180nm 8-bit 1 MS/s 全差分单调开关 SAR ADC）、当前所处阶段徽章（如 `Week 1 · 行为级已完成 / 准备前仿`）、GitHub 仓库直达链接。
+* **项目头信息**：芯片标题（TSMC 180nm 8-bit 10 MS/s 全差分单调开关 SAR ADC，保底 5 MS/s）、当前所处阶段徽章（如 `Week 1 · 行为级已完成 / 准备前仿`）、GitHub 仓库直达链接。
 * **四阶段核心指标对比表**（Top-Down 评审核心亮点）：
   * 列：`理想行为级（Python）` | `非理想行为级（1%失配）` | `全晶体管前仿（Pre-Sim）` | `全芯片后仿（Post-Sim）` | `设计目标`
   * 行：`SNDR (dB)`、`SFDR (dB)`、`ENOB (bit)`、`Max |DNL| (LSB)`、`Max |INL| (LSB)`、`平均功耗 (μW)`、`Walden FoM (pJ/step)`
@@ -33,7 +33,7 @@
 * **点击模块展开详情面板**（省去每次翻 Markdown 文档的麻烦）：
   * 负责角色、独占 Cadence 库路径（`cadence/lib_*`）与 Git 分支名；
   * **冻结端口与极性表**（如 `eval = (~smp) & (~clk)`、`sp[6:0]=1` 切至 `vss`、`cdac_rst = q1 | rst`）；
-  * **硬性验收指标清单**（直接取自 `docs/TEAM_PLAN_AND_SPEC.md` 第三节，例如比较器在 $V_{cm}=0.45\text{ V}$ + SS 角下延时 $<5\text{ ns}$、自举开关 SFDR $\ge 65\text{ dB}$ 等）；
+  * **硬性验收指标清单**（直接取自 `docs/TEAM_PLAN_AND_SPEC.md` 第三节，例如比较器在 $V_{cm}=0.45\text{ V}$ + SS 角下延时 $<2.5\text{ ns}$、自举开关 SFDR $\ge 65\text{ dB}$ 等）；
   * 当前模块状态标签（`待启动` / `前仿中` / `前仿通过` / `版图LVS通过` / `PEX签核`）。
 
 ### 模块 3：分阶段仿真图表与版图画廊（Visual Showcase）
@@ -50,7 +50,7 @@
 ### 模块 4：4 周 Gate 里程碑与工程决策日志（Team Memory）
 * **4 周进度与 Gate 1–4 签核条**：直观显示当前处于第几周、哪些 Gate 已签核（Gate 1 行为与子模块前仿 $\rightarrow$ Gate 2 混合替换与前仿冻结 $\rightarrow$ Gate 3 顶层 DRC/LVS 与局部 PEX $\rightarrow$ Gate 4 全芯片后仿交付），并可按角色 A / B / C 筛选查看各自任务清单。
 * **工程决策与避坑日志（ADR / Engineering Log）**：按时间倒序记录全队已达成共识的关键技术决策，防止遗忘或重复踩坑。初始化预置 4 条真实记录：
-  1. **架构定型**：采用 8-bit 顶极板采样 + 单调开关策略（Liu 2010），单边电容减半至 $128 C_u$（$C_u=20\text{ fF}$），底极板直接用反相器驱动。
+  1. **架构与速度定型**：采用 8-bit 顶极板采样 + 单调开关策略（Liu 2010），单边电容减半至 $128 C_u$（$C_u=20\text{ fF}$），采样率升级为 $10\text{ MS/s}$（$f_{clk}=100\text{ MHz}$，保底 $5\text{ MS/s}$），兼顾高速亮点与版图可控性。
   2. **自举开关耐压加固**：在 `bootstrapped_sw` 中将 `Mselect` 源端改接 `low_plate` 并并联 `Mtrack_link`，确保 $0\sim 1.8\text{ V}$ 全摆幅下 `Mlink` 的 $V_{SG} \le 1.8\text{ V}$。
   3. **末拍锁存防冒险加固**：SAR 逻辑新增 `cdac_rst = q1 | rst` 在第 2 采样拍清零 CDAC 控制寄存器，彻底消除 `q9 → q0` 上升沿锁存输出字的保持时间竞争。
   4. **仓库防冲突隔离**：Cadence 拆分为 4 个独立 Library（`lib_fe_a / lib_comp_b / lib_logic_c / lib_top`），严格屏蔽本地 TSMC 180nm PDK 与 `.cdslck` 锁文件。
@@ -71,7 +71,7 @@
 ```json
 {
   "project": {
-    "name": "8-bit 1 MS/s Differential Monotonic SAR ADC",
+    "name": "8-bit 10 MS/s Differential Monotonic SAR ADC",
     "process": "TSMC 180nm CMOS (1.8 V)",
     "currentWeek": 1,
     "currentStage": "行为级建模完成 · 准备启动 Cadence 前仿",

@@ -1,4 +1,4 @@
-# 基于 TSMC 180nm CMOS 工艺的 8-bit 1 MS/s 全差分 SAR ADC 设计报告
+# 基于 TSMC 180nm CMOS 工艺的 8-bit 10 MS/s 全差分 SAR ADC 设计报告
 
 > **课程名称**：混合信号集成电路（Mixed-signal Integrated Circuits）  
 > **设计工具**：Cadence IC618（Virtuoso / ADE / Spectre / Calibre）  
@@ -9,7 +9,7 @@
 
 ## 一、 设计指标与工艺条件
 
-本设计面向低功耗、中等精度应用场景，采用 **TSMC 180nm CMOS** 工艺，设计一款 **8-bit、1 MS/s 全差分逐次逼近型模数转换器（SAR ADC）**。全电路不采用静态运算放大器，由栅压自举采样开关、二进制加权电容阵列（CDAC）、全动态比较器及全晶体管级同步 SAR 控制逻辑构成。
+本设计面向中高速低功耗应用场景，采用 **TSMC 180nm CMOS** 工艺，设计一款 **8-bit、10 MS/s 全差分逐次逼近型模数转换器（SAR ADC）**（后仿保底 5 MS/s）。全电路不采用静态运算放大器，由栅压自举采样开关、二进制加权电容阵列（CDAC）、全动态比较器及全晶体管级同步 SAR 控制逻辑构成。
 
 ### 1.1 系统设计规格与结果汇总表
 
@@ -19,13 +19,13 @@
 | 电源电压 $V_{DD}$ / 基准电压 $V_{ref}$ | $1.8\text{ V}$ | — | — | 复用 $V_{DD}$ 作基准电压 |
 | 输入共模电压 $V_{cm}$ | $0.9\text{ V}$ | — | — | 差分满摆幅 $\pm 1.8\text{ V}$ |
 | 分辨率（Resolution） | $8\text{ bit}$ | — | — | $1\text{ LSB} = 14.06\text{ mV}$（差分） |
-| 采样频率 $f_s$ | $1\text{ MS/s}$ | `[待填入]` | `[待填入]` | 外部主时钟 $f_{clk} = 10\text{ MHz}$ |
+| 采样频率 $f_s$ | $10\text{ MS/s}$（保底 $5\text{ MS/s}$） | `[待填入]` | `[待填入]` | 外部主时钟 $f_{clk} = 100\text{ MHz}$ |
 | 信噪失真比（SNDR） | $\ge 47.5\text{ dB}$ | `[待填入]` | `[待填入]` | 相干采样 FFT 测试 |
 | 无杂散动态范围（SFDR） | $\ge 55\text{ dB}$ | `[待填入]` | `[待填入]` | 近奈奎斯特频率输入 |
 | 有效位数（ENOB） | $\ge 7.6\text{ bit}$（前仿）<br>$\ge 7.2\text{ bit}$（后仿） | `[待填入]` | `[待填入]` | $\text{ENOB} = (\text{SNDR} - 1.76)/6.02$ |
 | 静态非线性（DNL / INL） | $< \pm 0.5 / \pm 1\text{ LSB}$ | `[待填入]` | `[待填入]` | 斜坡/直方图测试（选做） |
-| 平均功耗（Power） | $< 200\text{ }\mu\text{W}$ | `[待填入]` | `[待填入]` | 含模拟核心与数字控制逻辑 |
-| Walden 优值（$\text{FoM}_W$） | $< 1\text{ pJ/conv.-step}$ | `[待填入]` | `[待填入]` | $\text{FoM}_W = \frac{P}{f_s \cdot 2^{\text{ENOB}}}$ |
+| 平均功耗（Power） | $< 1.2\text{ mW}$ | `[待填入]` | `[待填入]` | 含模拟核心与 100 MHz 数字控制逻辑 |
+| Walden 优值（$\text{FoM}_W$） | $< 0.6\text{ pJ/conv.-step}$ | `[待填入]` | `[待填入]` | $\text{FoM}_W = \frac{P}{f_s \cdot 2^{\text{ENOB}}}$ |
 | 芯片核心面积（Core Area） | — | — | `[待填入]` | 单位：$\mu\text{m} \times \mu\text{m}$ |
 
 ### 1.2 关键指标与核心参数的理论推导依据
@@ -39,18 +39,18 @@
    $$\text{SQNR}_{ideal} = 6.02B + 1.76 = 6.02 \times 8 + 1.76 = 49.92\text{ dB}$$
    考虑实际电路中的热噪声、开关非线性及建立误差，前仿预留约 $0.4\text{ bit}$ 裕量，设定 $\text{ENOB} \ge 7.6\text{ bit}$，反推目标 $\text{SNDR} = 6.02 \times 7.6 + 1.76 \approx 47.5\text{ dB}$；为确保谐波失真不限制总 SNDR，设定 $\text{SFDR} \ge 55\text{ dB}$。后仿考虑真实版图走线寄生电容引起的增益衰减与微小非线性，设定 $\text{ENOB} \ge 7.2\text{ bit}$。
 
-3. **采样率与主时钟频率（$f_s = 1\text{ MS/s}, f_{clk} = 10\text{ MHz}$）**  
-   同步 8-bit SAR ADC 每次转换需 8 个时钟周期完成逐次逼近，并预留 2 个时钟周期用于前端采样建立，故单次转换共 10 个周期（$f_{clk} = 10 f_s$）。取 $f_s = 1\text{ MS/s}$ 时单周期为 $100\text{ ns}$，在 180nm 工艺下既能保证前/后仿均有充裕的建立时间裕量，又可使 64/128 点动态 FFT 瞬态仿真在较短时间内完成。
+3. **采样率与主时钟频率（$f_s = 10\text{ MS/s}, f_{clk} = 100\text{ MHz}$）**  
+   同步 8-bit SAR ADC 每次转换需 8 个时钟周期完成逐次逼近，并预留 2 个时钟周期用于前端采样建立，故单次转换共 10 个周期（$f_{clk} = 10 f_s$）。取 $f_s = 10\text{ MS/s}$ 时单周期为 $10\text{ ns}$（半周期 $5\text{ ns}$），既充分发挥 TSMC 180nm 工艺的高速潜力、使自举开关与高速比较器设计具有真实工程意义，又能使 64/128 点动态 FFT 瞬态仿真时长缩短至 $6.6\sim 13\text{ }\mu\text{s}$。
 
 4. **单位电容与采样开关尺寸约束（$kT/C$ 噪声与有限建立时间）**  
    * **热噪声下限**：要求采样热噪声功率小于量化噪声功率 $\frac{kT}{C_{tot}} \le \frac{\Delta^2}{12}$，即：
      $$C_{tot,min} = \frac{12 kT \cdot 2^{2B}}{V_{FS}^2} \approx 0.25\text{ fF}$$
      可见 8-bit 精度下热噪声远非瓶颈。综合 TSMC 180nm 工艺 MIM 电容的最小合法尺寸（约 $16\text{ fF}$）、电容匹配精度及抗版图走线寄生能力，选取单位电容 $C_u = 20\text{ fF}$，单边总电容 $C_{tot} = 128 C_u = 2.56\text{ pF}$。
-   * **建立时间与开关导通电阻**：采样时间 $T_{smp} = 200\text{ ns}$，按最坏情况建立误差 $< 0.5\text{ LSB}$ 要求时间常数个数 $N = \frac{T_{smp}}{\tau} > (B+1)\ln 2 \approx 6.2$。取工程裕量 $N \ge 10$，则要求 $\tau = R_{on} C_{tot} < 20\text{ ns}$，即 $R_{on} < 7.8\text{ k}\Omega$。为进一步压低跟踪非线性失真（$HD_3 \propto 2\pi f_{in} R_{on} C_{tot}$），主采样 NMOS 管取 $W/L = 10\text{ }\mu\text{m}/180\text{ nm}$（$V_{GS}=1.8\text{ V}$ 时 $R_{on} \approx 150\text{ }\Omega$），兼顾极高线性度与较低栅极寄生电容。
+   * **建立时间与开关导通电阻**：总采样窗 $T_{smp} = 20\text{ ns}$（`q1` 有效建立窗 $10\text{ ns}$），按最坏情况建立误差 $< 0.5\text{ LSB}$ 要求时间常数个数 $N = \frac{T_{track}}{\tau} > (B+1)\ln 2 \approx 6.2$。取工程裕量 $N \ge 10$，则要求 $\tau = R_{on} C_{tot} < 1.0\text{ ns}$，即 $R_{on} < 390\text{ }\Omega$。为在近奈奎斯特频率（$f_{in} \approx 4.5\text{ MHz}$）下压低跟踪非线性失真（$HD_3 \propto 2\pi f_{in} R_{on} C_{tot}$），主采样 NMOS 管取 $W/L = 10\sim 16\text{ }\mu\text{m}/180\text{ nm}$（$V_{GS}=1.8\text{ V}$ 时 $R_{on} \approx 100\sim 150\text{ }\Omega$），兼顾极高线性度与较低栅极寄生电容。
 
 5. **功耗与优值（Power & Walden FoM）**  
-   全电路无静态偏置运放，功耗主要由动态充放电功耗（$C V_{DD}^2 f$）构成，其中双边 CDAC 切换功耗约 $10\sim 15\text{ }\mu\text{W}$，动态比较器与 10 MHz 数字控制逻辑合计约 $40\sim 100\text{ }\mu\text{W}$，故将总功耗目标定为 $< 200\text{ }\mu\text{W}$。按典型值 $P \approx 150\text{ }\mu\text{W}$、$\text{ENOB} = 7.6\text{ bit}$ 估算：
-   $$\text{FoM}_W = \frac{P}{f_s \cdot 2^{\text{ENOB}}} \approx \frac{150\text{ }\mu\text{W}}{1\text{ MHz} \times 2^{7.6}} \approx 0.77\text{ pJ/conv.-step} < 1\text{ pJ/conv.-step}$$
+   全电路无静态偏置运放，功耗主要由动态充放电功耗（$C V_{DD}^2 f$）构成，其中双边 CDAC 切换功耗约 $100\sim 150\text{ }\mu\text{W}$，动态比较器与 100 MHz 数字控制逻辑合计约 $400\sim 800\text{ }\mu\text{W}$，故将总功耗目标定为 $< 1.2\text{ mW}$。按典型值 $P \approx 0.8\text{ mW}$、$\text{ENOB} = 7.6\text{ bit}$ 估算：
+   $$\text{FoM}_W = \frac{P}{f_s \cdot 2^{\text{ENOB}}} \approx \frac{0.8\text{ mW}}{10\text{ MHz} \times 2^{7.6}} \approx 0.41\text{ pJ/conv.-step} < 0.6\text{ pJ/conv.-step}$$
 
 ---
 
@@ -79,7 +79,7 @@
                                |  (CMOS Inverters) |                     |     SAR Logic      |
                                +-------------------+                     +--------------------+
                                                                                    ▲
-                                                                                   │ CLK (10 MHz)
+                                                                                   │ CLK (100 MHz)
                                                                                    ▼
                                                                              Dout[7:0] (8-bit)
 ```
@@ -91,7 +91,7 @@
 
 ### 2.2 同步工作时序设计（10 周期制）
 
-外部主时钟 $f_{clk} = 10\text{ MHz}$（周期 $T_{clk} = 100\text{ ns}$），每 **10 个时钟周期**完成一次完整采样与量化，对应有效采样率 $f_s = 1\text{ MS/s}$：
+外部主时钟 $f_{clk} = 100\text{ MHz}$（周期 $T_{clk} = 10\text{ ns}$），每 **10 个时钟周期**完成一次完整采样与量化，对应有效采样率 $f_s = 10\text{ MS/s}$：
 
 | 时钟节拍 | 阶段 | 采样开关（SMP） | 比较器动作 | CDAC 动作 | 输出码确定 |
 | :---: | :---: | :---: | :--- | :--- | :---: |
@@ -156,14 +156,14 @@
 | $M_1, M_2$ | NMOS | 差分输入对管 | $8\text{ }\mu\text{m}$ | $180\text{ nm}$ | 4 | 适当加大尺寸以抑制失调与热噪声 |
 | $M_3, M_4$ | NMOS | 交叉耦合锁存下拉管 | $4\text{ }\mu\text{m}$ | $180\text{ nm}$ | 2 | 减小寄生同时保证强正反馈 |
 | $M_5, M_6$ | PMOS | 交叉耦合锁存上拉管 | $4\text{ }\mu\text{m}$ | $180\text{ nm}$ | 2 | 与 $M_{3,4}$ 配合完成快速再生 |
-| $M_{7}\sim M_{10}$ | PMOS | 内部节点与输出复位管 | $2\text{ }\mu\text{m}$ | $180\text{ nm}$ | 1 | 在半周期（50 ns）内快速复位至 $V_{DD}$ |
+| $M_{7}\sim M_{10}$ | PMOS | 内部节点与输出复位管 | $2\text{ }\mu\text{m}$ | $180\text{ nm}$ | 1 | 在半周期（5 ns）内快速复位至 $V_{DD}$ |
 
 #### 3.1.3 前仿真验证方案与结果记录
-* **Testbench 设置**：$V_{DD} = 1.8\text{ V}$，$f_{clk} = 10\text{ MHz}$，固定 $V_{in} = 0.9\text{ V}$，分别施加 $V_{ip} = 0.9\text{ V} \pm 2\text{ mV}$（远小于 1 LSB）进行瞬态仿真（`tran`），并扫描输入共模电压 $V_{cm} \in [0.4\text{ V}, 1.3\text{ V}]$（单调开关策略下共模电压会随量化逐渐下降至约 $0.45\text{ V}$！需确保比较器在低共模下仍能正常高速翻转）。
+* **Testbench 设置**：$V_{DD} = 1.8\text{ V}$，$f_{clk} = 100\text{ MHz}$，固定 $V_{in} = 0.9\text{ V}$，分别施加 $V_{ip} = 0.9\text{ V} \pm 2\text{ mV}$（远小于 1 LSB）进行瞬态仿真（`tran`），并扫描输入共模电压 $V_{cm} \in [0.4\text{ V}, 1.3\text{ V}]$（单调开关策略下共模电压会随量化逐渐下降至约 $0.45\text{ V}$！需确保比较器在低共模与 SS 工艺角下仍能正常高速翻转）。
 * **实测结果记录**：
   * 原理图截图：`[待填入：Strong-ARM 比较器原理图]`
-  * $\Delta V_{in} = \pm 2\text{ mV}$ 时判决延时 $t_{delay}$：`[待填入，目标 < 2 ns]`
-  * 共模电压 $V_{cm} = 0.45\text{ V}$ 时判决延时：`[待填入，目标 < 5 ns]`
+  * $\Delta V_{in} = \pm 2\text{ mV}$ 时判决延时 $t_{delay}$：`[待填入，目标 < 1.0 ns]`
+  * 共模电压 $V_{cm} = 0.45\text{ V}$（SS 角）时判决延时：`[待填入，目标 < 2.5 ns]`
   * 单次比较平均功耗：`[待填入]`
   * 瞬态仿真波形截图：`[待填入：CLK、Vip/Vin、Outp/Outn、SR 输出波形]`
 
@@ -186,7 +186,7 @@
 | 辅助开关管 | NMOS/PMOS | 预充/隔离/泄放管 | $1\sim 2\text{ }\mu\text{m} / 180\text{ nm}$ | 兼顾速度与低寄生 |
 
 #### 3.2.3 前仿真验证方案与结果记录
-* **Testbench 设置**：输出接模拟负载电容 $C_L = 2.56\text{ pF}$；采样时钟 `SMP` 频率 $1\text{ MS/s}$（高电平脉宽 $200\text{ ns}$）；输入幅值 $0.8\text{ V}$（$1.6\text{ V}_{pp}$）、共模 $0.9\text{ V}$、频率 $f_{in} \approx 453.125\text{ kHz}$ 的正弦波。
+* **Testbench 设置**：输出接模拟负载电容 $C_L = 2.56\text{ pF}$；采样时钟 `SMP` 频率 $10\text{ MS/s}$（高电平脉宽 $20\text{ ns}$）；输入幅值 $0.8\text{ V}$（$1.6\text{ V}_{pp}$）、共模 $0.9\text{ V}$、频率 $f_{in} \approx 4.53\text{ MHz}$ 的正弦波。
 * **实测结果记录**：
   * 原理图截图：`[待填入：自举开关原理图]`
   * 栅源电压 $V_{GS}$ 波动范围：`[待填入，目标约 1.65~1.8 V]`
@@ -203,7 +203,7 @@
 3. **单边总电容**：$C_{tot} = (64 + 32 + 16 + 8 + 4 + 2 + 1 + 1) C_u = 128 C_u \approx 2.56\text{ pF}$。
 
 #### 3.3.2 底极板反相器驱动尺寸
-* 高位电容（$64C = 1.28\text{ pF}$、$32C = 0.64\text{ pF}$）采用按比例放大的 CMOS 反相器驱动（如 $64C$ 对应 $W_n = 8\text{ }\mu\text{m}, W_p = 16\text{ }\mu\text{m}$），确保 $100\text{ ns}$ 单拍内建立误差远小于 $0.5\text{ LSB}$；低位电容采用标准尺寸反相器。
+* 高位电容（$64C = 1.28\text{ pF}$、$32C = 0.64\text{ pF}$）采用按比例放大的 CMOS 反相器驱动（如 $64C$ 对应 $W_n = 8\text{ }\mu\text{m}, W_p = 16\text{ }\mu\text{m}$ 或更大），确保半周期（$5\text{ ns}$）内建立误差远小于 $0.5\text{ LSB}$；低位电容采用标准尺寸反相器。
 * 原理图与建立时间验证记录：`[待填入]`
 
 ---
@@ -233,11 +233,11 @@
 
 ### 4.2 动态 FFT 性能测试（相干采样配置）
 为避免频谱泄漏，采用**相干采样（Coherent Sampling）**条件 $f_{in} = \frac{M}{N} f_s$（$M$ 与 $N$ 互质）：
-* 采样率 $f_s = 1\text{ MS/s}$；
+* 采样率 $f_s = 10\text{ MS/s}$；
 * 采样点数 $N = 64$（或 $128$）；
 * 输入周期数 $M = 19$（或 $31$），对应输入信号频率：
-  * $N = 64, M = 19 \Rightarrow f_{in} = 296.875\text{ kHz}$（仿真总时长 $\ge 66\text{ }\mu\text{s}$）
-  * $N = 128, M = 31 \Rightarrow f_{in} = 242.1875\text{ kHz}$（仿真总时长 $\ge 130\text{ }\mu\text{s}$）
+  * $N = 64, M = 19 \Rightarrow f_{in} = 2.96875\text{ MHz}$（仿真总时长 $\ge 6.6\text{ }\mu\text{s}$）
+  * $N = 128, M = 31 \Rightarrow f_{in} = 2.421875\text{ MHz}$（仿真总时长 $\ge 13.0\text{ }\mu\text{s}$）
 * 导出每个周期末（Cycle 10）的 8-bit 数字输出码，使用 MATLAB / Python 进行加窗/相干 FFT 分析，计算 SNR、SNDR、SFDR、THD 与 ENOB。
 * 前仿 FFT 频谱图：`[待填入]`
 * 前仿动态指标与功耗汇总：`[待填入]`

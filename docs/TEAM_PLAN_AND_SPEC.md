@@ -1,6 +1,6 @@
-# 8-bit 1 MS/s SAR ADC 三人分工方案与子模块指标确定细则
+# 8-bit 10 MS/s SAR ADC 三人分工方案与子模块指标确定细则
 
-> **适用项目**：TSMC 180nm CMOS，8-bit 1 MS/s 全差分单调开关 SAR ADC（全定制前仿 + 版图 + PEX 后仿）  
+> **适用项目**：TSMC 180nm CMOS，8-bit 10 MS/s 全差分单调开关 SAR ADC（保底 5 MS/s，全定制前仿 + 版图 + PEX 后仿）  
 > **参考蓝图**：[SAR_ADC_Design_Report.md](SAR_ADC_Design_Report.md) · [sar_adc_8b_template.scs](../netlist/sar_adc_8b_template.scs)  
 > **设计方法学**：Top-Down（行为级反推指标 $\rightarrow$ Verilog-A 逐级混合替换 $\rightarrow$ 全晶体管前仿 $\rightarrow$ 局部优先 PEX $\rightarrow$ 全芯片后仿签核）
 
@@ -38,28 +38,28 @@
 | :--- | :--- | :--- | :--- |
 | `vip`, `vin` | 外部 $\rightarrow$ A | $0\sim 1.8\text{ V}$，$V_{cm}=0.9\text{ V}$ | 差分模拟输入，满摆幅 $3.6\text{ V}_{pp}$ |
 | `vtop_p`, `vtop_n` | A $\rightarrow$ B | 模拟电压（敏感高阻节点） | CDAC 顶极板，接比较器差分正/负输入 |
-| `clk` | 外部 $\rightarrow$ C | $10\text{ MHz}$ 方波（$0/1.8\text{ V}$） | 主时钟（周期 $100\text{ ns}$，50% 占空比） |
+| `clk` | 外部 $\rightarrow$ C | $100\text{ MHz}$ 方波（$0/1.8\text{ V}$） | 主时钟（周期 $10\text{ ns}$，50% 占空比） |
 | `rst` | 外部 $\rightarrow$ C | 高电平有效（Active High） | 异步复位，仅在仿真初始释放一次 |
-| `smp` | C $\rightarrow$ A | 高电平采样（`q0, q1` 拍为 `1`） | 持续 $200\text{ ns}$；`1 → 0` 下降沿为精确采样时刻 |
-| `eval` | C $\rightarrow$ B | `eval = (~smp) & (~clk)` | `eval=0` 复位预充（$50\text{ ns}$）；`eval=1` 比较判决（$50\text{ ns}$） |
+| `smp` | C $\rightarrow$ A | 高电平采样（`q0, q1` 拍为 `1`） | 持续 $20\text{ ns}$；`1 → 0` 下降沿为精确采样时刻 |
+| `eval` | C $\rightarrow$ B | `eval = (~smp) & (~clk)` | `eval=0` 复位预充（$5\text{ ns}$）；`eval=1` 比较判决（$5\text{ ns}$） |
 | `outp`, `outn` | B $\rightarrow$ C | 互补数字电平（$0/1.8\text{ V}$） | `vtop_p > vtop_n` 时 `outp=1, outn=0`；SR 锁存保持至下一拍 |
 | `sp[6:0]`, `sn[6:0]` | C $\rightarrow$ A（底极板驱动） | **`0` $\rightarrow$ 底极板接 `vref`**<br>**`1` $\rightarrow$ 底极板切至 `vss`** | `sp6/sn6` 控制 $64C$，…，`sp0/sn0` 控制 $1C$；在 `q1` 拍统一清零 |
-| `d[7:0]` | C $\rightarrow$ 外部 | $0/1.8\text{ V}$ 并行输出 | `q9 → q0` 上升沿统一更新并保持整帧（$1\text{ }\mu\text{s}$） |
+| `d[7:0]` | C $\rightarrow$ 外部 | $0/1.8\text{ V}$ 并行输出 | `q9 → q0` 上升沿统一更新并保持整帧（$100\text{ ns}$） |
 
 ---
 
 ## 三、 子模块指标确定细则（由行为级仿真定量反推）
 
-根据前阶段 Python 行为级仿真与非理想容差扫描结果（见 [行为级指标](../sim/outputs/metrics_summary.json)），系统总预算目标为：**前仿 $\text{ENOB} \ge 7.6\text{ bit}$（$\text{SNDR} \ge 47.5\text{ dB}$）、后仿 $\text{ENOB} \ge 7.2\text{ bit}$、总功耗 $< 200\text{ }\mu\text{W}$**。现将总预算定量分解到三个子模块，作为各成员的**验收签核标准**：
+根据前阶段 Python 行为级仿真与非理想容差扫描结果（见 [行为级指标](../sim/outputs/metrics_summary.json)），系统总预算目标为：**采样率 $10\text{ MS/s}$（保底 $5\text{ MS/s}$）、前仿 $\text{ENOB} \ge 7.6\text{ bit}$（$\text{SNDR} \ge 47.5\text{ dB}$）、后仿 $\text{ENOB} \ge 7.2\text{ bit}$、总功耗 $< 1.2\text{ mW}$**。现将总预算定量分解到三个子模块，作为各成员的**验收签核标准**：
 
 ### 3.1 角色 A：自举采样开关 + 8-bit 差分 CDAC 指标细则
 
 | 子模块 | 考核指标 | 硬性目标值 | 推导依据与仿真验收方法 |
 | :--- | :--- | :---: | :--- |
-| **自举开关** | 采样动态线性度（SFDR） | $\ge 65\text{ dB}$ | 接 $2.56\text{ pF}$ 负载、$f_{in}\approx 453\text{ kHz}$ 满摆幅输入做 FFT，需比整机 SFDR（55 dB）高 10 dB 以上 |
+| **自举开关** | 采样动态线性度（SFDR） | $\ge 65\text{ dB}$ | 接 $2.56\text{ pF}$ 负载、$f_{in}\approx 4.53\text{ MHz}$ 满摆幅输入做 FFT，需比整机 SFDR（55 dB）高 10 dB 以上 |
 | **自举开关** | 栅源电压 $V_{GS}$ 恒定度 | $1.65\sim 1.80\text{ V}$ | 跟踪相全输入范围内保持近似恒定，防止 $R_{on}$ 调制产生 $HD_3$ |
 | **自举开关** | 器件端间最大耐压 | $\le 1.85\text{ V}$ | TSMC 180nm 核器件栅氧耐压保护（检查 `Mlink` 的 $V_{SG}$ 与 `MT3` 的 N-well 电位） |
-| **自举开关** | 采样建立时间常数 | $\tau < 20\text{ ns}$ | 采样窗 $200\text{ ns}$ 需满足 $N = T_{smp}/\tau \ge 10$（理论下限 $6.2$） |
+| **自举开关** | 采样建立时间常数 | $\tau < 1.0\text{ ns}$ | `q1` 有效建立窗 $10\text{ ns}$（总采样窗 $20\text{ ns}$）需满足 $N \ge 10$（理论下限 $6.2$），要求 $R_{on} < 390\text{ }\Omega$ |
 | **CDAC** | 单位电容 $C_u$ 与总电容 | $C_u \approx 20\text{ fF}$<br>$C_{tot} = 2.56\text{ pF}$ | 远高于 8-bit $kT/C$ 下限（$0.25\text{ fF}$），满足 MIM 最小尺寸与抗寄生需求 |
 | **CDAC** | 单位电容匹配精度（版图） | $\sigma_{cu} \le 1\%$ | 行为级 30 次 MC 表明：$\sigma_{cu}=1\%$ 时 $\text{ENOB}=7.98\text{ bit}$、$|\text{DNL}|<0.1\text{ LSB}$ |
 | **CDAC** | 顶极板寄生电容比例（后仿） | $C_{p,top}/C_{tot} < 10\%$ | 行为级扫描表明：10% 寄生对应 9.1% 满摆幅衰减；需缩短顶极板走线并加 Dummy 环 |
@@ -68,21 +68,21 @@
 
 | 考核指标 | 硬性目标值 | 推导依据与仿真验收方法 |
 | :--- | :---: | :--- |
-| 常规共模判决延时（$V_{cm}=0.9\text{ V}$） | $< 2\text{ ns}$ | 施加 $\Delta V_{in} = \pm 2\text{ mV}$（约 $0.14\text{ LSB}$），测 `eval` 上升沿到 `outp/outn` 翻转延时 |
-| **最差低共模判决延时（$V_{cm}=0.45\text{ V}$）** | **$< 5\text{ ns}$**（SS 角） | **单调开关核心考点！** 转换末拍输入共模会单调降至约 $0.45\text{ V}$，必须在低共模 + SS 工艺角下仍远小于半周期 $50\text{ ns}$ |
+| 常规共模判决延时（$V_{cm}=0.9\text{ V}$） | $< 1.0\text{ ns}$ | 施加 $\Delta V_{in} = \pm 2\text{ mV}$（约 $0.14\text{ LSB}$），测 `eval` 上升沿到 `outp/outn` 翻转延时 |
+| **最差低共模判决延时（$V_{cm}=0.45\text{ V}$）** | **$< 2.5\text{ ns}$**（SS 角） | **单调开关核心考点！** 转换末拍输入共模会单调降至约 $0.45\text{ V}$，必须在低共模 + SS 工艺角下远小于半周期 $5\text{ ns}$ |
 | 输入参考等效热噪声 $\sigma_{noise}$ | $< 2.5\text{ mV}_{rms}$ | 行为级扫描表明：$\sigma_{noise} \le 3\text{ mV}_{rms}$ 时 ENOB $\ge 7.68\text{ bit}$，超 $5\text{ mV}$ 将跌破 $7.4\text{ bit}$ |
 | 输入参考静态失调（MC $3\sigma$） | $< 15\text{ mV}$（$\approx 1\text{ LSB}$） | 差分单调结构下失调仅平移曲线不破坏 DNL/INL，但需控制在约 1 LSB 内避免满幅削波 |
 | 差模回踢噪声（Kickback） | $< 1\text{ mV}$ | 比较器输入接 $2.56\text{ pF}$ 电容模型，观测 `eval` 跳变瞬间 `vtop_p - vtop_n` 差模扰动 |
-| 平均动态功耗 | $< 30\text{ }\mu\text{W}$ | $10\text{ MHz}$（每帧有效 8 拍）瞬态平均功耗 |
+| 平均动态功耗 | $< 250\text{ }\mu\text{W}$ | $100\text{ MHz}$（每帧有效 8 拍）瞬态平均功耗 |
 
 ### 3.3 角色 C：同步 SAR 逻辑 + 底极板驱动链指标细则
 
 | 考核指标 | 硬性目标值 | 推导依据与仿真验收方法 |
 | :--- | :---: | :--- |
 | 功能与无冒险验证 | 0~255 全码正确 | 采用 `cdac_rst = q1 | rst` 消除 `q9 → q0` 末拍锁存保持时间冒险 |
-| 时序总延时（SS 角，85°C） | $t_{ck2q} + t_{drv} < 10\text{ ns}$ | 留出 $> 40\text{ ns}$ 给 CDAC 充放电建立（半周期总长 $50\text{ ns}$） |
-| 最大位 $64C$ 底极板建立时间 | $< 20\text{ ns}$（误差 $< 0.5\text{ LSB}$） | 驱动 $1.28\text{ pF}$ 负载从 $1.8\text{ V}$ 切至 $0\text{ V}$，按二进制比例缩放反相器尺寸 |
-| 数字+驱动总动态功耗 | $< 120\text{ }\mu\text{W}$ | $10\text{ MHz}$ 主频下瞬态平均功耗，确保整机总功耗 $< 200\text{ }\mu\text{W}$ |
+| 时序总延时（SS 角，85°C） | $t_{ck2q} + t_{drv} < 1.5\text{ ns}$ | 留出 $> 3.5\text{ ns}$ 给 CDAC 充放电建立（半周期总长 $5\text{ ns}$） |
+| 最大位 $64C$ 底极板建立时间 | $< 3.0\text{ ns}$（误差 $< 0.5\text{ LSB}$） | 驱动 $1.28\text{ pF}$ 负载从 $1.8\text{ V}$ 切至 $0\text{ V}$，按二进制比例放大反相器尺寸 |
+| 数字+驱动总动态功耗 | $< 800\text{ }\mu\text{W}$ | $100\text{ MHz}$ 主频下瞬态平均功耗，确保整机总功耗 $< 1.2\text{ mW}$ |
 | 版图规范 | 等高标准单元 + Guard Ring | 4 个基础门统一高度（上下共享 `dvdd/dgnd` 轨），外围加双层保护环隔离数字衬底噪声 |
 
 ---

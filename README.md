@@ -4,7 +4,7 @@
 
 | 分辨率 | 电源 | 采样率 | 前仿 ENOB | 后仿 ENOB |
 | --- | --- | --- | --- | --- |
-| 8 bit | 1.8 V | 1 MS/s | ≥ 7.6 bit | ≥ 7.2 bit |
+| 8 bit | 1.8 V | 10 MS/s (保底 5 MS/s) | ≥ 7.6 bit | ≥ 7.2 bit |
 
 ## 目录导航
 
@@ -38,10 +38,10 @@ python -m pip install -r requirements.txt
 python sim/run_behavioral_sim.py
 ```
 
-对 Cadence 导出的十进制码 CSV，以下示例使用 1 MS/s、1024 点、第 293 个相干频点。将文件名和参数换成本次采集值。对于随时间记录的八位总线 CSV，用 `--t-start` 指定首个稳定输出的采样时刻（秒）。
+对 Cadence 导出的十进制码 CSV，以下示例使用 10 MS/s、1024 点、第 293 个相干频点。将文件名和参数换成本次采集值。对于随时间记录的八位总线 CSV，用 `--t-start` 指定首个稳定输出的采样时刻（秒）。
 
 ```sh
-python sim/eval_cadence_csv.py codes.csv --fs 1000000 --count 1024 --fin-bin 293
+python sim/eval_cadence_csv.py codes.csv --fs 10000000 --count 1024 --fin-bin 293
 ```
 
 在 Cadence 工作站加载 IC618 环境，从仓库根目录执行 `cp cds.lib.template cds.lib`。在本地 `cds.lib` 中取消 `DEFINE tsmc18rf` 行的注释，将占位符替换为本人获授权的工艺库目录。工艺库逻辑名全员统一保持 `tsmc18rf`，不得改名，否则其他成员打开你的库时找不到关联的工艺库。确认机房默认库配置可由 `SOFTINCLUDE` 读取，再从该目录启动 Virtuoso，在 Library Manager 核对工艺库和四个团队库。首次建库时按机房流程关联对应工艺库。

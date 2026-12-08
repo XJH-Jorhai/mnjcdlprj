@@ -16,7 +16,7 @@ else:
     from sar_model import SARModel
 
 OUTPUT = Path(__file__).resolve().parent / "outputs"
-FS = 1e6
+FS = 10e6
 SEED = 18008
 BLUE, GREEN, ORANGE = "#17588A", "#14796F", "#AF5024"
 
@@ -50,7 +50,7 @@ def convergence(model):
     for i, bit in enumerate(bits):
         ax.text(i + 2.5, 1.53, f"D{7-i}={bit}", ha="center", fontsize=9)
     ax.set(xlim=(0, 10), ylim=(-0.52, 1.7), xticks=range(11),
-           xlabel="Elapsed master-clock periods (100 ns each)", ylabel="Voltage (V)",
+           xlabel="Elapsed master-clock periods (10 ns each)", ylabel="Voltage (V)",
            title=f"Monotonic conversion   |   Differential input +0.900 V   |   Code {code}")
     ax.legend(loc="upper right", bbox_to_anchor=(1, .82), ncol=3, fontsize=9)
     save(fig, "fig1_sar_convergence.png")
@@ -64,16 +64,16 @@ def ideal_fft(model):
         result = compute_fft_metrics(model.codes(sine(n, m, model.vref)), FS, m)
         results[f"N{n}_M{m}"] = scalar_metrics(result)
         # Clip only the displayed floor. Metrics use all unrounded bin powers.
-        ax.vlines(result["freqs"][1:] / 1e3, -125, np.maximum(result["psd_dB"][1:], -125),
+        ax.vlines(result["freqs"][1:] / 1e6, -125, np.maximum(result["psd_dB"][1:], -125),
                   color=BLUE, lw=0.8)
-        ax.set(xlim=(0, 500), ylim=(-125, 5), ylabel="Bin power (dBFS)",
-               title=f"N = {n}   |   M = {m}   |   Input {FS*m/n/1000:.3f} kHz")
+        ax.set(xlim=(0, 5), ylim=(-125, 5), ylabel="Bin power (dBFS)",
+               title=f"N = {n}   |   M = {m}   |   Input {FS*m/n/1e6:.3f} MHz")
         label = "\n".join(f"{key:<4}  {result[key+'_dB']:.2f} dB"
                           for key in ("SNR", "SNDR", "SFDR"))
         ax.text(.02, .95, label + f"\nENOB  {result['ENOB']:.3f} bit", va="top",
                 transform=ax.transAxes, family="monospace", fontsize=9,
                 bbox=dict(facecolor="white", edgecolor="#B7C6CE", alpha=.96))
-    axes[-1].set_xlabel("Frequency (kHz)")
+    axes[-1].set_xlabel("Frequency (MHz)")
     save(fig, "fig2_ideal_fft.png")
     return results
 
