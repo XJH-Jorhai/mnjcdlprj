@@ -14,18 +14,20 @@ jobs:
   compile:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Install XeLaTeX and Chinese fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-lang-chinese texlive-latex-extra
+          sudo apt-get install -y --no-install-recommends \
+            latexmk texlive-xetex texlive-lang-chinese texlive-latex-extra \
+            texlive-fonts-recommended lmodern
       - name: Compile report
         working-directory: report
         run: latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build main.tex
       - name: Upload PDF
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: mixed-signal-ic-report
           path: report/build/main.pdf
