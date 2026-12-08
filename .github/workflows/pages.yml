@@ -11,6 +11,7 @@ on:
       - "sim/**"
       - "docs/**"
       - "netlist/**"
+      - "README.md"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -36,11 +37,11 @@ jobs:
         run: python3 site/check_status.py
 
       # 看板用 ../sim/outputs、../docs 等相对路径引用仓库文件，因此保持仓库目录结构，
-      # 只打包看板会引用到的目录（不含 cadence/ 等工程库）。
+      # 只打包看板与文档中心会引用到的目录（不含 cadence/ 等工程库）。
       - name: Assemble site
         run: |
           mkdir -p _site
-          cp -r site sim docs netlist _site/
+          cp -r site sim docs netlist README.md _site/
           rm -rf _site/sim/__pycache__
           cat > _site/index.html <<'HTML'
           <!DOCTYPE html>

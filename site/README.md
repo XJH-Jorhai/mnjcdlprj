@@ -6,12 +6,27 @@
 
 ```
 site/
-├── index.html              页面骨架
+├── index.html              看板首页
+├── docs.html               文档中心（在线阅读仓库里的 Markdown 文档）
 ├── assets/css/style.css    样式（浅色 / 深色主题）
-├── assets/js/app.js        渲染逻辑（读取 JSON）
+├── assets/js/app.js        看板渲染逻辑（读取 JSON）
+├── assets/js/docs.js       文档中心渲染逻辑
+├── assets/vendor/          随仓库打包的 marked（Markdown）与 KaTeX（公式），不依赖外部 CDN
 ├── data/project_status.json  ← 唯一需要维护的文件
 └── check_status.py         JSON 校验脚本
 ```
+
+## 文档中心
+
+`docs.html` 会在打开时直接读取仓库里的 `.md` 文件并渲染成网页。它支持 `$…$` / `$$…$$` 公式、表格、插图放大、目录导航，`[待填入]` 会高亮成待补充标记。文档内容的唯一来源仍是 `docs/` 下的 Markdown：改了 `.md` 并推送，网页随之更新，**不需要**把内容复制进网站。
+
+每篇文档顶部有 “GitHub 查看 / 在线编辑 / 原始 Markdown / 打印存为 PDF” 按钮。要让一篇新的 Markdown 出现在文档中心，在 JSON 的 `documents` 里追加一条：
+
+```json
+{ "id": "comp-notes", "group": "核心文档", "title": "比较器设计笔记", "desc": "一句话说明", "path": "docs/comp_notes.md" }
+```
+
+文档里的相对链接会自动处理：指向其他已收录文档的链接在站内打开，图片和 `sim/`、`netlist/` 下的文件直接从网站读取，其余路径跳转到 GitHub。
 
 ## 本地预览
 
@@ -21,9 +36,9 @@ site/
 python3 -m http.server 8000
 ```
 
-然后访问 <http://localhost:8000/site/>。
+然后访问 <http://localhost:8000/site/>，文档中心在 <http://localhost:8000/site/docs.html>。
 
-改完 JSON 后先校验一遍。脚本会检查语法、状态词，以及图片和文档路径是否存在：
+改完 JSON 后先校验一遍。脚本会检查语法、状态词、图片和文档路径是否存在，以及文件名是否会被 `.gitignore` 的 `pdk` / `tsmc18` 规则静默忽略：
 
 ```sh
 python3 site/check_status.py
@@ -34,10 +49,10 @@ python3 site/check_status.py
 仓库已带 [`.github/workflows/pages.yml`](../.github/workflows/pages.yml)。首次启用时，在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。之后每次向 `main` 推送 `site/`、`sim/`、`docs/` 或 `netlist/` 下的改动，工作流会：
 
 1. 运行 `check_status.py`，JSON 有错误时拒绝部署；
-2. 按原目录结构打包 `site/ sim/ docs/ netlist/`，根目录放一个跳转页；
+2. 按原目录结构打包 `site/ sim/ docs/ netlist/ README.md`，根目录放一个跳转页；
 3. 发布到 `https://<owner>.github.io/<repo>/`，自动跳转到 `/site/`。
 
-> 注意：GitHub Pages 站点默认公开可访问，即使仓库是私有的（私有仓库开 Pages 还需要付费套餐）。工作流会打包 `docs/` 下的设计报告 PDF，发布前请确认可以公开。
+> 注意：GitHub Pages 站点公开可访问。私有仓库开启 Pages 需要 GitHub Pro / Team 等付费套餐（学生可免费申请 GitHub Student Developer Pack 获得 Pro）。
 
 不用 Actions 的话，也可以选 **Deploy from a branch → main → / (root)**，然后访问 `/<repo>/site/`。
 
@@ -55,7 +70,8 @@ python3 site/check_status.py
 | 签核 Gate | `gates[].status` 改为 `"signed"`，填 `signedDate`；正在进行的那道 Gate 用 `"active"` |
 | 记录新决策 | 在 `decisions` 中追加 `{ id, date, category, title, context, decision, consequence, roles, refs }`；页面按日期倒序显示 |
 | 截图上墙 | 图片放进 `docs/assets/role_x/`，在 `gallery` 对应条目填 `image`（相对仓库根目录的路径），不填就显示占位卡 |
-| 新增文档 / 文献 | 在 `resources` 追加：仓库内文件写 `path`，外链写 `url`，论文可加 `doi` |
+| 新增文档 / 文献 | 在 `resources` 追加：仓库内文件写 `path`，外链写 `url`，论文可加 `doi`。若该 Markdown 已列入 `documents`，卡片会自动改为“在线阅读” |
+| 文档中心收录新文档 | 在 `documents` 追加 `{ id, group, title, desc, path }` |
 
 文本字段中可以用 `` `反引号` `` 标出代码，例如 `` "`cdac_rst = q1 | rst`" ``。
 
@@ -72,6 +88,7 @@ python3 site/check_status.py
 | `decisions` | 工程决策日志（ADR） |
 | `galleryTabs`、`gallery` | 图库分组与条目 |
 | `resources` | 文档与文献入口 |
+| `documents` | 文档中心收录的 Markdown 列表。`project.reportPdf` 是侧栏里的 PDF 下载入口 |
 
 ## 与行为级数据的联动
 

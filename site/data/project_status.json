@@ -13,6 +13,7 @@
     "defaultBranch": "main",
     "assetBase": "../",
     "metricsSummary": "sim/outputs/metrics_summary.json",
+    "reportPdf": "docs/SAR_ADC_Design_Report_v1.pdf",
     "fs_Hz": 1000000,
     "keySpecs": [
       { "label": "分辨率", "value": "8 bit" },
@@ -374,6 +375,16 @@
     { "tab": "postsim", "title": "寄生退化分析", "role": "role_c", "image": null,
       "caption": "顶极板寄生、比较器再生时间常数与互连功耗的退化量化。",
       "expected": "docs/assets/role_c/parasitic_degradation.png" }
+  ],
+
+  "documents": [
+    { "id": "report", "group": "核心文档", "title": "设计报告", "desc": "指标推导、架构、子模块设计与验证方案（持续更新）", "path": "docs/SAR_ADC_Design_Report.md" },
+    { "id": "team-plan", "group": "核心文档", "title": "分工方案与接口契约", "desc": "三人分工、接口宪法、子模块指标与 Gate", "path": "docs/TEAM_PLAN_AND_SPEC.md" },
+    { "id": "readme", "group": "核心文档", "title": "仓库说明与协作流程", "desc": "目录导航、分支与签核、命名红线", "path": "README.md" },
+    { "id": "dashboard-guide", "group": "核心文档", "title": "看板维护指南", "desc": "如何只改 JSON 更新本网站", "path": "site/README.md" },
+    { "id": "spec-repo", "group": "过程任务书", "title": "仓库初始化", "desc": "目录规范与入库安全红线", "path": "docs/TASK_SPEC_Repo_Setup.md" },
+    { "id": "spec-sim", "group": "过程任务书", "title": "行为级仿真", "desc": "Python 模型、FFT 评估与网表骨架", "path": "docs/TASK_SPEC_Behavioral_Sim.md" },
+    { "id": "spec-dashboard", "group": "过程任务书", "title": "工程看板", "desc": "本网站的建设建议书", "path": "docs/TASK_SPEC_Dashboard_Showcase.md" }
   ],
 
   "resources": [

@@ -98,6 +98,11 @@
   function repoUrl() { return (D.project.repoUrl || '').replace(/\/+$/, ''); }
   function blob(p) { return repoUrl() ? repoUrl() + '/blob/' + (D.project.defaultBranch || 'main') + '/' + p : asset(p); }
   function tree(p) { return repoUrl() ? repoUrl() + '/tree/' + (D.project.defaultBranch || 'main') + '/' + p : asset(p); }
+  // 仓库内 Markdown 若已列入 documents，则在站内文档中心打开
+  function docHref(p) {
+    var d = (D.documents || []).filter(function (x) { return x.path === p; })[0];
+    return d ? 'docs.html?doc=' + encodeURIComponent(d.id) : null;
+  }
   function branchUrl(b) { return repoUrl() && /^[\w.\-\/]+$/.test(b || '') ? repoUrl() + '/tree/' + b : null; }
 
   /* ---------------- 指标判定 ---------------- */
@@ -403,7 +408,8 @@
       '<div class="card diagram-card"><div class="diagram-hint">' + icon('pointer', 'width="15" height="15"') + '点击模块或顶层外框查看详情；悬停连线查看极性，点击连线定位到接口表</div>' + diagramSvg() + '</div>' +
       '<div class="card detail-card" id="module-detail" aria-live="polite"></div>' +
       '<div class="card iface-card">' +
-      '<div class="iface-tools"><div><h3>跨模块信号接口表</h3><span class="small muted">Day 1 强制冻结 · 与加固版网表 100% 一致</span></div>' +
+      '<div class="iface-tools"><div><h3>跨模块信号接口表</h3><span class="small muted">Day 1 强制冻结 · 与加固版网表 100% 一致' +
+      (docHref('docs/TEAM_PLAN_AND_SPEC.md') ? ' · <a href="' + esc(docHref('docs/TEAM_PLAN_AND_SPEC.md')) + '">查看完整接口契约 →</a>' : '') + '</span></div>' +
       '<label class="search">' + icon('search') + '<span class="sr-only">筛选信号</span><input id="iface-search" type="search" placeholder="筛选信号 / 极性 / 时序…"></label></div>' +
       '<div class="table-scroll"><table class="plain iface"><thead><tr><th>信号</th><th>方向</th><th>电平与有效极性</th><th>时序与功能</th></tr></thead><tbody id="iface-body"></tbody></table></div>' +
       renderDomains() +
@@ -978,8 +984,9 @@
     host.innerHTML = list.length ? list.map(function (d) {
       var roles = (d.roles || []).map(function (r) { return MOD[r] ? roleChip(r, MOD[r].role) : ''; }).join('');
       var refs = (d.refs || []).map(function (r) {
-        var href = r.url || (r.path ? blob(r.path) : '#');
-        return '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(r.label || r.path) + ' ↗</a>';
+        var inSite = !r.url && r.path && docHref(r.path);
+        var href = r.url || inSite || (r.path ? blob(r.path) : '#');
+        return '<a href="' + esc(href) + '"' + (inSite ? '' : ' target="_blank" rel="noopener"') + '>' + esc(r.label || r.path) + (inSite ? ' →' : ' ↗') + '</a>';
       }).join('');
       return '<article class="card adr" id="adr-' + esc(d.id) + '">' +
         '<div class="adr-side"><div class="adr-id">' + esc(d.id) + '</div><div class="adr-date">' + esc(d.date || '') + '</div>' +
@@ -1018,8 +1025,14 @@
       var cards = (D.resources || []).filter(function (r) { return r.group === g; }).map(function (r) {
         var k = KIND[r.kind] || KIND.link;
         var primary, links = [];
+        var reader = !r.url && r.path && docHref(r.path);
         if (r.url) {
           primary = r.url;
+        } else if (reader) {
+          primary = reader;
+          k = KIND.md;
+          links.push('<a href="' + esc(reader) + '">在线阅读</a>');
+          links.push('<a href="' + esc(blob(r.path)) + '" target="_blank" rel="noopener">GitHub</a>');
         } else if (r.kind === 'pdf' || r.kind === 'data') {
           primary = asset(r.path);
           links.push('<a href="' + esc(primary) + '" target="_blank" rel="noopener">打开</a>');
@@ -1031,7 +1044,7 @@
           links.push('<a href="' + esc(asset(r.path)) + '" target="_blank" rel="noopener">原始文件</a>');
         }
         return '<div class="card res"><div class="ico ' + k.cls + '">' + k.tag + '</div><div style="min-width:0">' +
-          '<a class="r-title" href="' + esc(primary) + '" target="_blank" rel="noopener">' + esc(r.title) + '</a>' +
+          '<a class="r-title" href="' + esc(primary) + '"' + (reader ? '' : ' target="_blank" rel="noopener"') + '>' + esc(r.title) + '</a>' +
           (r.desc ? '<div class="r-desc">' + rich(r.desc) + '</div>' : '') +
           (r.doi ? '<div class="r-doi">doi:' + esc(r.doi) + '</div>' : '') +
           (r.note ? '<div class="r-doi">' + esc(r.note) + '</div>' : '') +
@@ -1041,8 +1054,10 @@
       }).join('');
       return '<div class="res-group"><h3>' + esc(g) + '</h3><div class="res-grid">' + cards + '</div></div>';
     }).join('');
+    var docCount = (D.documents || []).length;
+    var docCenter = docCount ? '<a class="btn-ghost" href="docs.html">打开文档中心（' + docCount + ' 篇在线阅读）→</a>' : '';
     return '<section id="resources"><div class="wrap">' +
-      sectionHead('05', '核心文档与文献', '设计报告、接口契约、网表蓝图与核心参考论文一键直达。') + html + '</div></section>';
+      sectionHead('05', '核心文档与文献', '设计报告、接口契约、网表蓝图与核心参考论文一键直达；Markdown 文档可在站内文档中心直接阅读（公式、表格、插图完整渲染）。', docCenter) + html + '</div></section>';
   }
 
   function renderFooter() {

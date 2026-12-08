@@ -8,6 +8,7 @@
 仅使用 Python 标准库。
 """
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -35,11 +36,23 @@ def is_url(p):
     return isinstance(p, str) and (p.startswith("http://") or p.startswith("https://") or p.startswith("//"))
 
 
+def git_ignored(p):
+    """路径是否会被 .gitignore 忽略（如文件名含 pdk / tsmc18）。没有 git 时视为否。"""
+    try:
+        r = subprocess.run(["git", "check-ignore", "-q", "--no-index", p], cwd=ROOT,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return r.returncode == 0
+    except OSError:
+        return False
+
+
 def check_path(p, where, required=True):
     if not p or is_url(p):
         return
     if not (ROOT / p).exists():
         (err if required else warn)(f"{where}: 文件不存在 → {p}")
+    elif git_ignored(p):
+        err(f"{where}: {p} 会被 .gitignore 忽略，推送后网页上会缺失（文件名避开 pdk、tsmc18 等字样）")
 
 
 def number_or_none(v):
@@ -121,6 +134,18 @@ def main():
             warn(f"{where}.role = {g['role']!r} 不在 modules 中")
         if g.get("image"):
             check_path(g["image"], where)
+
+    doc_ids = set()
+    for d in data.get("documents", []):
+        did = d.get("id", "?")
+        if did in doc_ids:
+            err(f"documents 中 id 重复：{did}")
+        doc_ids.add(did)
+        if not str(d.get("path", "")).lower().endswith(".md"):
+            err(f"documents[{did}].path 应为 Markdown 文件")
+        check_path(d.get("path"), f"documents[{did}]")
+    if project.get("reportPdf"):
+        check_path(project["reportPdf"], "project.reportPdf")
 
     for r in data.get("resources", []):
         where = f"resources（{r.get('title', '')}）"
