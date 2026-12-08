@@ -1,0 +1,48 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sysu-report}[2026/12/08 Mixed-signal integrated circuits lab report]
+\RequirePackage[left=11.8mm,right=13.8mm,top=11.4mm,bottom=11.4mm]{geometry}
+\RequirePackage{graphicx,booktabs,amsmath,xcolor,enumitem,caption}
+\RequirePackage[hidelinks,unicode]{hyperref}
+\pagestyle{empty}
+\raggedbottom
+\setlength{\parindent}{2em}
+\setlength{\parskip}{4bp}
+\linespread{1.35}
+\ctexset{
+  section={name={},number={\arabic{section}.},format=\raggedright\bfseries\zihao{4},
+           beforeskip=14bp,afterskip=4bp},
+  subsection={name={},number={\arabic{section}.\arabic{subsection}.},
+              format=\raggedright\bfseries\zihao{-4},beforeskip=13bp,afterskip=7bp}}
+\setlist[enumerate]{label=\arabic*.,leftmargin=3.3em,nosep}
+\DeclareCaptionFont{reportcaption}{\zihao{5}}
+\captionsetup{font=reportcaption,labelsep=period,justification=centering}
+\captionsetup[table]{position=top}
+\newcommand{\hint}[1]{\par{\color{blue}#1\par}}
+\newcommand{\examplevalue}[1]{\textcolor{red}{#1}}
+\newcommand{\experimentpart}[1]{\par\medskip\noindent\textbf{#1：}\par\nobreak}
+\newcommand{\formfield}[1]{\underline{\makebox[38mm][c]{\strut #1}}}
+
+\newcommand{\reportheader}{%
+  \noindent
+  \begin{minipage}[t]{.12\linewidth}
+    \vspace{0pt}\centering
+    \includegraphics[width=13.45mm]{assets/sysu-emblem.jpg}\par
+    {\resizebox{.98\linewidth}{!}{\bfseries SUN YAT-SEN UNIVERSITY}\par}
+  \end{minipage}%
+  \begin{minipage}[t]{.87\linewidth}
+    \vspace{0pt}
+    {\centering\bfseries\fontsize{20bp}{25bp}\selectfont
+     中山大学《混合信号集成电路》实验报告\par}
+    \vspace{3bp}
+    {\fontsize{10bp}{14bp}\selectfont
+     \begin{tabular}{@{}ll@{\hspace{4mm}}ll@{}}
+       院（系） & \formfield{\department} & 学\quad 号 & \formfield{\studentid}\\
+       专\quad 业 & \formfield{\majorname} & 实验人 & \formfield{\studentname}
+     \end{tabular}\par}
+  \end{minipage}\par
+  \noindent\rule{\linewidth}{.5pt}\par}
+
+% 复用 thebibliography 的编号和引用功能，沿用正文已有的参考文献标题。
+\newenvironment{reportreferences}
+  {\begingroup\renewcommand{\section}[2]{}\begin{thebibliography}{99}}
+  {\end{thebibliography}\endgroup}

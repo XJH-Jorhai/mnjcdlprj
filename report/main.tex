@@ -1,0 +1,123 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,zihao=-4,fontset=fandol]{ctexart}
+\usepackage{sysu-report}
+
+% 填写区：这些字段会自动出现在首页。
+\newcommand{\department}{集成电路学院}
+\newcommand{\studentid}{}
+\newcommand{\majorname}{XXXXXXXX}
+\newcommand{\studentname}{张三}
+\newcommand{\experimenttitle}{XXX}
+
+\begin{document}
+\reportheader
+
+\section*{实验分工}
+\begin{center}
+  \begin{tabular}{|p{29mm}|p{34mm}|p{65mm}|}
+    \hline
+    \textbf{学号} & \textbf{姓名} & \textbf{实验分工}\\ \hline
+    XXXXXXXX & XXXXXXXX & XXXXXXXX\\ \hline
+    & & \\ \hline
+    & & \\ \hline
+  \end{tabular}
+\end{center}
+
+\section*{实验题目：\experimenttitle}
+\section{实验目的}
+\begin{enumerate}
+  \item 分析理解 SAR ADC 结构及原理。
+  \item 基于 SMIC 0.18\,\(\mu\mathrm{m}\) CMOS 工艺，设计、仿真和优化
+        12\,bit xx\,MS/s SAR ADC。
+\end{enumerate}
+
+\section{实验仪器及软件}
+1. CentOS 系统；2. Cadence；3. Matlab
+
+\section{实验内容、步骤及结果}
+\hint{（此处填写实验内容等。参照实验手册描述每个实验的内容，详细说明具体的实验设计及实验分析，并将实验结果用适当方式展示在相应实验步骤的说明之后）}
+
+\subsection{动态比较器设计及仿真}
+\experimentpart{实验内容}
+1. 用 XX 结构搭建一个图~\ref{fig:comparator} 所示动态比较器……
+
+\begin{figure}[htbp]
+  \centering
+  % 放入原理图后取消下一行的注释，并删除占位的 \vspace 行。
+  % \includegraphics[width=.68\linewidth]{assets/comparator.pdf}
+  \vspace{1\baselineskip}
+  \caption{电路图}\label{fig:comparator}
+\end{figure}
+
+\experimentpart{实验步骤}
+1. 电路结构设计
+
+\smallskip
+\hint{（此处进行简单的电路结构设计说明（结构优缺点等），展示电路搭建结果）}
+
+\medskip
+2. 具体实验步骤，包含晶体管尺寸取值考虑、性能优化等
+
+\medskip
+\hint{（在实验步骤的展示部分，需注意说明具体的实验设计方法与实验设置，包含输入信号设置、晶体管尺寸取值优化等）}
+
+\experimentpart{实验结果}
+\hint{（用文字、图、表等形式详细描述实验结果，包括延时、失调电压等，同时说明该结果的相应实验条件（负载情况等）；进行必要的性能对比，参数扫描等）}
+
+\experimentpart{实验分析}
+\hint{（可结合理论课程内容，对于实验结果及实验现象进行分析，此处也可补充实验中出现的特殊实验现象及分析、对于实验设计的调整等体现个人思考的部分）}
+
+\subsection{XXXXX}
+
+\subsection{SAR ADC 整体设计及仿真结果}
+
+\hint{＊实验报告中对于图、表、公式的排版要求}
+
+1. 表格格式：三线表。整个实验报告内的表需连续编号，表格标题位于表格上方。
+
+\begin{table}[htbp]
+  \centering
+  \caption{三极管 \(V\) 的 \(\beta\) 值计算\textcolor{red}{（本模板中的表均为示例，同学们可自行设计表格，例如添加行和列）}}
+  \label{tab:beta}
+  \zihao{5}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccccccc@{}}
+    \toprule
+    \(V_{\mathrm{CC}}\) & \(U_{\mathrm B}\)(V) & \(U_{\mathrm C}\)(V)
+      & \(R_{\mathrm C}\)(k\(\Omega\)) & \(R_{\mathrm b}\)(k\(\Omega\))
+      & \(I_{\mathrm B}\)(mA) & \(I_{\mathrm C}\)(mA) & \(\beta\)\\
+    \midrule
+    \examplevalue{例：12.15} & \examplevalue{1.587} & \examplevalue{9.605}
+      & \examplevalue{5.09} & \examplevalue{139.4} & \examplevalue{0.00965}
+      & \examplevalue{0.499} & \examplevalue{51.71}\\
+    & & & & & & & \\
+    & & & & & & & \\
+    & & & & & & & \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+2. 图格式：图像清晰、居中，缩放后图中文字与正文大小相近。全篇图片连续编号，图题置于图片下方，使用五号字。
+
+\begin{figure}[htbp]
+  \centering
+  % \includegraphics[width=.68\linewidth]{assets/circuit.pdf}
+  \vspace{1\baselineskip}
+  \caption{电路图}\label{fig:circuit}
+\end{figure}
+
+3. 公式格式：计算步骤需将公式列出，公式居中，编号右对齐，示例如下。
+\begin{equation}
+  r_{\mathrm i}=\frac{U_{\mathrm i}}{U_{\mathrm s}-U_{\mathrm i}}\cdot R
+  \label{eq:input-resistance}
+\end{equation}
+
+\clearpage
+\section{实验总结}
+\hint{（包括但不限于：简述实验内容、小结实验收获、不当操作可作为未来实验的注意事项等）}
+
+\section{参考文献}
+% 需要文献时取消下面三行的注释。正文中使用 \cite{manual} 引用。
+% \begin{reportreferences}
+%   \bibitem{manual} 作者. 实验手册名称. 出版单位，年份.
+% \end{reportreferences}
+\end{document}
