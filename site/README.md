@@ -8,12 +8,13 @@
 site/
 ├── index.html              看板首页
 ├── docs.html               文档中心（在线阅读仓库里的 Markdown 文档）
-├── netlist.html            网表浏览器（解析 Spectre 网表）
+├── netlist.html            网表与框图（行为级框图、单元框图、Spectre 网表浏览）
 ├── assets/css/style.css    样式（浅色 / 深色主题）
 ├── assets/js/app.js        看板渲染逻辑（读取 JSON）
 ├── assets/js/docs.js       文档中心渲染逻辑
 ├── assets/js/netlist.js    Spectre 网表解析与渲染
-├── assets/vendor/          随仓库打包的 marked（Markdown）与 KaTeX（公式），不依赖外部 CDN
+├── assets/js/netlist-diagrams.js  行为级框图与单元框图
+├── assets/vendor/          随仓库打包的 marked（Markdown）、KaTeX（公式）、netlistsvg + elkjs（框图自动排版），不依赖外部 CDN
 ├── data/project_status.json  ← 唯一需要维护的文件
 └── check_status.py         JSON 校验脚本
 ```
@@ -30,9 +31,26 @@ site/
 
 文档里的相对链接会自动处理：指向其他已收录文档的链接在站内打开，图片和 `sim/`、`netlist/` 下的文件直接从网站读取，其余路径跳转到 GitHub。
 
-## 网表浏览器
+## 网表与框图
 
-`netlist.html` 打开时读取 `project.netlist`（默认 `netlist/sar_adc_8b_template.scs`）并实时解析，网表文件本身就是唯一来源：
+`netlist.html` 打开时读取 `project.netlist`（默认 `netlist/sar_adc_8b_template.scs`）并实时解析，网表文件本身就是唯一来源。
+
+**框图**（`assets/js/netlist-diagrams.js`）：
+
+- **行为级框图**放在页首，画的是 `sim/sar_model.py` 的信号流：采样 → P/N 两侧 CDAC → 比较器 → SAR 逻辑，以及判决反馈。
+  - 四个非理想因素（电容失配、顶板寄生、比较器失调与噪声）的扫描范围和 ENOB 变化读自 `project.metricsSummary`。
+  - 每个模块链接到实现它的子电路。
+- **单元框图**放在每个子电路卡片的顶部，由 [netlistsvg](https://github.com/nturley/netlistsvg) + ELK 在浏览器里根据网表自动排版，改了网表就会跟着变：
+  - 含子电路例化的单元画成方框图：左侧输入、右侧输出，电源 / 地端口省略。
+  - 连续编号的端口合并成总线（如 `sp[6:0]`）。
+  - 同一单元里的 MOS 管合并成一个“晶体管级核心”方框，例如比较器的 StrongARM 主体。
+  - 例化超过 16 个时（SAR 逻辑），名字只差编号的一组例化折叠成阵列，如 `XP[6:0] · dff_en ×7`。
+  - 只含 MOS 的叶单元（`inv`、`nand2`、`nor2`、`tg`）画成晶体管级简图。
+  - 交互：点击方框跳到该子电路，悬停连线显示节点名，点击连线在明细表中高亮该节点。
+  - 端口方向是推断的：接 MOS 漏极或下层输出端口的算输出，其余算输入。
+- 自动排版适合看连接关系，不是给人照着画的原理图。比较器、自举开关等关键模拟单元，最终仍以 Virtuoso 原理图截图为准（放进图库）。
+
+**网表浏览**（每张卡片框图下方，器件明细默认折叠）：
 
 - 自顶向下的层级树，每个子电路的展开 MOS 管数；
 - 每个子电路的端口顺序、默认参数、网表中的设计注释、MOS 管 D/G/S/B 与 W/L/m 表、电容表、子电路例化的端口映射，参数表达式（如 `64*cu_sar`）自动求值；

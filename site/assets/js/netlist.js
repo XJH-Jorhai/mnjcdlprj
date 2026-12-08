@@ -1,5 +1,6 @@
 /* =====================================================================
    网表浏览器：运行时解析 project.netlist 指向的 Spectre 网表（单一数据源）
+   - 行为级框图与单元框图（netlist-diagrams.js）
    - 层级树、子电路端口顺序、设计注释、MOS / 电容 / 子电路例化表
    - 参数表达式求值（全局 parameters + 子电路默认参数）
    - 一致性检查：端口数、未定义主体、单连接节点、未用端口、看板记录的端口顺序
@@ -29,7 +30,7 @@
   }
   var ROLE_VAR = { role_a: 'var(--role-a)', role_b: 'var(--role-b)', role_c: 'var(--role-c)', top: 'var(--role-top)' };
 
-  var D = null, NL = null, OWNER = {};
+  var D = null, NL = null, OWNER = {}, METRICS = null;
 
   function base() { return D.project && D.project.assetBase != null ? D.project.assetBase : '../'; }
   function repo() { return (D.project.repoUrl || '').replace(/\/+$/, ''); }
@@ -283,8 +284,9 @@
       }
       return html + '</li>';
     }
-    $('#nl-tree').innerHTML = '<ul>' + NL.roots.map(function (r) { return node(r, 1, 0, []); }).join('') + '</ul>';
-    $('#nl-select').innerHTML = NL.display.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join('');
+    $('#nl-tree').innerHTML = (window.SarDiagrams ? '<a href="#behavioral" class="nl-tree-behav" data-sub="behavioral">行为级框图</a>' : '') +
+      '<ul>' + NL.roots.map(function (r) { return node(r, 1, 0, []); }).join('') + '</ul>';
+    $('#nl-select').innerHTML = (window.SarDiagrams ? '<option value="behavioral">行为级框图</option>' : '') + NL.display.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join('');
   }
 
   function checkRow(ok, okText, badText, details, warnOnly) {
@@ -314,9 +316,10 @@
     ];
     var ok1 = !c.pin.length, ok2 = !c.undef.length, ok3 = !c.single.length && !c.unused.length, ok4 = !jp.bad.length;
     return '' +
-      '<div class="section-head"><div><h2><span class="num">NET</span>全晶体管级 Spectre 网表</h2>' +
-      '<p>由 <a href="' + esc(base() + path) + '" target="_blank" rel="noopener"><code>' + esc(path) + '</code></a> 实时解析（行为级仿真任务的同步交付物）。点击任意节点名可高亮其在本子电路中的全部连接。</p></div>' +
+      '<div class="section-head"><div><h2><span class="num">NET</span>网表与框图</h2>' +
+      '<p>由 <a href="' + esc(base() + path) + '" target="_blank" rel="noopener"><code>' + esc(path) + '</code></a> 实时解析（行为级仿真任务的同步交付物）。先看行为级框图，再从框图逐层点进各单元；每个单元的器件明细默认折叠，点击节点名可高亮其全部连接。</p></div>' +
       '<a class="btn-ghost" href="' + esc(repo() + '/blob/' + (D.project.defaultBranch || 'main') + '/' + path) + '" target="_blank" rel="noopener">' + icon('ext') + '在 GitHub 查看源文件</a></div>' +
+      renderBehavioral() +
       '<div class="nl-tiles">' + tiles.map(function (t) {
         return '<div class="card nl-tile"><div class="label">' + esc(t[0]) + '</div><div class="value tnum">' + esc(t[1]) + '</div><div class="foot">' + esc(t[2]) + '</div></div>';
       }).join('') + '</div>' +
@@ -333,6 +336,20 @@
       (globals ? '<p class="small muted" style="margin:10px 0 0">全局参数：' + globals + '</p>' : '') +
       '<p class="small muted" style="margin:6px 0 0">MOS 端子顺序为 D G S B；尺寸为网表中的初始值，需按实际 PDK 器件核对。</p>' +
       '</div></div>';
+  }
+
+  function renderBehavioral() {
+    if (!window.SarDiagrams) return '';
+    var ms = D.project.metricsSummary;
+    return '<section class="card nl-behav" id="behavioral" data-sub="behavioral">' +
+      '<div class="nl-sub-head"><div class="nl-sub-title"><h3>行为级框图</h3><span class="badge">sim/sar_model.py</span></div>' +
+      (ms ? '<a class="btn-ghost" href="' + esc(base() + ms) + '" target="_blank" rel="noopener">' + icon('ext') + '扫描数据</a>' : '') + '</div>' +
+      '<div class="nl-sub-body"><p class="small muted" style="margin:0 0 10px">行为级 Python 模型的信号流。每个模块下方注明实现它的子电路，点击可跳到对应的单元框图；带圈数字标出模型中可扫描的非理想因素，范围与结果读自仿真输出。</p>' +
+      window.SarDiagrams.behavioral({
+        metrics: METRICS,
+        has: function (n) { return !!NL.subckts[n]; },
+        roleOf: function (n) { return OWNER[n] || null; }
+      }) + '</div></section>';
   }
 
   function renderSub(n, path) {
@@ -406,8 +423,13 @@
       (params ? '<div class="nl-ports"><span class="k">默认参数</span><span>' + params + '</span></div>' : '') +
       '<div class="nl-ports"><span class="k">被例化于</span><span>' + usedHtml + '</span></div>' +
       (s.notes.length ? '<div class="nl-notes-box">' + icon('info') + '<p class="nl-notes">' + esc(s.notes.join('\n')) + '</p></div>' : '') +
+      '<figure class="nl-diagram-fig"><div class="nl-diagram" data-sub="' + esc(n) + '"><div class="nl-d-ph">框图生成中 …</div></div>' +
+      '<figcaption class="small muted">' + (subs.length
+        ? '单元方框图：左侧输入、右侧输出' + (mos.length ? '；本单元的 MOS 管合并为“晶体管级核心”方框' : '') + '；电源 / 地端口省略。点击方框跳到该子电路，悬停连线显示节点名。'
+        : '晶体管级简图：自动排版，衬底按常规接法省略（非常规接法标在尺寸后）。悬停连线显示节点名。') + '</figcaption></figure>' +
       '<p class="nl-net-info small muted" aria-live="polite"></p>' +
-      mosTable + capTable + subTable + otherTable +
+      '<details class="nl-detail"><summary>器件与连接明细（' + [mos.length ? mos.length + ' MOS' : '', caps.length ? caps.length + ' 个电容 / 电阻' : '', subs.length ? subs.length + ' 处子电路例化' : ''].filter(Boolean).join(' · ') + '）</summary>' +
+      mosTable + capTable + subTable + otherTable + '</details>' +
       '<details class="nl-src"><summary>网表源码（第 ' + s.start + '–' + s.end + ' 行）</summary><pre class="code">' + src + '</pre></details>' +
       '</div></section>';
   }
@@ -443,13 +465,38 @@
       } else info.textContent = '';
     }
     document.addEventListener('click', function (e) {
-      var el = e.target.closest && e.target.closest('.net');
-      if (el) toggleNet(el);
+      if (!e.target.closest) return;
+      var el = e.target.closest('.net');
+      if (el) { toggleNet(el); return; }
+      var lk = e.target.closest('.nl-d-link');
+      if (lk) { location.hash = anchor(lk.getAttribute('data-target')); return; }
+      var w = e.target.closest('.nl-d-wire');
+      if (w && w.getAttribute('data-net')) {
+        var card = w.closest('.nl-sub');
+        var first = card && $('.net[data-net="' + CSS.escape(w.getAttribute('data-net')) + '"]', card);
+        if (first) toggleNet(first);
+      }
     });
+    function wireHover(e, on) {
+      var w = e.target.closest && e.target.closest('.nl-d-wire');
+      if (!w) return;
+      var svg = w.closest('svg'), nn = w.getAttribute('data-net');
+      $all('.nl-d-wire.hl', svg).forEach(function (x) { x.classList.remove('hl'); });
+      var tip = svg.parentNode.querySelector('.nl-d-tip');
+      if (on && nn) {
+        $all('.nl-d-wire[data-net="' + CSS.escape(nn) + '"]', svg).forEach(function (x) { x.classList.add('hl'); });
+        if (!tip) { tip = document.createElement('div'); tip.className = 'nl-d-tip mono'; svg.parentNode.appendChild(tip); }
+        tip.textContent = nn;
+        tip.hidden = false;
+      } else if (tip) tip.hidden = true;
+    }
+    document.addEventListener('mouseover', function (e) { wireHover(e, true); });
+    document.addEventListener('mouseout', function (e) { wireHover(e, false); });
     document.addEventListener('keydown', function (e) {
       if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('net')) { e.preventDefault(); toggleNet(e.target); }
+      if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('nl-d-link')) location.hash = anchor(e.target.getAttribute('data-target'));
     });
-    $('#nl-select').addEventListener('change', function () { location.hash = anchor(this.value); });
+    $('#nl-select').addEventListener('change', function () { location.hash = this.value === 'behavioral' ? 'behavioral' : anchor(this.value); });
     if ('IntersectionObserver' in window) {
       var links = $all('#nl-tree a');
       var io = new IntersectionObserver(function (entries) {
@@ -460,8 +507,38 @@
           $('#nl-select').value = n;
         });
       }, { rootMargin: '-80px 0px -70% 0px' });
-      $all('.nl-sub').forEach(function (s) { io.observe(s); });
+      $all('.nl-sub, .nl-behav').forEach(function (s) { io.observe(s); });
     }
+  }
+
+  // 跳转到某张卡片后，上方的框图陆续生成会把它挤下去：生成后若用户没有手动滚动，就重新对齐
+  var pending = null;
+  function setPending() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    pending = el ? { el: el, t: Date.now() } : null;
+  }
+  function realign() {
+    if (pending && Date.now() - pending.t < 5000) pending.el.scrollIntoView({ behavior: 'instant' });
+  }
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) {
+    window.addEventListener(ev, function () { pending = null; }, { passive: true });
+  });
+  window.addEventListener('hashchange', setPending);
+
+  function bindDiagrams() {
+    if (!window.SarDiagrams) return;
+    var hosts = $all('.nl-diagram');
+    function draw(h) {
+      if (h.getAttribute('data-drawn')) return;
+      h.setAttribute('data-drawn', '1');
+      window.SarDiagrams.cell(h, { NL: NL, name: h.getAttribute('data-sub'), kind: kind, tryEval: tryEval, globals: NL.globals }).then(realign);
+    }
+    if (!('IntersectionObserver' in window)) { hosts.forEach(draw); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { io.unobserve(en.target); draw(en.target); } });
+    }, { rootMargin: '600px 0px' });
+    hosts.forEach(function (h) { io.observe(h); });
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -481,9 +558,14 @@
         NL = parseNetlist(text);
         computeOwners();
         renderTree();
+        var ms = D.project.metricsSummary;
+        return (ms ? fetch(base() + ms, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }) : Promise.resolve(null)).then(function (m) {
+        METRICS = m;
         $('#nl-app').innerHTML = renderSummary(path) + NL.display.map(function (n) { return renderSub(n, path); }).join('');
         bindInteractions();
-        if (location.hash) { var el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) el.scrollIntoView({ behavior: 'instant' }); }
+        bindDiagrams();
+        if (location.hash) { setPending(); realign(); }
+        });
       });
     }).catch(function (e) {
       $('#nl-app').innerHTML = '<div class="boot error"><h2>网表加载失败</h2><p>' + esc(e.message) +

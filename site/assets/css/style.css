@@ -694,7 +694,7 @@ footer.site-foot .wrap { display: flex; justify-content: space-between; gap: 16p
 .nl-checks > li.bad > svg { color: var(--bad-ink); }
 .nl-issues { margin: 4px 0 0; padding-left: 16px; font-size: 12px; color: var(--ink-2); }
 .nl-notes { white-space: pre-wrap; font-size: 13px; color: var(--ink-2); margin: 6px 0 0; line-height: 1.65; }
-.nl-sub { margin-bottom: 16px; scroll-margin-top: 76px; }
+.nl-sub { margin-bottom: 16px; scroll-margin-top: 10px; padding: 0; }
 .nl-sub-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 18px; border-bottom: 1px solid var(--grid); background: var(--surface-2); border-radius: var(--radius) var(--radius) 0 0; }
 .nl-sub-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .nl-sub-title h3 { margin: 0; font-size: 17px; }
@@ -736,8 +736,75 @@ pre.code .i { font-weight: 700; }
 pre.code .m { color: var(--good-ink); font-weight: 600; }
 pre.code .p { color: var(--warn-ink); }
 pre.code .n { color: var(--ink-2); }
+/* ---- 网表页：行为级框图 ---- */
+.nl-behav { margin: 4px 0 20px; scroll-margin-top: 10px; padding: 0; }
+.bd-wrap { overflow-x: auto; }
+.bd-svg { display: block; width: 100%; min-width: 640px; height: auto; font-family: var(--font); }
+.bd-block rect { fill: var(--surface-2); stroke: var(--role-top); stroke-width: 1.6; }
+.bd-block.r-role_a rect { stroke: var(--role-a); }
+.bd-block.r-role_b rect { stroke: var(--role-b); }
+.bd-block.r-role_c rect { stroke: var(--role-c); }
+.bd-link:hover .bd-block rect, .bd-link:focus .bd-block rect { fill: var(--accent-wash); stroke-width: 2.4; }
+.bd-link { cursor: pointer; }
+.bd-title { font-size: 16px; font-weight: 700; fill: var(--ink); text-anchor: middle; }
+.bd-line { font-size: 12.5px; fill: var(--ink-2); text-anchor: middle; }
+.bd-line.mono { font-family: var(--mono); font-size: 12px; }
+.bd-sub { font: 600 11.5px var(--mono); fill: var(--accent-ink); text-anchor: middle; }
+.bd-wire { fill: none; stroke: var(--ink-2); stroke-width: 1.6; }
+.bd-wire.fb { stroke: var(--role-behavioral); stroke-dasharray: 6 4; }
+.bd-arrowhead { fill: var(--ink-2); }
+.bd-fb-t { font-size: 12px; fill: var(--role-behavioral); text-anchor: middle; }
+.bd-net { font: 11.5px var(--mono); fill: var(--ink-3); }
+.bd-sign { font: 700 15px var(--mono); fill: var(--ink-2); }
+.bd-io-t { font: 600 13px var(--mono); fill: var(--ink); }
+.bd-io-t.mid { text-anchor: middle; }
+.bd-wave { fill: none; stroke: var(--ink-2); stroke-width: 1.6; }
+.bd-tag circle { fill: var(--role-behavioral); }
+.bd-tag text { fill: #fff; font-size: 13px; font-weight: 700; text-anchor: middle; }
+.bd-legend { margin-top: 10px; }
+.bd-eq { font-size: 13px; color: var(--ink-2); margin: 0 0 10px; }
+.bd-nonideal { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; font-size: 13.5px; }
+.bd-nonideal li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; align-items: start; }
+.bd-tag-i { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--role-behavioral); color: #fff; font-size: 12px; font-weight: 700; margin-top: 1px; }
+/* ---- 网表页：单元框图（netlistsvg 生成） ---- */
+.nl-diagram-fig { margin: 12px 0 4px; }
+.nl-diagram-fig figcaption { margin-top: 6px; }
+.nl-diagram { position: relative; overflow-x: auto; background: var(--surface-2); border: 1px solid var(--grid); border-radius: 8px; padding: 14px 12px; min-height: 80px; color: var(--ink); }
+.nl-d-ph { color: var(--ink-3); font-size: 13px; }
+.nl-d-svg { display: block; margin: 0 auto; height: auto; overflow: visible; }
+.nl-d-svg text { fill: currentColor; stroke: none; font: 11px var(--mono); }
+.nl-d-svg text.end { text-anchor: end; }
+.nl-d-svg text.mid { text-anchor: middle; }
+.nl-d-svg .nl-d-ref { font-weight: 700; }
+.nl-d-svg .nl-d-val, .nl-d-svg .nl-d-pin { fill: var(--ink-2); font-size: 10.5px; }
+.nl-d-svg .nl-d-title { font: 700 11.5px var(--font); }
+.nl-d-svg .nl-d-rail { fill: var(--ink-2); font-size: 10.5px; }
+.nl-d-svg .nl-d-io-t { font-weight: 700; }
+.nl-d-svg .nl-d-box { fill: var(--surface); stroke: currentColor; stroke-width: 1.3; }
+.nl-d-svg .nl-d-box.nl-d-core { fill: var(--accent-wash); stroke: var(--accent); stroke-dasharray: 5 3; }
+.nl-d-svg .nl-d-io { fill: var(--surface-3); stroke: currentColor; stroke-width: 1.2; }
+.nl-d-svg .nl-d-sym { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.nl-d-svg .nl-d-fill { fill: currentColor; stroke: none; }
+.nl-d-svg .nl-d-wire { stroke: var(--ink-2); stroke-width: 1.2; fill: none; }
+.nl-d-svg circle.nl-d-wire { fill: var(--ink-2); stroke: none; }
+.nl-d-svg line.nl-d-wire { stroke-width: 1.2; }
+.nl-d-svg line.nl-d-wire.bus { stroke-width: 2.6; }
+.nl-d-svg .nl-d-bar { fill: currentColor; stroke: none; }
+.nl-d-svg .nl-d-bit { fill: var(--ink-3); font-size: 9.5px; }
+.nl-d-svg .nl-d-wire.hl { stroke: var(--accent); stroke-width: 2.6; }
+.nl-d-svg line.nl-d-wire.bus.hl { stroke-width: 3.6; }
+.nl-d-svg circle.nl-d-wire.hl { fill: var(--accent); }
+.nl-d-svg line.nl-d-wire { cursor: pointer; }
+.nl-d-svg .nl-d-link { cursor: pointer; }
+.nl-d-svg .nl-d-link:hover .nl-d-box, .nl-d-svg .nl-d-link:focus .nl-d-box { fill: var(--accent-wash); stroke: var(--accent); stroke-width: 2; }
+.nl-d-svg .nl-d-link:focus { outline: none; }
+.nl-d-tip { position: absolute; top: 8px; right: 10px; background: var(--ink); color: var(--surface); padding: 2px 8px; border-radius: 5px; font-size: 12px; pointer-events: none; }
+details.nl-detail { margin-top: 10px; border-top: 1px solid var(--grid); padding-top: 8px; }
+details.nl-detail > summary { cursor: pointer; font-size: 13px; color: var(--ink-2); font-weight: 600; }
+.nl-tree a.nl-tree-behav { font-weight: 600; margin-bottom: 4px; }
 @media (max-width: 1180px) { .nl-layout { grid-template-columns: 240px minmax(0, 1fr); } }
 @media (max-width: 860px) {
   .nl-layout { grid-template-columns: minmax(0, 1fr); }
   .nl-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bd-nonideal { grid-template-columns: minmax(0, 1fr); }
 }
