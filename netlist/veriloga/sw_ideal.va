@@ -1,0 +1,22 @@
+// Bidirectional track/hold. The control is relative to the analog return.
+`include "constants.vams"
+`include "disciplines.vams"
+
+module bootstrapped_sw(vi, vo, smp, avdd, agnd);
+    inout vi, vo, avdd, agnd;
+    input smp;
+    electrical vi, vo, smp, avdd, agnd;
+    parameter real ron  = 50 from (0:inf);
+    parameter real roff = 1e12 from (0:inf);
+    parameter real vth  = 0.9;
+    parameter real trf  = 20p from (0:inf);
+    integer closed;
+
+    analog begin
+        @(initial_step) closed = (V(smp,agnd) >= vth);
+        @(cross(V(smp,agnd)-vth, +1, 0.2p, 1u)) closed = 1;
+        @(cross(V(smp,agnd)-vth, -1, 0.2p, 1u)) closed = 0;
+        I(vi,vo) <+ V(vi,vo) * (1.0/roff +
+                    (1.0/ron - 1.0/roff)*transition(closed,0,trf,trf));
+    end
+endmodule

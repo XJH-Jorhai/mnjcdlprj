@@ -1,0 +1,96 @@
+simulator lang=spectre
+subckt inv (a y dvdd dgnd)
+Mn (y a dgnd dgnd) nch l=180n w=600.0n m=1 nf=1 sd=540n ad=2.88e-13 as=2.88e-13 pd=2.16u ps=2.16u nrd=0.45 nrs=0.45 sa=480n sb=480n sca=0 scb=0 scc=0
+Mp (y a dvdd dvdd) pch l=180n w=1.5u m=1 nf=1 sd=540n ad=7.2e-13 as=7.2e-13 pd=3.96u ps=3.96u nrd=0.18 nrs=0.18 sa=480n sb=480n sca=0 scb=0 scc=0
+ends inv
+subckt nand2 (a b y dvdd dgnd)
+MpB (y b dvdd dvdd) pch l=180n w=1.5u m=1 nf=1 sd=540n ad=7.2e-13 as=7.2e-13 pd=3.96u ps=3.96u nrd=0.18 nrs=0.18 sa=480n sb=480n sca=0 scb=0 scc=0
+MpA (y a dvdd dvdd) pch l=180n w=1.5u m=1 nf=1 sd=540n ad=7.2e-13 as=7.2e-13 pd=3.96u ps=3.96u nrd=0.18 nrs=0.18 sa=480n sb=480n sca=0 scb=0 scc=0
+MnB (ns b dgnd dgnd) nch l=180n w=1.2u m=1 nf=1 sd=540n ad=5.76e-13 as=5.76e-13 pd=3.36u ps=3.36u nrd=0.225 nrs=0.225 sa=480n sb=480n sca=0 scb=0 scc=0
+MnA (y a ns dgnd) nch l=180n w=1.2u m=1 nf=1 sd=540n ad=5.76e-13 as=5.76e-13 pd=3.36u ps=3.36u nrd=0.225 nrs=0.225 sa=480n sb=480n sca=0 scb=0 scc=0
+ends nand2
+subckt nor2 (a b y dvdd dgnd)
+MnB (y b dgnd dgnd) nch l=180n w=600.0n m=1 nf=1 sd=540n ad=2.88e-13 as=2.88e-13 pd=2.16u ps=2.16u nrd=0.45 nrs=0.45 sa=480n sb=480n sca=0 scb=0 scc=0
+MnA (y a dgnd dgnd) nch l=180n w=600.0n m=1 nf=1 sd=540n ad=2.88e-13 as=2.88e-13 pd=2.16u ps=2.16u nrd=0.45 nrs=0.45 sa=480n sb=480n sca=0 scb=0 scc=0
+MpB (y b ps dvdd) pch l=180n w=3u m=1 nf=1 sd=540n ad=1.44e-12 as=1.44e-12 pd=6.96u ps=6.96u nrd=0.09 nrs=0.09 sa=480n sb=480n sca=0 scb=0 scc=0
+MpA (ps a dvdd dvdd) pch l=180n w=3u m=1 nf=1 sd=540n ad=1.44e-12 as=1.44e-12 pd=6.96u ps=6.96u nrd=0.09 nrs=0.09 sa=480n sb=480n sca=0 scb=0 scc=0
+ends nor2
+subckt tg (a b en en_b dvdd dgnd)
+Mn (b en a dgnd) nch l=180n w=600.0n m=1 nf=1 sd=540n ad=2.88e-13 as=2.88e-13 pd=2.16u ps=2.16u nrd=0.45 nrs=0.45 sa=480n sb=480n sca=0 scb=0 scc=0
+Mp (b en_b a dvdd) pch l=180n w=1.5u m=1 nf=1 sd=540n ad=7.2e-13 as=7.2e-13 pd=3.96u ps=3.96u nrd=0.18 nrs=0.18 sa=480n sb=480n sca=0 scb=0 scc=0
+ends tg
+subckt dff_rst (d clk arst aset q dvdd dgnd)
+XIs (aset sb dvdd dgnd) inv
+XIr (arst rb dvdd dgnd) inv
+XIck (clk clkb dvdd dgnd) inv
+XSfeedback (q sx clkb clk dvdd dgnd) tg
+XSpass (mq sx clk clkb dvdd dgnd) tg
+XMfeedback (mq mx clk clkb dvdd dgnd) tg
+XMpass (d mx clkb clk dvdd dgnd) tg
+XSs (qb sb q dvdd dgnd) nand2
+XSr (sx rb qb dvdd dgnd) nand2
+XMs (mb sb mq dvdd dgnd) nand2
+XMr (mx rb mb dvdd dgnd) nand2
+ends dff_rst
+subckt dff_en (d en clk arst q dvdd dgnd)
+XIen (en en_b dvdd dgnd) inv
+Xhold (q selected en_b en dvdd dgnd) tg
+Xwrite (d selected en en_b dvdd dgnd) tg
+Xff (selected clk arst dgnd q dvdd dgnd) dff_rst
+ends dff_en
+subckt sar_logic_8b_sync (clk rst outp outn smp eval sp6 sp5 sp4 sp3 sp2 sp1 sp0 sn6 sn5 sn4 sn3 sn2 sn1 sn0 d7 d6 d5 d4 d3 d2 d1 d0 dvdd dgnd)
+Xtrack (track_next clk dgnd rst smp dvdd dgnd) dff_rst
+Xphase9 (q8 clk rst dgnd q9 dvdd dgnd) dff_rst
+Xphase8 (q7 clk rst dgnd q8 dvdd dgnd) dff_rst
+Xphase7 (q6 clk rst dgnd q7 dvdd dgnd) dff_rst
+Xphase6 (q5 clk rst dgnd q6 dvdd dgnd) dff_rst
+Xphase5 (q4 clk rst dgnd q5 dvdd dgnd) dff_rst
+Xphase4 (q3 clk rst dgnd q4 dvdd dgnd) dff_rst
+Xphase3 (q2 clk rst dgnd q3 dvdd dgnd) dff_rst
+Xphase2 (q1 clk rst dgnd q2 dvdd dgnd) dff_rst
+Xphase1 (q0 clk rst dgnd q1 dvdd dgnd) dff_rst
+Xphase0 (q9 clk dgnd rst q0 dvdd dgnd) dff_rst
+Xeval (smp clk eval dvdd dgnd) nor2
+XcdacRstNor (q1 rst cdac_rst_b dvdd dgnd) nor2
+XtrackNor (q9 q0 track_next_b dvdd dgnd) nor2
+XcdacRstInv (cdac_rst_b cdac_rst dvdd dgnd) inv
+XtrackInv (track_next_b track_next dvdd dgnd) inv
+Xword0 (outp q9 clk rst d0 dvdd dgnd) dff_en
+Xword1 (sp0 q9 clk rst d1 dvdd dgnd) dff_en
+Xword2 (sp1 q9 clk rst d2 dvdd dgnd) dff_en
+Xword3 (sp2 q9 clk rst d3 dvdd dgnd) dff_en
+Xword4 (sp3 q9 clk rst d4 dvdd dgnd) dff_en
+Xword5 (sp4 q9 clk rst d5 dvdd dgnd) dff_en
+Xword6 (sp5 q9 clk rst d6 dvdd dgnd) dff_en
+Xword7 (sp6 q9 clk rst d7 dvdd dgnd) dff_en
+XN0 (outn q8 clk cdac_rst sn0 dvdd dgnd) dff_en
+XP0 (outp q8 clk cdac_rst sp0 dvdd dgnd) dff_en
+XN1 (outn q7 clk cdac_rst sn1 dvdd dgnd) dff_en
+XP1 (outp q7 clk cdac_rst sp1 dvdd dgnd) dff_en
+XN2 (outn q6 clk cdac_rst sn2 dvdd dgnd) dff_en
+XP2 (outp q6 clk cdac_rst sp2 dvdd dgnd) dff_en
+XN3 (outn q5 clk cdac_rst sn3 dvdd dgnd) dff_en
+XP3 (outp q5 clk cdac_rst sp3 dvdd dgnd) dff_en
+XN4 (outn q4 clk cdac_rst sn4 dvdd dgnd) dff_en
+XP4 (outp q4 clk cdac_rst sp4 dvdd dgnd) dff_en
+XN5 (outn q3 clk cdac_rst sn5 dvdd dgnd) dff_en
+XP5 (outp q3 clk cdac_rst sp5 dvdd dgnd) dff_en
+XN6 (outn q2 clk cdac_rst sn6 dvdd dgnd) dff_en
+XP6 (outp q2 clk cdac_rst sp6 dvdd dgnd) dff_en
+ends sar_logic_8b_sync
+subckt cdac_drv_7b (s6 s5 s4 s3 s2 s1 s0 bp6 bp5 bp4 bp3 bp2 bp1 bp0 vref vss_dac)
+MN0 (bp0 s0 vss_dac vss_dac) nch l=180n w=600.0n m=1 nf=1 sd=540n ad=2.88e-13 as=2.88e-13 pd=2.16u ps=2.16u nrd=0.45 nrs=0.45 sa=480n sb=480n sca=0 scb=0 scc=0
+MN1 (bp1 s1 vss_dac vss_dac) nch l=180n w=600.0n m=1 nf=1 sd=540n ad=2.88e-13 as=2.88e-13 pd=2.16u ps=2.16u nrd=0.45 nrs=0.45 sa=480n sb=480n sca=0 scb=0 scc=0
+MN2 (bp2 s2 vss_dac vss_dac) nch l=180n w=600.0n m=1 nf=1 sd=540n ad=2.88e-13 as=2.88e-13 pd=2.16u ps=2.16u nrd=0.45 nrs=0.45 sa=480n sb=480n sca=0 scb=0 scc=0
+MN3 (bp3 s3 vss_dac vss_dac) nch l=180n w=1u m=1 nf=1 sd=540n ad=4.8e-13 as=4.8e-13 pd=2.96u ps=2.96u nrd=0.27 nrs=0.27 sa=480n sb=480n sca=0 scb=0 scc=0
+MN4 (bp4 s4 vss_dac vss_dac) nch l=180n w=2u m=1 nf=1 sd=540n ad=9.6e-13 as=9.6e-13 pd=4.96u ps=4.96u nrd=0.135 nrs=0.135 sa=480n sb=480n sca=0 scb=0 scc=0
+MN5 (bp5 s5 vss_dac vss_dac) nch l=180n w=4u m=1 nf=1 sd=540n ad=1.92e-12 as=1.92e-12 pd=8.96u ps=8.96u nrd=0.0675 nrs=0.0675 sa=480n sb=480n sca=0 scb=0 scc=0
+MN6 (bp6 s6 vss_dac vss_dac) nch l=180n w=8u m=1 nf=1 sd=540n ad=3.84e-12 as=3.84e-12 pd=16.96u ps=16.96u nrd=0.03375 nrs=0.03375 sa=480n sb=480n sca=0 scb=0 scc=0
+MP0 (bp0 s0 vref vref) pch l=180n w=1.5u m=1 nf=1 sd=540n ad=7.2e-13 as=7.2e-13 pd=3.96u ps=3.96u nrd=0.18 nrs=0.18 sa=480n sb=480n sca=0 scb=0 scc=0
+MP1 (bp1 s1 vref vref) pch l=180n w=1.5u m=1 nf=1 sd=540n ad=7.2e-13 as=7.2e-13 pd=3.96u ps=3.96u nrd=0.18 nrs=0.18 sa=480n sb=480n sca=0 scb=0 scc=0
+MP2 (bp2 s2 vref vref) pch l=180n w=1.5u m=1 nf=1 sd=540n ad=7.2e-13 as=7.2e-13 pd=3.96u ps=3.96u nrd=0.18 nrs=0.18 sa=480n sb=480n sca=0 scb=0 scc=0
+MP3 (bp3 s3 vref vref) pch l=180n w=2u m=1 nf=1 sd=540n ad=9.6e-13 as=9.6e-13 pd=4.96u ps=4.96u nrd=0.135 nrs=0.135 sa=480n sb=480n sca=0 scb=0 scc=0
+MP4 (bp4 s4 vref vref) pch l=180n w=4u m=1 nf=1 sd=540n ad=1.92e-12 as=1.92e-12 pd=8.96u ps=8.96u nrd=0.0675 nrs=0.0675 sa=480n sb=480n sca=0 scb=0 scc=0
+MP5 (bp5 s5 vref vref) pch l=180n w=8u m=1 nf=1 sd=540n ad=3.84e-12 as=3.84e-12 pd=16.96u ps=16.96u nrd=0.03375 nrs=0.03375 sa=480n sb=480n sca=0 scb=0 scc=0
+MP6 (bp6 s6 vref vref) pch l=180n w=16u m=1 nf=1 sd=540n ad=7.68e-12 as=7.68e-12 pd=32.96u ps=32.96u nrd=0.016875 nrs=0.016875 sa=480n sb=480n sca=0 scb=0 scc=0
+ends cdac_drv_7b

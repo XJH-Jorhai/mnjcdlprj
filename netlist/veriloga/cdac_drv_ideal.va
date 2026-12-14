@@ -1,0 +1,30 @@
+// Each side starts at vref. A high control discharges exactly one bottom plate.
+`include "constants.vams"
+`include "disciplines.vams"
+
+module cdac_drv_7b(s6, s5, s4, s3, s2, s1, s0,
+    bp6, bp5, bp4, bp3, bp2, bp1, bp0, vref, vss_dac);
+    input s6, s5, s4, s3, s2, s1, s0;
+    output bp6, bp5, bp4, bp3, bp2, bp1, bp0;
+    inout vref, vss_dac;
+    electrical s6, s5, s4, s3, s2, s1, s0;
+    electrical bp6, bp5, bp4, bp3, bp2, bp1, bp0, vref, vss_dac;
+    parameter real vth = 0.9;
+    parameter real trf = 20p from (0:inf);
+    analog begin
+        @(cross(V(s6,vss_dac)-vth,0,0.2p,1u)) ;
+        @(cross(V(s5,vss_dac)-vth,0,0.2p,1u)) ;
+        @(cross(V(s4,vss_dac)-vth,0,0.2p,1u)) ;
+        @(cross(V(s3,vss_dac)-vth,0,0.2p,1u)) ;
+        @(cross(V(s2,vss_dac)-vth,0,0.2p,1u)) ;
+        @(cross(V(s1,vss_dac)-vth,0,0.2p,1u)) ;
+        @(cross(V(s0,vss_dac)-vth,0,0.2p,1u)) ;
+        V(bp6,vss_dac) <+ V(vref,vss_dac)*transition(V(s6,vss_dac) < vth,0,trf,trf);
+        V(bp5,vss_dac) <+ V(vref,vss_dac)*transition(V(s5,vss_dac) < vth,0,trf,trf);
+        V(bp4,vss_dac) <+ V(vref,vss_dac)*transition(V(s4,vss_dac) < vth,0,trf,trf);
+        V(bp3,vss_dac) <+ V(vref,vss_dac)*transition(V(s3,vss_dac) < vth,0,trf,trf);
+        V(bp2,vss_dac) <+ V(vref,vss_dac)*transition(V(s2,vss_dac) < vth,0,trf,trf);
+        V(bp1,vss_dac) <+ V(vref,vss_dac)*transition(V(s1,vss_dac) < vth,0,trf,trf);
+        V(bp0,vss_dac) <+ V(vref,vss_dac)*transition(V(s0,vss_dac) < vth,0,trf,trf);
+    end
+endmodule

@@ -160,7 +160,7 @@
         { "name": "dvdd, dgnd", "dir": "supply", "desc": "数字域" }
       ],
       "specs": [
-        { "item": "功能与无冒险验证", "target": "0 ~ 255 全码正确", "method": "cdac_rst = q1 | rst 消除 q9 → q0 末拍保持时间冒险", "status": "pass", "measured": "3 帧 [192,85,170] 全通过，0 竞争冒险（SS 85°C）" },
+        { "item": "功能与无冒险验证", "target": "0 ~ 255 全码正确", "method": "cdac_rst = q1 | rst 消除 q9 → q0 末拍保持时间冒险", "status": "pass", "measured": "256/256 全码 0 缺码，1,166 管混合闭环 ENOB 8.1189 bit / 241.4 μW" },
         { "item": "时序总延时（SS 角，85 °C）", "target": "tck2q + tdrv < 1.5 ns", "method": "为 CDAC 建立留出 > 3.5 ns（半周期 5 ns）", "status": "pass", "measured": "0.737 ns（dff_rst 0.214 ns，余量 0.763 ns）" },
         { "item": "64C 底极板建立时间", "target": "< 3.0 ns（误差 < 0.5 LSB）", "method": "驱动 1.28 pF 从 1.8 V 切至 0 V，反相器按二进制放大", "status": "pass", "measured": "1.524 ns（< 7 mV，SS 85°C，余量 1.476 ns）" },
         { "item": "数字 + 驱动总动态功耗", "target": "< 800 μW", "method": "100 MHz 瞬态平均功耗", "status": "pass", "measured": "TT 249.2 μW / FF 259.7 μW（逻辑 66% + 驱动 34%）" },
@@ -366,6 +366,12 @@
     { "tab": "presim", "title": "64C 底极板驱动下降沿建立（SS 85°C）", "role": "role_c", "image": "docs/assets/role_c/cdac_64c_settling_ss.png",
       "caption": "SS 85°C 驱动 1.28 pF（64Cu）实测：clk→bp6 50% 延时 0.737 ns（< 1.5 ns），进入 7 mV（0.5 LSB）建立时间 1.524 ns（< 3.0 ns，余量 1.476 ns）。",
       "expected": "docs/assets/role_c/cdac_64c_settling_ss.png" },
+    { "tab": "presim", "title": "T1 纯理想 Verilog-A 顶层闭环 FFT（N = 64）", "role": "top", "image": "docs/assets/role_c/va_ideal_closedloop_fft.png",
+      "caption": "10 MS/s（N=64, M=19, fin=2.96875 MHz）Spectre 实测 SNDR 50.636 dB、SFDR 56.489 dB、ENOB 8.1189 bit（短窗统计涨落）。4 个模块按套件说明映射到共享模板，512 次判决无错拍。",
+      "expected": "docs/assets/role_c/va_ideal_closedloop_fft.png" },
+    { "tab": "presim", "title": "T2 Role C 真实晶体管混合闭环 FFT（1,166 MOS）", "role": "role_c", "image": "docs/assets/role_c/mixed_role_c_closedloop_fft.png",
+      "caption": "TT 27°C、1.8 V 下，真实 SAR 逻辑与双侧驱动接入理想前端，64/64 码字与理想闭环一致（ENOB 8.1189 bit）。正弦输入下数字与驱动平均功耗 241.4 μW，另测 256 个码中心无缺码。",
+      "expected": "docs/assets/role_c/mixed_role_c_closedloop_fft.png" },
     { "tab": "presim", "title": "顶层全晶体管前仿 FFT", "role": "top", "image": null,
       "caption": "目标：64/128 点相干 FFT ENOB ≥ 7.6 bit（SNDR ≥ 47.5 dB），TT/SS/FF 三角。",
       "expected": "docs/assets/role_a/top_presim_fft.png" },
@@ -415,6 +421,7 @@
     { "group": "核心文档", "title": "设计报告（Markdown 持续更新版）", "desc": "随设计推进逐步填入仿真与版图数据", "path": "docs/SAR_ADC_Design_Report.md", "kind": "md" },
     { "group": "核心文档", "title": "接口契约与分工", "desc": "TEAM_PLAN_AND_SPEC：端口、极性、电源域、指标预算与 Gate", "path": "docs/TEAM_PLAN_AND_SPEC.md", "kind": "md" },
     { "group": "核心文档", "title": "加固版 Spectre 网表蓝图", "desc": "sar_adc_8b_template.scs：核对子电路端口顺序", "path": "netlist/sar_adc_8b_template.scs", "kind": "netlist" },
+    { "group": "核心文档", "title": "Verilog-A 顶层闭环上手套件", "desc": "netlist/veriloga/README.md：4 个理想 .va 模型、测试台与混合替换指南", "path": "netlist/veriloga/README.md", "kind": "md" },
     { "group": "核心文档", "title": "行为级指标汇总 JSON", "desc": "sim/outputs/metrics_summary.json（run_behavioral_sim.py 生成）", "path": "sim/outputs/metrics_summary.json", "kind": "data" },
     { "group": "核心文档", "title": "Cadence CSV 评估脚本", "desc": "eval_cadence_csv.py：前仿 / 后仿码值 → SNDR / ENOB", "path": "sim/eval_cadence_csv.py", "kind": "code" },
 

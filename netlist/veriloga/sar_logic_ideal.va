@@ -1,0 +1,85 @@
+// q0, q1 track. q2..q9 evaluate D7..D0 during the low clock half.
+// sp6/sn6 drive 64 Cu. The final decision needs no capacitor.
+`include "constants.vams"
+`include "disciplines.vams"
+
+module sar_logic_8b_sync(clk, rst, outp, outn, smp, eval,
+    sp6, sp5, sp4, sp3, sp2, sp1, sp0,
+    sn6, sn5, sn4, sn3, sn2, sn1, sn0,
+    d7, d6, d5, d4, d3, d2, d1, d0, dvdd, dgnd);
+    input clk, rst, outp, outn;
+    output smp, eval;
+    output sp6, sp5, sp4, sp3, sp2, sp1, sp0;
+    output sn6, sn5, sn4, sn3, sn2, sn1, sn0;
+    output d7, d6, d5, d4, d3, d2, d1, d0;
+    inout dvdd, dgnd;
+    electrical clk, rst, outp, outn, smp, eval, dvdd, dgnd;
+    electrical sp6, sp5, sp4, sp3, sp2, sp1, sp0;
+    electrical sn6, sn5, sn4, sn3, sn2, sn1, sn0;
+    electrical d7, d6, d5, d4, d3, d2, d1, d0;
+    parameter real vth = 0.9;
+    parameter real trf = 20p from (0:inf);
+    integer phase, clk_high, pos, neg, word, cdac_rst;
+
+    analog begin
+        @(initial_step) begin
+            phase = 0;
+            clk_high = (V(clk,dgnd) >= vth);
+            pos = 0; neg = 0; word = 0;
+            cdac_rst = (V(rst,dgnd) >= vth);
+        end
+        @(cross(V(rst,dgnd)-vth, +1, 0.2p, 1u)) begin
+            phase = 0;
+            pos = 0; neg = 0; word = 0;
+            cdac_rst = 1;
+        end
+        @(cross(V(rst,dgnd)-vth, -1, 0.2p, 1u)) cdac_rst = (phase == 1);
+        @(cross(V(clk,dgnd)-vth, -1, 0.2p, 1u)) clk_high = 0;
+        @(cross(V(clk,dgnd)-vth, +1, 0.2p, 1u)) begin
+            clk_high = 1;
+            if (V(rst,dgnd) >= vth) begin
+                phase = 0;
+                word = 0;
+            end else begin
+                // Read the completed phase before advancing the one-hot ring.
+                if (phase == 9)
+                    word = 2*pos + (V(outp,dgnd) >= vth);
+                else if (phase >= 2) begin
+                    if (V(outp,dgnd) >= vth) pos = pos | (1 << (8-phase));
+                    if (V(outn,dgnd) >= vth) neg = neg | (1 << (8-phase));
+                end
+                phase = (phase == 9) ? 0 : phase + 1;
+            end
+            // Keep the previous bottom plates intact throughout q0.
+            cdac_rst = (phase == 1) || (V(rst,dgnd) >= vth);
+            if (cdac_rst) begin
+                pos = 0;
+                neg = 0;
+            end
+        end
+        V(smp,dgnd)  <+ V(dvdd,dgnd)*transition(phase < 2,0,trf,trf);
+        V(eval,dgnd) <+ V(dvdd,dgnd)*transition((phase >= 2) && !clk_high,0,trf,trf);
+        V(sp6,dgnd) <+ V(dvdd,dgnd)*transition((pos >> 6) & 1,0,trf,trf);
+        V(sp5,dgnd) <+ V(dvdd,dgnd)*transition((pos >> 5) & 1,0,trf,trf);
+        V(sp4,dgnd) <+ V(dvdd,dgnd)*transition((pos >> 4) & 1,0,trf,trf);
+        V(sp3,dgnd) <+ V(dvdd,dgnd)*transition((pos >> 3) & 1,0,trf,trf);
+        V(sp2,dgnd) <+ V(dvdd,dgnd)*transition((pos >> 2) & 1,0,trf,trf);
+        V(sp1,dgnd) <+ V(dvdd,dgnd)*transition((pos >> 1) & 1,0,trf,trf);
+        V(sp0,dgnd) <+ V(dvdd,dgnd)*transition((pos >> 0) & 1,0,trf,trf);
+        V(sn6,dgnd) <+ V(dvdd,dgnd)*transition((neg >> 6) & 1,0,trf,trf);
+        V(sn5,dgnd) <+ V(dvdd,dgnd)*transition((neg >> 5) & 1,0,trf,trf);
+        V(sn4,dgnd) <+ V(dvdd,dgnd)*transition((neg >> 4) & 1,0,trf,trf);
+        V(sn3,dgnd) <+ V(dvdd,dgnd)*transition((neg >> 3) & 1,0,trf,trf);
+        V(sn2,dgnd) <+ V(dvdd,dgnd)*transition((neg >> 2) & 1,0,trf,trf);
+        V(sn1,dgnd) <+ V(dvdd,dgnd)*transition((neg >> 1) & 1,0,trf,trf);
+        V(sn0,dgnd) <+ V(dvdd,dgnd)*transition((neg >> 0) & 1,0,trf,trf);
+        V(d7,dgnd) <+ V(dvdd,dgnd)*transition((word >> 7) & 1,0,trf,trf);
+        V(d6,dgnd) <+ V(dvdd,dgnd)*transition((word >> 6) & 1,0,trf,trf);
+        V(d5,dgnd) <+ V(dvdd,dgnd)*transition((word >> 5) & 1,0,trf,trf);
+        V(d4,dgnd) <+ V(dvdd,dgnd)*transition((word >> 4) & 1,0,trf,trf);
+        V(d3,dgnd) <+ V(dvdd,dgnd)*transition((word >> 3) & 1,0,trf,trf);
+        V(d2,dgnd) <+ V(dvdd,dgnd)*transition((word >> 2) & 1,0,trf,trf);
+        V(d1,dgnd) <+ V(dvdd,dgnd)*transition((word >> 1) & 1,0,trf,trf);
+        V(d0,dgnd) <+ V(dvdd,dgnd)*transition((word >> 0) & 1,0,trf,trf);
+    end
+endmodule

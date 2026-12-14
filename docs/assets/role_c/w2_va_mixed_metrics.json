@@ -1,0 +1,507 @@
+{
+  "order_id": "WO-VA-01",
+  "status": "DONE",
+  "base_commit": "bd3760d8cc89f4253040daa93b165b1e51d9555c",
+  "gate_results": {
+    "Gate-1": {
+      "result": "PASS",
+      "test": "T1",
+      "minimum_ENOB_bit": 7.9,
+      "minimum_SNDR_dB": 49.3
+    },
+    "Gate-2": {
+      "result": "PASS",
+      "tests": [
+        "T2",
+        "T2_code_centres"
+      ],
+      "minimum_ENOB_bit": 7.8,
+      "minimum_SNDR_dB": 48.7,
+      "missing_codes": 0,
+      "timing_errors": 0
+    },
+    "Gate-3": {
+      "result": "PASS",
+      "basis": "按用户确认的映射判定，保留原模板。",
+      "exact_work_order_ports": 58,
+      "native_role_c_ports_exact": 46,
+      "legacy_template_literal_identical": false,
+      "legacy_template_unchanged": true,
+      "library_files_unchanged": 92,
+      "staged_files": 0,
+      "forbidden_in_delivery": 0
+    }
+  },
+  "conditions": {
+    "simulator": "Cadence Spectre 18.1.0.077 on Linux",
+    "analog_front_end": "Ideal Ron/Roff sampling switches, 128 Cu per side, edge-triggered ideal SR comparator",
+    "real_role_c": "TT, 27 C, 1.8 V, 180 nm MOS, 1 controller and 2 seven-bit drivers",
+    "VDD_V": 1.8,
+    "VREF_V": 1.8,
+    "Vcm_V": 0.9,
+    "input_peak_per_side_V": 0.891,
+    "differential_Vpp": 3.564,
+    "initial_phase_deg": [
+      0,
+      180
+    ],
+    "fs_Hz": 10000000,
+    "fclk_Hz": 100000000,
+    "fin_Hz": 2968750,
+    "N": 64,
+    "M": 19,
+    "window": "rect",
+    "f_bin_Hz": 156250,
+    "cu_F": 2e-14,
+    "side_total_F": 2.56e-12,
+    "per_data_pin_load_F": 1e-15,
+    "clock_edge_ps": 100,
+    "rst_release_ns": 2,
+    "first_latch_ns": 95,
+    "discarded_frames": 2,
+    "first_read_ns": 299,
+    "period_ns": 100,
+    "nominal_stop_us": 6.6,
+    "decode_threshold_V": 0.9,
+    "tt_noise_section": "stat_noise model definitions, transient noise disabled",
+    "short_run_used": false
+  },
+  "results": {
+    "T1": {
+      "samples": {
+        "file": "docs/assets/role_c/va_ideal_closedloop.csv",
+        "sha256": "4e3dc7bd0be0e7b16030996cf410df9d5ad1dd22bff3edef731ea41de3149954",
+        "git_lf_sha256": "85555119b5d477c005240b16aced03276b2c7de295341263e3040bd68a37fdc7"
+      },
+      "run_id": "ideal_fft_oddp6ibl",
+      "spectre_log_sha256": "ddb85d34c5c099be400a476611a5d3ea522dcc7afa287ef3ee2e9ec5637a26c5",
+      "generated_bench_sha256": "ba1353646cb5e6d96fe407a109abcf3ff15ab06800f1f9af0ce2adb89c8842e4",
+      "raw_checks_sha256": "1cb7adca36288808b9c5c4ad2480efc24076dccfeacae29c529d9e9ac6d2da37",
+      "spectre_exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "notices": 0,
+      "engine": "Spectre",
+      "elapsed_s": 7.897971475998929,
+      "N": 64,
+      "M": 19,
+      "transient_points": 50433,
+      "decisions_checked": 512,
+      "frames_verified": 64,
+      "timing": {
+        "clk": {
+          "rise_count": 640,
+          "fall_count": 640,
+          "expected_each": 640,
+          "max_abs_error_ns": 1.8189894035458565e-12,
+          "ok": true
+        },
+        "smp": {
+          "rise_count": 64,
+          "fall_count": 64,
+          "expected_each": 64,
+          "max_abs_error_ns": 0.010000027778914955,
+          "ok": true
+        },
+        "eval": {
+          "rise_count": 512,
+          "fall_count": 512,
+          "expected_each": 512,
+          "max_abs_error_ns": 0.010000027778460208,
+          "ok": true
+        }
+      },
+      "off_window_bus_transitions": 0,
+      "conversion_or_timing_errors": 0,
+      "min_bus_threshold_margin_V": 0.9,
+      "min_comparator_margin_V": 0.0003438331605033207,
+      "max_step_residual_error_V": 4.354916176372431e-08,
+      "code_range": [
+        1,
+        254
+      ],
+      "bsim4_device_count": 0,
+      "SNR_dB": 52.23150878840784,
+      "SNDR_dB": 50.63550193558158,
+      "SFDR_dB": 56.48915397113447,
+      "THD_dB": 55.756589935925646,
+      "ENOB": 8.118854142123187,
+      "independent_sine_fit_SNDR_dB": 50.63550193558146,
+      "fundamental_dBFS": -0.09219327083343745,
+      "fft": {
+        "file": "docs/assets/role_c/va_ideal_closedloop_fft.png",
+        "sha256": "a57383d3685eb938eebe5f565455f0c316a3e25a345be32ab6ca46c27998dd44"
+      },
+      "repeat": {
+        "run_id": "ideal_fft_b8ogqbof",
+        "elapsed_s": 6.839552473997173,
+        "spectre_exit_code": 0,
+        "comparison": "byte-identical bench and sample CSV",
+        "sample_sha256": "4e3dc7bd0be0e7b16030996cf410df9d5ad1dd22bff3edef731ea41de3149954"
+      },
+      "result": "PASS"
+    },
+    "T2": {
+      "samples": {
+        "file": "docs/assets/role_c/mixed_role_c_closedloop.csv",
+        "sha256": "574f66e99a78695e8eb1911bd513700ed588f90ffe7239f33c5faafead985161",
+        "git_lf_sha256": "d4b7c46ceaa34cbea299b3cef36eed019213ca1d3a2d78eb44835bfff2e497d7"
+      },
+      "run_id": "mixed_fft_rju5_efy",
+      "spectre_log_sha256": "8271db356298ffb107cc43c2cb607dbe0df426b3645665dbedf64f61f3f27d07",
+      "generated_bench_sha256": "9847a08a66684af798bf2a9b74426ac5749905f972bfc29c721ad439aa31ab6d",
+      "raw_checks_sha256": "7d005bcbc6c310f86986e9bec44e1d1c4d77c9311fb5899a469d9d8f3c0142c3",
+      "spectre_exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "notices": 3,
+      "engine": "APS",
+      "elapsed_s": 102.98026930099877,
+      "N": 64,
+      "M": 19,
+      "transient_points": 142726,
+      "decisions_checked": 512,
+      "frames_verified": 64,
+      "timing": {
+        "clk": {
+          "rise_count": 640,
+          "fall_count": 640,
+          "expected_each": 640,
+          "max_abs_error_ns": 1.8189894035458565e-12,
+          "ok": true
+        },
+        "smp": {
+          "rise_count": 64,
+          "fall_count": 64,
+          "expected_each": 64,
+          "max_abs_error_ns": 0.167607017719547,
+          "ok": true
+        },
+        "eval": {
+          "rise_count": 512,
+          "fall_count": 512,
+          "expected_each": 512,
+          "max_abs_error_ns": 0.038977947328930895,
+          "ok": true
+        }
+      },
+      "off_window_bus_transitions": 0,
+      "conversion_or_timing_errors": 0,
+      "min_bus_threshold_margin_V": 0.8999978401559103,
+      "min_comparator_margin_V": 0.000607777255892436,
+      "max_step_residual_error_V": 2.882320537331111e-06,
+      "code_range": [
+        1,
+        254
+      ],
+      "bsim4_device_count": 1166,
+      "power": {
+        "averaging_window_ns": [
+          199.0,
+          6599.0
+        ],
+        "dvdd_uW": 161.68533413635103,
+        "vref_uW": 79.73879388336577,
+        "avdd_uW": 0.0,
+        "total_uW": 241.42412801971682
+      },
+      "SNR_dB": 52.23150878840784,
+      "SNDR_dB": 50.63550193558158,
+      "SFDR_dB": 56.48915397113447,
+      "THD_dB": 55.756589935925646,
+      "ENOB": 8.118854142123187,
+      "independent_sine_fit_SNDR_dB": 50.63550193558146,
+      "fundamental_dBFS": -0.09219327083343745,
+      "fft": {
+        "file": "docs/assets/role_c/mixed_role_c_closedloop_fft.png",
+        "sha256": "dd7effdbfc0d29cfc2f70aba0ed344fed99441e2da928ec97104c4d0130ca7f3"
+      },
+      "repeat": {
+        "run_id": "mixed_fft_v4itcoye",
+        "elapsed_s": 101.4820606669964,
+        "spectre_exit_code": 0,
+        "comparison": "byte-identical bench and sample CSV",
+        "sample_sha256": "574f66e99a78695e8eb1911bd513700ed588f90ffe7239f33c5faafead985161"
+      },
+      "result": "PASS"
+    },
+    "T2_code_centres": {
+      "samples": {
+        "file": "docs/assets/role_c/mixed_role_c_ramp.csv",
+        "sha256": "1394a4fc5ab4f824d0872b430a47cb95e6a6f599eb5531cf4c927d5e59281298",
+        "git_lf_sha256": "3651e216ebd96dd762cd66b73a6839f91abe59f0a15524ddcb40648ef16b31bb"
+      },
+      "run_id": "mixed_ramp_fp0z8rd2",
+      "spectre_log_sha256": "18dc88c0f488e63cb5fed2ab1c74b0e7c612ad02b71093c3a641b3c0d872855d",
+      "generated_bench_sha256": "9db6a331864f538e42b66e163e3f8890d4cdb3339f4ebc1bea0debb17bb1ae66",
+      "raw_checks_sha256": "52ec1bdfb5e35152d970c50714dee9f61f447aa964891b501c8b110b4cf0776a",
+      "spectre_exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "notices": 3,
+      "engine": "APS",
+      "elapsed_s": 388.6663161280012,
+      "N": 256,
+      "M": null,
+      "transient_points": 557840,
+      "decisions_checked": 2048,
+      "frames_verified": 256,
+      "timing": {
+        "clk": {
+          "rise_count": 2560,
+          "fall_count": 2560,
+          "expected_each": 2560,
+          "max_abs_error_ns": 7.275957614183426e-12,
+          "ok": true
+        },
+        "smp": {
+          "rise_count": 256,
+          "fall_count": 256,
+          "expected_each": 256,
+          "max_abs_error_ns": 0.16760156502385826,
+          "ok": true
+        },
+        "eval": {
+          "rise_count": 2048,
+          "fall_count": 2048,
+          "expected_each": 2048,
+          "max_abs_error_ns": 0.038980544471655776,
+          "ok": true
+        }
+      },
+      "off_window_bus_transitions": 0,
+      "conversion_or_timing_errors": 0,
+      "min_bus_threshold_margin_V": 0.8999976881638043,
+      "min_comparator_margin_V": 0.007008098367117858,
+      "max_step_residual_error_V": 4.133886519214723e-06,
+      "code_range": [
+        0,
+        255
+      ],
+      "bsim4_device_count": 1166,
+      "power": {
+        "averaging_window_ns": [
+          199.0,
+          25799.0
+        ],
+        "dvdd_uW": 158.36165448946838,
+        "vref_uW": 99.07342086304072,
+        "avdd_uW": 0.0,
+        "total_uW": 257.4350753525091
+      },
+      "missing_codes": [],
+      "missing_count": 0,
+      "sequence": "0..255",
+      "ordered": true,
+      "monotone": true,
+      "independent_ramp_cli_missing_codes": false,
+      "purpose": "逐码中心覆盖和时序核验，每码一帧，非精密 DNL/INL 测量。",
+      "result": "PASS"
+    }
+  },
+  "comparisons": {
+    "T1_T2_identical_held_words": 64,
+    "T1_T2_max_abs_held_differential_delta_mV": 0.8228293030413392,
+    "explanation": "T1 与 T2 的模拟保持电压不同，64 个稳定输出码相同，因此两份频谱的数值相同。有限相干记录的量化误差与相位相关，8.1189 bit 不代表实际硬件分辨率超过 8 bit。"
+  },
+  "power_method": "在 64 个整帧区间 [199 ns, 6599 ns] 上按实际自适应步长对各供电源正端电流的 -1.8 V × I 进行梯形积分，再除以时长。包含逻辑、两路驱动和参考端终端电容。理想开关和比较器不建模内部功耗，外部时钟、复位与信号源的激励功率不计。T1 的理想源供电读数无物理功耗意义。",
+  "method": {
+    "decoder": "sim/eval_cadence_csv.py",
+    "fft_cli": "--fs 10000000 --count 64 --fin-bin 19 --window rect",
+    "metric_convention": "DC removed, positive fundamental-to-harmonics THD, ENOB=(SNDR_dB-1.76)/6.02. Each FFT was checked by least-squares sine fitting.",
+    "decoding": "D7..D0 analog voltages sampled at 0.9 V threshold. Cross-checks use held differential, actual eight comparator decisions, prior-frame word stability, switching polarity, pulse counts and timing. Mixed mode also monitors q0..q9 and cdac_rst.",
+    "timing_limits": "Nominal edges within 1 ns. No D-bit threshold crossing outside [94.99,96.0] ns modulo 100 ns.",
+    "figure_renderer": "netlist/veriloga/plot_fft.py",
+    "evaluator_sha256": "bc69cd3e3b8b18edc30a25cbf60002dee341c67bdfe79d81728d3fd1fdf962e4",
+    "fft_code_sha256": "b9846b8e2677beaea59ff2cb5e456b74f78f7e574c3cc98edd8a9a93fde00be6"
+  },
+  "ports": {
+    "bootstrapped_sw": {
+      "filename": "sw_ideal.va",
+      "terminals": [
+        "vi",
+        "vo",
+        "smp",
+        "avdd",
+        "agnd"
+      ],
+      "port_count": 5,
+      "matches_work_order": true,
+      "role_c_native_exact": null,
+      "template_literal": false,
+      "legacy_template_terminals": [
+        "vi",
+        "vo",
+        "smp",
+        "vdd",
+        "vss"
+      ],
+      "legacy_mapping": {
+        "vdd": "avdd",
+        "vss": "agnd"
+      },
+      "matches_after_mapping": true
+    },
+    "strong_arm_comp": {
+      "filename": "comp_ideal.va",
+      "terminals": [
+        "vip",
+        "vin",
+        "eval",
+        "outp",
+        "outn",
+        "avdd",
+        "agnd"
+      ],
+      "port_count": 7,
+      "matches_work_order": true,
+      "role_c_native_exact": null,
+      "template_literal": false,
+      "legacy_template_terminals": [
+        "vip",
+        "vin",
+        "eval",
+        "outp",
+        "outn",
+        "vdd",
+        "vss"
+      ],
+      "legacy_mapping": {
+        "vdd": "avdd",
+        "vss": "agnd"
+      },
+      "matches_after_mapping": true
+    },
+    "sar_logic_8b_sync": {
+      "filename": "sar_logic_ideal.va",
+      "terminals": [
+        "clk",
+        "rst",
+        "outp",
+        "outn",
+        "smp",
+        "eval",
+        "sp6",
+        "sp5",
+        "sp4",
+        "sp3",
+        "sp2",
+        "sp1",
+        "sp0",
+        "sn6",
+        "sn5",
+        "sn4",
+        "sn3",
+        "sn2",
+        "sn1",
+        "sn0",
+        "d7",
+        "d6",
+        "d5",
+        "d4",
+        "d3",
+        "d2",
+        "d1",
+        "d0",
+        "dvdd",
+        "dgnd"
+      ],
+      "port_count": 30,
+      "matches_work_order": true,
+      "role_c_native_exact": true,
+      "template_literal": false,
+      "legacy_template_terminals": [
+        "clk",
+        "rst",
+        "outp",
+        "outn",
+        "smp",
+        "eval",
+        "sp6",
+        "sp5",
+        "sp4",
+        "sp3",
+        "sp2",
+        "sp1",
+        "sp0",
+        "sn6",
+        "sn5",
+        "sn4",
+        "sn3",
+        "sn2",
+        "sn1",
+        "sn0",
+        "d7",
+        "d6",
+        "d5",
+        "d4",
+        "d3",
+        "d2",
+        "d1",
+        "d0",
+        "vdd",
+        "vss"
+      ],
+      "legacy_mapping": {
+        "vdd": "dvdd",
+        "vss": "dgnd"
+      },
+      "matches_after_mapping": true
+    },
+    "cdac_drv_7b": {
+      "filename": "cdac_drv_ideal.va",
+      "terminals": [
+        "s6",
+        "s5",
+        "s4",
+        "s3",
+        "s2",
+        "s1",
+        "s0",
+        "bp6",
+        "bp5",
+        "bp4",
+        "bp3",
+        "bp2",
+        "bp1",
+        "bp0",
+        "vref",
+        "vss_dac"
+      ],
+      "port_count": 16,
+      "matches_work_order": true,
+      "role_c_native_exact": true,
+      "template_literal": false,
+      "legacy_template_terminals": null,
+      "legacy_mapping": {
+        "container": "cdac_8b_single",
+        "drives": "Xdrv6..Xdrv0",
+        "positive": "vref",
+        "vss": "vss_dac"
+      },
+      "matches_after_mapping": true
+    }
+  },
+  "template": {
+    "file": "netlist/sar_adc_8b_template.scs",
+    "sha256": "69d3b450314667ad2c0a9762744cff1a6a9b381e6e1d3f05d748987427f8e6e6"
+  },
+  "kit_files_sha256": {
+    "cdac_drv_ideal.va": "6df22a61f787a44e3bc2cc75f0f57ca241cd93cf87eaaefa8433806fbbba0264",
+    "comp_ideal.va": "69579b97c7e67ccf3cc0222b1cbed511e79c2d5c5fe9bba9cfd55b009c95258f",
+    "export_samples.py": "ce0a5d20f7a8fef6168e7d912e68ec4c22c9123ad39607bb035c6eef187cbdad",
+    "plot_fft.py": "c91c101acb0cd6fc8ecccd80276aa70f98479e02c043724ebf4670ebbec743ae",
+    "README.md": "729dcee146e0a00a0422eb4038b014e7b5a83c23e66ad8c662eaf46e39e8aa50",
+    "role_c_export.scs": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+    "run_closedloop.py": "af410c8cdf3fd0c4a095c7cb2c826cb72886a487452d1c4377129ebde62438c5",
+    "sar_logic_ideal.va": "9c8ed752da769dd9b0592a8eb23ddbe0d31d6258bc1a7bca252610922a27c559",
+    "sw_ideal.va": "5526a5bf178db9984b50c79281dcc0902e8e7bfb06657448cbba2618f7279238",
+    "tb_sar_va_closedloop.scs": "ba1353646cb5e6d96fe407a109abcf3ff15ab06800f1f9af0ce2adb89c8842e4"
+  },
+  "starter_zip_sha256": "41a1e0e9aac56d325cbd7f0441b8d231afb7ac9c4f897aef9507f234832894c2",
+  "anomalies": [
+    "按确认保留共享模板。模板三组 vdd/vss 需按域映射，cdac_8b_single 内嵌的七个反相器对应独立 cdac_drv_7b。",
+    "T2 及码中心斜坡各有 3 条仿真提示，涉及 3 个 0 V 回流源合并、启用 APS 和双线程。错误和警告均为 0。",
+    "测试台给八路数字输出各接 1 fF 测量负载。两组 FFT 均未降点。"
+  ]
+}

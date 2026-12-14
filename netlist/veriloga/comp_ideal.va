@@ -1,0 +1,27 @@
+// Regeneration followed by an SR latch. Precharge leaves the outputs intact.
+`include "constants.vams"
+`include "disciplines.vams"
+
+module strong_arm_comp(vip, vin, eval, outp, outn, avdd, agnd);
+    input vip, vin, eval;
+    output outp, outn;
+    inout avdd, agnd;
+    electrical vip, vin, eval, outp, outn, avdd, agnd;
+    parameter real vos = 0;
+    parameter real td  = 50p from [0:inf);
+    parameter real trf = 20p from (0:inf);
+    parameter real vth = 0.9;
+    integer decision;
+    real ramp, level;
+
+    analog begin
+        @(initial_step) decision = 0;
+        @(cross(V(eval,agnd)-vth, +1, 0.2p, 1u))
+            decision = (V(vip,vin) + vos >= 0);
+        // Zero endpoint slope avoids current steps at a capacitive MOS input.
+        ramp = transition(decision,td,trf,trf);
+        level = ramp*ramp*(3.0-2.0*ramp);
+        V(outp,agnd) <+ V(avdd,agnd)*level;
+        V(outn,agnd) <+ V(avdd,agnd)*(1.0-level);
+    end
+endmodule
