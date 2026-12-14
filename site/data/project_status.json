@@ -1,25 +1,25 @@
 {
   "$comment": "全站唯一数据源。字段说明见 site/README.md。路径一律写成相对仓库根目录的形式（如 sim/outputs/xxx.png、docs/assets/role_a/xxx.png）。",
   "project": {
-    "name": "8-bit 1 MS/s Differential Monotonic SAR ADC",
-    "title": "TSMC 180nm 8-bit 1 MS/s 全差分单调开关 SAR ADC",
+    "name": "8-bit 10 MS/s Differential Monotonic SAR ADC",
+    "title": "TSMC 180nm 8-bit 10 MS/s 全差分单调开关 SAR ADC",
     "process": "TSMC 180nm CMOS (1.8 V)",
     "course": "混合信号集成电路课程设计 · 全定制前仿 + 版图 + PEX 后仿",
     "currentWeek": 1,
     "totalWeeks": 4,
-    "currentStage": "行为级建模完成 · 准备启动 Cadence 前仿",
-    "lastUpdated": "2026-12-08",
+    "currentStage": "行为级建模完成 · 规格升级至 10 MS/s（保底 5 MS/s）",
+    "lastUpdated": "2026-12-14",
     "repoUrl": "https://github.com/XJH-Jorhai/mnjcdlprj",
     "defaultBranch": "main",
     "assetBase": "../",
     "metricsSummary": "sim/outputs/metrics_summary.json",
     "reportPdf": "docs/SAR_ADC_Design_Report_v1.pdf",
     "netlist": "netlist/sar_adc_8b_template.scs",
-    "fs_Hz": 1000000,
+    "fs_Hz": 10000000,
     "keySpecs": [
       { "label": "分辨率", "value": "8 bit" },
-      { "label": "采样率", "value": "1 MS/s" },
-      { "label": "主时钟", "value": "10 MHz" },
+      { "label": "采样率", "value": "10 MS/s（保底 5 MS/s）" },
+      { "label": "主时钟", "value": "100 MHz" },
       { "label": "电源 / 基准", "value": "1.8 V" },
       { "label": "差分满摆幅", "value": "3.6 Vpp" },
       { "label": "1 LSB", "value": "14.06 mV" },
@@ -34,8 +34,8 @@
     { "key": "enob", "label": "ENOB", "unit": "bit", "digits": 2, "target": { "op": ">=", "value": 7.6 }, "targetByStage": { "postsim": 7.2 }, "targetText": "≥ 7.6（前仿）/ ≥ 7.2（后仿）" },
     { "key": "dnl", "label": "Max |DNL|", "unit": "LSB", "digits": 4, "target": { "op": "<", "value": 0.5 } },
     { "key": "inl", "label": "Max |INL|", "unit": "LSB", "digits": 4, "target": { "op": "<", "value": 1 } },
-    { "key": "power_uW", "label": "平均功耗", "unit": "μW", "digits": 1, "target": { "op": "<", "value": 200 } },
-    { "key": "fom_pJ", "label": "Walden FoM", "unit": "pJ/step", "digits": 3, "target": { "op": "<", "value": 1 }, "auto": "walden", "note": "未填写时由 平均功耗 / (fs · 2^ENOB) 自动计算" }
+    { "key": "power_uW", "label": "平均功耗", "unit": "μW", "digits": 1, "target": { "op": "<", "value": 1200 } },
+    { "key": "fom_pJ", "label": "Walden FoM", "unit": "pJ/step", "digits": 3, "target": { "op": "<", "value": 0.6 }, "auto": "walden", "note": "未填写时由 平均功耗 / (fs · 2^ENOB) 自动计算" }
   ],
 
   "stages": [
@@ -70,13 +70,13 @@
   "interfaces": [
     { "signal": "vip, vin", "from": "外部", "to": "A", "level": "0 ~ 1.8 V，Vcm = 0.9 V", "timing": "差分模拟输入，满摆幅 3.6 Vpp" },
     { "signal": "vtop_p, vtop_n", "from": "A", "to": "B", "level": "模拟电压（敏感高阻节点）", "timing": "CDAC 顶极板，接比较器差分正 / 负输入" },
-    { "signal": "clk", "from": "外部", "to": "C", "level": "10 MHz 方波（0 / 1.8 V）", "timing": "主时钟，周期 100 ns，50% 占空比" },
+    { "signal": "clk", "from": "外部", "to": "C", "level": "100 MHz 方波（0 / 1.8 V）", "timing": "主时钟，周期 10 ns，50% 占空比" },
     { "signal": "rst", "from": "外部", "to": "C", "level": "高电平有效", "timing": "异步复位，仅在仿真初始释放一次" },
-    { "signal": "smp", "from": "C", "to": "A", "level": "高电平采样（q0、q1 拍为 1）", "timing": "持续 200 ns；1 → 0 下降沿为精确采样时刻" },
-    { "signal": "eval", "from": "C", "to": "B", "level": "eval = (~smp) & (~clk)", "timing": "eval=0 复位预充（50 ns）；eval=1 比较判决（50 ns）" },
+    { "signal": "smp", "from": "C", "to": "A", "level": "高电平采样（q0、q1 拍为 1）", "timing": "持续 20 ns；1 → 0 下降沿为精确采样时刻" },
+    { "signal": "eval", "from": "C", "to": "B", "level": "eval = (~smp) & (~clk)", "timing": "eval=0 复位预充（5 ns）；eval=1 比较判决（5 ns）" },
     { "signal": "outp, outn", "from": "B", "to": "C", "level": "互补数字电平（0 / 1.8 V）", "timing": "vtop_p > vtop_n 时 outp=1、outn=0；SR 锁存保持至下一拍" },
     { "signal": "sp[6:0], sn[6:0]", "from": "C", "to": "A", "level": "0 → 底极板接 vref；1 → 底极板切至 vss", "timing": "sp6/sn6 控制 64C … sp0/sn0 控制 1C；cdac_rst = q1 | rst 在 q1 拍统一清零" },
-    { "signal": "d[7:0]", "from": "C", "to": "外部", "level": "0 / 1.8 V 并行输出", "timing": "q9 → q0 上升沿统一更新并保持整帧（1 μs）" }
+    { "signal": "d[7:0]", "from": "C", "to": "外部", "level": "0 / 1.8 V 并行输出", "timing": "q9 → q0 上升沿统一更新并保持整帧（100 ns）" }
   ],
 
   "modules": [
@@ -101,10 +101,10 @@
         { "name": "avdd, agnd", "dir": "supply", "desc": "模拟域，供自举开关" }
       ],
       "specs": [
-        { "item": "自举开关 SFDR", "target": "≥ 65 dB", "method": "2.56 pF 负载、fin ≈ 453 kHz 满摆幅 FFT", "status": "pending", "measured": null },
+        { "item": "自举开关 SFDR", "target": "≥ 65 dB", "method": "2.56 pF 负载、fin ≈ 4.53 MHz 满摆幅 FFT", "status": "pending", "measured": null },
         { "item": "跟踪相 VGS 恒定度", "target": "1.65 ~ 1.80 V", "method": "全输入范围扫描，防止 Ron 调制产生 HD3", "status": "pending", "measured": null },
         { "item": "器件端间最大耐压", "target": "≤ 1.85 V", "method": "检查 Mlink 的 VSG 与 MT3 N-well 电位", "status": "pending", "measured": null },
-        { "item": "采样建立时间常数 τ", "target": "< 20 ns", "method": "200 ns 采样窗内 N = Tsmp/τ ≥ 10", "status": "pending", "measured": null },
+        { "item": "采样建立时间常数 τ", "target": "< 1.0 ns", "method": "q1 有效建立窗 10 ns（总采样窗 20 ns）内 N ≥ 10，要求 Ron < 390 Ω", "status": "pending", "measured": null },
         { "item": "单位电容 / 总电容", "target": "Cu ≈ 20 fF · Ctot = 2.56 pF", "method": "MIM 最小尺寸与 kT/C 下限核算", "status": "pending", "measured": null },
         { "item": "单位电容匹配 σcu", "target": "≤ 1%", "method": "共质心 + Dummy 阵列；行为级 MC 对应 ENOB 7.98 bit", "status": "pending", "measured": null },
         { "item": "顶极板寄生比例 Cp/Ctot", "target": "< 10%（后仿）", "method": "PEX 提取；10% 寄生对应 9.1% 满摆幅衰减", "status": "pending", "measured": null }
@@ -128,12 +128,12 @@
         { "name": "avdd, agnd", "dir": "supply", "desc": "模拟域" }
       ],
       "specs": [
-        { "item": "常规共模判决延时（Vcm = 0.9 V）", "target": "< 2 ns", "method": "ΔVin = ±2 mV，测 eval↑ 到 outp/outn 翻转", "status": "pending", "measured": null },
-        { "item": "最差低共模延时（Vcm = 0.45 V，SS 角）", "target": "< 5 ns", "method": "单调开关末拍共模降至约 0.45 V，必须远小于半周期 50 ns", "status": "pending", "measured": null },
+        { "item": "常规共模判决延时（Vcm = 0.9 V）", "target": "< 1.0 ns", "method": "ΔVin = ±2 mV，测 eval↑ 到 outp/outn 翻转", "status": "pending", "measured": null },
+        { "item": "最差低共模延时（Vcm = 0.45 V，SS 角）", "target": "< 2.5 ns", "method": "单调开关末拍共模降至约 0.45 V，必须远小于半周期 5 ns", "status": "pending", "measured": null },
         { "item": "输入参考热噪声 σnoise", "target": "< 2.5 mVrms", "method": "行为级：≤ 3 mVrms 时 ENOB ≥ 7.68 bit", "status": "pending", "measured": null },
         { "item": "静态失调（MC 3σ）", "target": "< 15 mV（≈ 1 LSB）", "method": "蒙特卡洛；差分单调结构下失调仅平移曲线", "status": "pending", "measured": null },
         { "item": "差模回踢噪声 Kickback", "target": "< 1 mV", "method": "输入接 2.56 pF 模型，观测 eval 跳变时差模扰动", "status": "pending", "measured": null },
-        { "item": "平均动态功耗", "target": "< 30 μW", "method": "10 MHz、每帧 8 拍有效判决瞬态平均", "status": "pending", "measured": null }
+        { "item": "平均动态功耗", "target": "< 250 μW", "method": "100 MHz、每帧 8 拍有效判决瞬态平均", "status": "pending", "measured": null }
       ]
     },
     {
@@ -149,20 +149,20 @@
         "inv (a y vdd vss) · nand2 (a b y vdd vss) · nor2 (a b y vdd vss) · dff_rst (d clk arst aset q vdd vss)"
       ],
       "ports": [
-        { "name": "clk", "dir": "in", "desc": "10 MHz 主时钟，周期 100 ns" },
+        { "name": "clk", "dir": "in", "desc": "100 MHz 主时钟，周期 10 ns" },
         { "name": "rst", "dir": "in", "desc": "高电平有效异步复位" },
         { "name": "outp, outn", "dir": "in", "desc": "比较器判决结果（来自 B）" },
-        { "name": "smp", "dir": "out", "desc": "q0、q1 拍为 1（200 ns 采样窗），寄存输出防毛刺" },
+        { "name": "smp", "dir": "out", "desc": "q0、q1 拍为 1（20 ns 采样窗），寄存输出防毛刺" },
         { "name": "eval", "dir": "out", "desc": "eval = (~smp) & (~clk)" },
         { "name": "sp[6:0], sn[6:0]", "dir": "out", "desc": "正判决置 sp、负判决置 sn；cdac_rst = q1 | rst 清零" },
-        { "name": "d[7:0]", "dir": "out", "desc": "q9 → q0 上升沿统一更新，保持整帧 1 μs" },
+        { "name": "d[7:0]", "dir": "out", "desc": "q9 → q0 上升沿统一更新，保持整帧 100 ns" },
         { "name": "dvdd, dgnd", "dir": "supply", "desc": "数字域" }
       ],
       "specs": [
         { "item": "功能与无冒险验证", "target": "0 ~ 255 全码正确", "method": "cdac_rst = q1 | rst 消除 q9 → q0 末拍保持时间冒险", "status": "pending", "measured": null },
-        { "item": "时序总延时（SS 角，85 °C）", "target": "tck2q + tdrv < 10 ns", "method": "为 CDAC 建立留出 > 40 ns（半周期 50 ns）", "status": "pending", "measured": null },
-        { "item": "64C 底极板建立时间", "target": "< 20 ns（误差 < 0.5 LSB）", "method": "驱动 1.28 pF 从 1.8 V 切至 0 V，反相器按二进制缩放", "status": "pending", "measured": null },
-        { "item": "数字 + 驱动总动态功耗", "target": "< 120 μW", "method": "10 MHz 瞬态平均功耗", "status": "pending", "measured": null },
+        { "item": "时序总延时（SS 角，85 °C）", "target": "tck2q + tdrv < 1.5 ns", "method": "为 CDAC 建立留出 > 3.5 ns（半周期 5 ns）", "status": "pending", "measured": null },
+        { "item": "64C 底极板建立时间", "target": "< 3.0 ns（误差 < 0.5 LSB）", "method": "驱动 1.28 pF 从 1.8 V 切至 0 V，反相器按二进制放大", "status": "pending", "measured": null },
+        { "item": "数字 + 驱动总动态功耗", "target": "< 800 μW", "method": "100 MHz 瞬态平均功耗", "status": "pending", "measured": null },
         { "item": "版图规范", "target": "等高标准单元 + Guard Ring", "method": "共享 dvdd/dgnd 轨，外围双层保护环", "status": "pending", "measured": null }
       ]
     },
@@ -186,7 +186,7 @@
       "specs": [
         { "item": "前仿 ENOB", "target": "≥ 7.6 bit（SNDR ≥ 47.5 dB）", "method": "64/128 点相干 FFT，TT/SS/FF 工艺角", "status": "pending", "measured": null },
         { "item": "后仿 ENOB", "target": "≥ 7.2 bit", "method": "全芯片 PEX：先纯 C 验功能，再 C+CC 测精度", "status": "pending", "measured": null },
-        { "item": "总功耗", "target": "< 200 μW", "method": "1 MS/s 瞬态平均", "status": "pending", "measured": null },
+        { "item": "总功耗", "target": "< 1.2 mW", "method": "10 MS/s 瞬态平均（Walden FoM < 0.6 pJ/step）", "status": "pending", "measured": null },
         { "item": "物理验证", "target": "Calibre DRC = 0 · LVS = Correct", "method": "顶层拼装后整体验证", "status": "pending", "measured": null }
       ]
     }
@@ -280,7 +280,7 @@
     {
       "id": "ADR-001", "date": "2026-12-08", "category": "架构",
       "title": "架构定型：8-bit 顶极板采样 + 单调开关（Liu 2010）",
-      "context": "需要在 1 MS/s、1.8 V 下以最小电容与最简驱动实现 8-bit 精度，同时降低切换功耗。",
+      "context": "需要在 10 MS/s、1.8 V 下以最小电容与最简驱动实现 8-bit 精度，同时降低切换功耗。",
       "decision": "采用顶极板采样 + 单调电容切换策略，单边电容减半至 128 Cu（Cu = 20 fF，Ctot = 2.56 pF），底极板直接用反相器驱动。",
       "consequence": "比较器输入共模在转换过程中单调下降至约 0.45 V —— 比较器必须验证低共模 + SS 角延时。",
       "roles": ["role_a", "role_b", "role_c"],
@@ -300,7 +300,7 @@
       "title": "末拍锁存防冒险：cdac_rst = q1 | rst",
       "context": "若在 smp 期间清零 CDAC 控制寄存器，q9 → q0 上升沿锁存输出字 d[7:0] 时存在保持时间竞争。",
       "decision": "SAR 逻辑新增 cdac_rst = q1 | rst，在第 2 个采样拍（q1）清零 CDAC 控制寄存器 XP/XN。",
-      "consequence": "彻底消除 q9 → q0 锁存输出字的保持时间竞争，同时仍保留完整 100 ns 的底极板复位与顶极板跟踪窗口。",
+      "consequence": "彻底消除 q9 → q0 锁存输出字的保持时间竞争，同时仍保留完整 10 ns 的底极板复位与顶极板跟踪窗口。",
       "roles": ["role_c"],
       "refs": [{ "label": "网表 sar_logic_8b_sync", "path": "netlist/sar_adc_8b_template.scs" }]
     },
@@ -312,6 +312,15 @@
       "consequence": "跨模块只通过 symbol 实例化；lib_top 在 Gate 2 由 A 交接给 B。",
       "roles": ["role_a", "role_b", "role_c"],
       "refs": [{ "label": "README · 分工与交接", "path": "README.md" }]
+    },
+    {
+      "id": "ADR-005", "date": "2026-12-08", "category": "规格",
+      "title": "采样率升级：1 MS/s → 10 MS/s（保底 5 MS/s）",
+      "context": "三人组队 4 周下 1 MS/s 余量过大，且高速下才能真正体现自举开关与高速动态比较器的工程价值。",
+      "decision": "不增加电容数量（仍为单边 128 Cu），将主时钟提升至 100 MHz（10 MS/s），收紧各模块延时与建立时间预算，并保留 5 MS/s 作为后仿兜底退路。",
+      "consequence": "自举开关 τ < 1.0 ns，比较器低共模 SS 角延时 < 2.5 ns，64C 底极板建立 < 3.0 ns，总功耗目标调整为 < 1.2 mW（FoM < 0.6 pJ/step）。",
+      "roles": ["role_a", "role_b", "role_c"],
+      "refs": [{ "label": "分工与指标细则", "path": "docs/TEAM_PLAN_AND_SPEC.md" }]
     }
   ],
 
@@ -345,13 +354,13 @@
     },
 
     { "tab": "presim", "title": "自举开关 SFDR 与 VGS 恒定度", "role": "role_a", "image": null,
-      "caption": "目标：2.56 pF 负载、fin ≈ 453 kHz 满摆幅输入 SFDR ≥ 65 dB，VGS 保持 1.65 ~ 1.80 V。",
+      "caption": "目标：2.56 pF 负载、fin ≈ 4.53 MHz 满摆幅输入 SFDR ≥ 65 dB，VGS 保持 1.65 ~ 1.80 V。",
       "expected": "docs/assets/role_a/bootstrap_sfdr.png" },
     { "tab": "presim", "title": "比较器低共模延时 / MC 失调", "role": "role_b", "image": null,
-      "caption": "目标：Vcm = 0.45 V + SS 角延时 < 5 ns；MC 3σ 失调 < 15 mV；回踢 < 1 mV。",
+      "caption": "目标：Vcm = 0.45 V + SS 角延时 < 2.5 ns；MC 3σ 失调 < 15 mV；回踢 < 1 mV。",
       "expected": "docs/assets/role_b/comp_delay_lowcm_ss.png" },
     { "tab": "presim", "title": "SAR 时序与 64C 建立", "role": "role_c", "image": null,
-      "caption": "目标：SS 角 85 °C 下 tck2q + tdrv < 10 ns；64C 底极板建立 < 20 ns。",
+      "caption": "目标：SS 角 85 °C 下 tck2q + tdrv < 1.5 ns；64C 底极板建立 < 3.0 ns。",
       "expected": "docs/assets/role_c/sar_timing_ss.png" },
     { "tab": "presim", "title": "顶层全晶体管前仿 FFT", "role": "top", "image": null,
       "caption": "目标：64/128 点相干 FFT ENOB ≥ 7.6 bit（SNDR ≥ 47.5 dB），TT/SS/FF 三角。",
@@ -399,6 +408,6 @@
     { "group": "参考文献", "title": "C.-C. Liu et al., JSSC 2010", "desc": "A 10-bit 50-MS/s SAR ADC with a monotonic capacitor switching procedure", "url": "https://doi.org/10.1109/JSSC.2010.2042254", "kind": "paper", "doi": "10.1109/JSSC.2010.2042254" },
     { "group": "参考文献", "title": "B. Razavi, SSC Magazine 2015", "desc": "The Bootstrapped Switch [A Circuit for All Seasons]", "url": "https://doi.org/10.1109/MSSC.2015.2449714", "kind": "paper", "doi": "10.1109/MSSC.2015.2449714" },
     { "group": "参考文献", "title": "B. Razavi, SSC Magazine 2015", "desc": "The StrongARM Latch [A Circuit for All Seasons]", "url": "https://doi.org/10.1109/MSSC.2015.2418155", "kind": "paper", "doi": "10.1109/MSSC.2015.2418155" },
-    { "group": "参考文献", "title": "H.-C. Hong & G.-M. Lee, JSSC 2007", "desc": "A 65-fJ/Conversion-Step 0.9-V 200-kS/s Rail-to-Rail 8-bit Successive Approximation ADC", "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=A%2065-fJ%2FConversion-Step%200.9-V%20200-kS%2Fs%20Rail-to-Rail%208-bit%20Successive%20Approximation%20ADC", "kind": "paper", "doi": null, "note": "DOI 待核对后填入 doi 字段" }
+    { "group": "参考文献", "title": "H.-C. Hong & G.-M. Lee, JSSC 2007", "desc": "A 65-fJ/Conversion-Step 0.9-V 200-kS/s Rail-to-Rail 8-bit Successive Approximation ADC", "url": "https://doi.org/10.1109/JSSC.2007.905237", "kind": "paper", "doi": "10.1109/JSSC.2007.905237" }
   ]
 }
