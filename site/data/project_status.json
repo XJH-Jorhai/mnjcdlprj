@@ -7,7 +7,7 @@
     "course": "混合信号集成电路课程设计 · 全定制前仿 + 版图 + PEX 后仿",
     "currentWeek": 1,
     "totalWeeks": 4,
-    "currentStage": "行为级建模完成 · 规格升级至 10 MS/s（保底 5 MS/s）",
+    "currentStage": "角色 C（数字+驱动）前仿签核通过 · 推进角色 A / B 前仿",
     "lastUpdated": "2026-12-14",
     "repoUrl": "https://github.com/XJH-Jorhai/mnjcdlprj",
     "defaultBranch": "main",
@@ -85,7 +85,7 @@
       "name": "自举开关 + 8-bit CDAC",
       "nameEn": "Bootstrapped Switch + CDAC",
       "owner": "",
-      "lib": "cadence/lib_fe_a", "branch": "feat/role-a-fe", "assetsDir": "docs/assets/role_a/",
+      "lib": "cadence/lib_fe_a", "branch": "feat/role-a-fe", "assetsDir": "docs/assets/role_a",
       "status": "pending",
       "summary": "两路栅压自举采样开关与 2 × 128Cu 差分单调 CDAC；第 1–2 周兼任 Verilog-A 顶层闭环与相干采样 testbench。",
       "subckts": [
@@ -115,7 +115,7 @@
       "name": "Strong-ARM 比较器 + SR 锁存器",
       "nameEn": "Strong-ARM Comparator + SR Latch",
       "owner": "",
-      "lib": "cadence/lib_comp_b", "branch": "feat/role-b-comp", "assetsDir": "docs/assets/role_b/",
+      "lib": "cadence/lib_comp_b", "branch": "feat/role-b-comp", "assetsDir": "docs/assets/role_b",
       "status": "pending",
       "summary": "全动态 Strong-ARM 比较器与 NAND2 SR 锁存器；第 3–4 周牵头顶层 Floorplan、版图拼装、Guard Ring 与全芯片 PEX 签核。",
       "subckts": [
@@ -141,12 +141,13 @@
       "name": "同步 SAR 逻辑 + 驱动 + 报告",
       "nameEn": "8-bit Sync SAR Logic + Drivers",
       "owner": "",
-      "lib": "cadence/lib_logic_c", "branch": "feat/role-c-logic", "assetsDir": "docs/assets/role_c/",
-      "status": "pending",
-      "summary": "INV / NAND2 / NOR2 / DFF 四个等高标准单元、10 拍同步 SAR 控制逻辑与底极板分级反相器驱动链；负责四阶段数据汇总与最终报告 / 答辩 PPT。",
+      "lib": "cadence/lib_logic_c", "branch": "feat/role-c-logic", "assetsDir": "docs/assets/role_c",
+      "status": "presim_pass",
+      "summary": "INV / NAND2 / NOR2 / DFF 四个等高标准单元、10 拍同步 SAR 控制逻辑与底极板分级反相器驱动链（已通过 Gate 1 全角 Spectre 前仿签核）；负责四阶段数据汇总与最终报告 / 答辩 PPT。",
       "subckts": [
-        "sar_logic_8b_sync (clk rst outp outn smp eval sp6..sp0 sn6..sn0 d7..d0 vdd vss)",
-        "inv (a y vdd vss) · nand2 (a b y vdd vss) · nor2 (a b y vdd vss) · dff_rst (d clk arst aset q vdd vss)"
+        "sar_logic_8b_sync (clk rst outp outn smp eval sp6..sp0 sn6..sn0 d7..d0 dvdd dgnd)",
+        "cdac_drv_7b (s6..s0 bp6..bp0 vref vss_dac)",
+        "inv · nand2 · nor2 · tg · dff_rst · dff_en"
       ],
       "ports": [
         { "name": "clk", "dir": "in", "desc": "100 MHz 主时钟，周期 10 ns" },
@@ -159,10 +160,10 @@
         { "name": "dvdd, dgnd", "dir": "supply", "desc": "数字域" }
       ],
       "specs": [
-        { "item": "功能与无冒险验证", "target": "0 ~ 255 全码正确", "method": "cdac_rst = q1 | rst 消除 q9 → q0 末拍保持时间冒险", "status": "pending", "measured": null },
-        { "item": "时序总延时（SS 角，85 °C）", "target": "tck2q + tdrv < 1.5 ns", "method": "为 CDAC 建立留出 > 3.5 ns（半周期 5 ns）", "status": "pending", "measured": null },
-        { "item": "64C 底极板建立时间", "target": "< 3.0 ns（误差 < 0.5 LSB）", "method": "驱动 1.28 pF 从 1.8 V 切至 0 V，反相器按二进制放大", "status": "pending", "measured": null },
-        { "item": "数字 + 驱动总动态功耗", "target": "< 800 μW", "method": "100 MHz 瞬态平均功耗", "status": "pending", "measured": null },
+        { "item": "功能与无冒险验证", "target": "0 ~ 255 全码正确", "method": "cdac_rst = q1 | rst 消除 q9 → q0 末拍保持时间冒险", "status": "pass", "measured": "3 帧 [192,85,170] 全通过，0 竞争冒险（SS 85°C）" },
+        { "item": "时序总延时（SS 角，85 °C）", "target": "tck2q + tdrv < 1.5 ns", "method": "为 CDAC 建立留出 > 3.5 ns（半周期 5 ns）", "status": "pass", "measured": "0.737 ns（dff_rst 0.214 ns，余量 0.763 ns）" },
+        { "item": "64C 底极板建立时间", "target": "< 3.0 ns（误差 < 0.5 LSB）", "method": "驱动 1.28 pF 从 1.8 V 切至 0 V，反相器按二进制放大", "status": "pass", "measured": "1.524 ns（< 7 mV，SS 85°C，余量 1.476 ns）" },
+        { "item": "数字 + 驱动总动态功耗", "target": "< 800 μW", "method": "100 MHz 瞬态平均功耗", "status": "pass", "measured": "TT 249.2 μW / FF 259.7 μW（逻辑 66% + 驱动 34%）" },
         { "item": "版图规范", "target": "等高标准单元 + Guard Ring", "method": "共享 dvdd/dgnd 轨，外围双层保护环", "status": "pending", "measured": null }
       ]
     },
@@ -171,7 +172,7 @@
       "name": "顶层集成与 PEX 签核",
       "nameEn": "Top Integration & PEX",
       "owner": "第 1–2 周 角色 A · 第 3–4 周 角色 B",
-      "lib": "cadence/lib_top", "branch": "main（Gate 2 交接）", "assetsDir": "docs/assets/role_b/",
+      "lib": "cadence/lib_top", "branch": "main（Gate 2 交接）", "assetsDir": "docs/assets/role_b",
       "status": "pending",
       "summary": "sar_adc_8b_top、tb_top、Verilog-A 与 config 视图；Gate 2 由 A 提交合并后交 B 继续 floorplan、顶层版图拼装与后仿 config。",
       "subckts": [
@@ -209,9 +210,9 @@
           { "text": "热噪声、回踢与 MC 失调仿真", "done": false }
         ],
         "role_c": [
-          { "text": "INV / NAND2 / NOR2 / DFF 四个标准单元原理图", "done": false },
-          { "text": "10 拍同步 SAR 逻辑与底极板驱动链原理图", "done": false },
-          { "text": "SS 角时序与 64C 建立验证", "done": false }
+          { "text": "INV / NAND2 / NOR2 / DFF 四个标准单元原理图（16 OA 视图 0 Error）", "done": true },
+          { "text": "10 拍同步 SAR 逻辑与底极板驱动链原理图", "done": true },
+          { "text": "SS 85°C 时序、64C 建立（1.524 ns）与 100 MHz 功耗（249.2 μW）验证通过", "done": true }
         ]
       }
     },
@@ -359,9 +360,12 @@
     { "tab": "presim", "title": "比较器低共模延时 / MC 失调", "role": "role_b", "image": null,
       "caption": "目标：Vcm = 0.45 V + SS 角延时 < 2.5 ns；MC 3σ 失调 < 15 mV；回踢 < 1 mV。",
       "expected": "docs/assets/role_b/comp_delay_lowcm_ss.png" },
-    { "tab": "presim", "title": "SAR 时序与 64C 建立", "role": "role_c", "image": null,
-      "caption": "目标：SS 角 85 °C 下 tck2q + tdrv < 1.5 ns；64C 底极板建立 < 3.0 ns。",
+    { "tab": "presim", "title": "SAR 10 拍同步时序与输出锁存（SS 85°C）", "role": "role_c", "image": "docs/assets/role_c/sar_timing_ss.png",
+      "caption": "SS 85°C / 100 MHz 实测：连续 3 帧码字 [192, 85, 170] 零冒险锁存；smp=19.965 ns、eval=5.012 ns、cdac_rst 在 q1 统一清零，TT/FF 总功耗 249.2/259.7 μW。",
       "expected": "docs/assets/role_c/sar_timing_ss.png" },
+    { "tab": "presim", "title": "64C 底极板驱动下降沿建立（SS 85°C）", "role": "role_c", "image": "docs/assets/role_c/cdac_64c_settling_ss.png",
+      "caption": "SS 85°C 驱动 1.28 pF（64Cu）实测：clk→bp6 50% 延时 0.737 ns（< 1.5 ns），进入 7 mV（0.5 LSB）建立时间 1.524 ns（< 3.0 ns，余量 1.476 ns）。",
+      "expected": "docs/assets/role_c/cdac_64c_settling_ss.png" },
     { "tab": "presim", "title": "顶层全晶体管前仿 FFT", "role": "top", "image": null,
       "caption": "目标：64/128 点相干 FFT ENOB ≥ 7.6 bit（SNDR ≥ 47.5 dB），TT/SS/FF 三角。",
       "expected": "docs/assets/role_a/top_presim_fft.png" },

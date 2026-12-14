@@ -1,0 +1,917 @@
+{
+  "order_id": "WO-C-01",
+  "status": "PARTIAL",
+  "gate_results": {
+    "T1": "PASS",
+    "T2": "FAIL",
+    "T3": "PASS",
+    "T4": "PASS"
+  },
+  "required_corners": {
+    "T1": [
+      "TT",
+      "SS"
+    ],
+    "T2": [
+      "TT",
+      "SS"
+    ],
+    "T3": [
+      "SS"
+    ],
+    "T4": [
+      "TT",
+      "FF"
+    ]
+  },
+  "results": {
+    "TT": {
+      "T1": {
+        "pass_gate": true,
+        "clk_to_q_rise_ns": 0.1664046,
+        "clk_to_q_fall_ns": 0.1401321,
+        "t_ck2q_ns": 0.1664046,
+        "arst_to_q_max_ns": 0.1473246,
+        "aset_to_q_max_ns": 0.1294945,
+        "async_ok": true,
+        "clocked_transitions": 6,
+        "extra_edges": 0,
+        "verdict": "PASS"
+      },
+      "T2": {
+        "codes": [
+          192,
+          85,
+          170
+        ],
+        "wrap_word": 192,
+        "latched_at_clk_ns": [
+          95,
+          195,
+          295,
+          395
+        ],
+        "frame_period_ns": [
+          100,
+          100,
+          100
+        ],
+        "bus_stable_50pct_ns": [
+          99.9758828,
+          99.9755081,
+          99.9760169
+        ],
+        "bus_skew_max_ps": 24.3887583,
+        "smp_full_width_ns": [
+          19.9712559,
+          19.971374,
+          19.9713324
+        ],
+        "smp_high_cycles": 2,
+        "eval_pulse_count": 32,
+        "eval_per_frame": 8,
+        "eval_width_range_ns": [
+          5.0089309,
+          5.0092611
+        ],
+        "cdac_rst_active_q1_ns": [
+          5.3983079,
+          105.3983842,
+          205.3983828,
+          305.3983825
+        ],
+        "sp_sn_clear_delay_ns": [
+          0.604434,
+          0.6757393
+        ],
+        "all_14_clear_in_q1": true,
+        "all_14_driver_polarities_ok": true,
+        "one_hot_midphase_ok": true,
+        "unexpected_transitions": 0,
+        "thresholds_V": [
+          0.36,
+          0.9,
+          1.44
+        ],
+        "cycle_logic_pass": true,
+        "smp_shortfall_max_ps": 28.7441,
+        "eval_excess_max_ps": 9.2611,
+        "bus_hold_shortfall_max_ps": 24.4919,
+        "eval_rise_from_clk_fall_ps": [
+          29.6168904,
+          29.8276661
+        ],
+        "eval_fall_from_clk_rise_ps": [
+          38.7578687,
+          38.878161
+        ],
+        "pass_gate": false,
+        "verdict": "FAIL"
+      },
+      "T3": {
+        "pass_gate": true,
+        "worst_clk_to_bp6_50pct_ns": 0.5891473,
+        "worst_clk_to_bp6_7mV_ns": 1.1992101,
+        "events": [
+          {
+            "side": "p",
+            "clk_ns": 25.0,
+            "s6_ns": 0.2359739,
+            "drv_ns": 0.3531078,
+            "t50_ns": 0.5890817,
+            "settle_7mV_ns": 1.1990611,
+            "max_abs_residual_after_crossing_mV": 6.9514307
+          },
+          {
+            "side": "n",
+            "clk_ns": 125.0,
+            "s6_ns": 0.2313146,
+            "drv_ns": 0.3488293,
+            "t50_ns": 0.5801439,
+            "settle_7mV_ns": 1.1898295,
+            "max_abs_residual_after_crossing_mV": 6.8161242
+          },
+          {
+            "side": "p",
+            "clk_ns": 225.0,
+            "s6_ns": 0.2360336,
+            "drv_ns": 0.3531136,
+            "t50_ns": 0.5891473,
+            "settle_7mV_ns": 1.1992101,
+            "max_abs_residual_after_crossing_mV": 6.748443
+          },
+          {
+            "side": "p",
+            "clk_ns": 325.0,
+            "s6_ns": 0.2360226,
+            "drv_ns": 0.353113,
+            "t50_ns": 0.5891356,
+            "settle_7mV_ns": 1.1991983,
+            "max_abs_residual_after_crossing_mV": 6.7491502
+          }
+        ],
+        "verdict": "PASS"
+      },
+      "T4": {
+        "pass_gate": true,
+        "logical_uW": 163.7587551,
+        "driver_uW": 85.4557853,
+        "total_uW": 249.2145404,
+        "logical_percent": 65.7099521,
+        "driver_percent": 34.2900479,
+        "frame_totals_uW": [
+          247.2588312,
+          254.4511789,
+          245.9336112
+        ],
+        "verdict": "PASS"
+      },
+      "n_samples": 43084,
+      "temperature_C": 27,
+      "rail_V": 1.8
+    },
+    "SS": {
+      "T1": {
+        "pass_gate": true,
+        "clk_to_q_rise_ns": 0.214387,
+        "clk_to_q_fall_ns": 0.1825724,
+        "t_ck2q_ns": 0.214387,
+        "arst_to_q_max_ns": 0.1876104,
+        "aset_to_q_max_ns": 0.159872,
+        "async_ok": true,
+        "clocked_transitions": 6,
+        "extra_edges": 0,
+        "verdict": "PASS"
+      },
+      "T2": {
+        "codes": [
+          192,
+          85,
+          170
+        ],
+        "wrap_word": 192,
+        "latched_at_clk_ns": [
+          95,
+          195,
+          295,
+          395
+        ],
+        "frame_period_ns": [
+          100,
+          100,
+          100
+        ],
+        "bus_stable_50pct_ns": [
+          99.9708416,
+          99.9702433,
+          99.9709278
+        ],
+        "bus_skew_max_ps": 29.6198301,
+        "smp_full_width_ns": [
+          19.9650372,
+          19.9650918,
+          19.9650816
+        ],
+        "smp_high_cycles": 2,
+        "eval_pulse_count": 32,
+        "eval_per_frame": 8,
+        "eval_width_range_ns": [
+          5.0119384,
+          5.0121879
+        ],
+        "cdac_rst_active_q1_ns": [
+          5.5043456,
+          105.5044211,
+          205.5044951,
+          305.5044978
+        ],
+        "sp_sn_clear_delay_ns": [
+          0.7743792,
+          0.867751
+        ],
+        "all_14_clear_in_q1": true,
+        "all_14_driver_polarities_ok": true,
+        "one_hot_midphase_ok": true,
+        "unexpected_transitions": 0,
+        "thresholds_V": [
+          0.36,
+          0.9,
+          1.44
+        ],
+        "cycle_logic_pass": true,
+        "smp_shortfall_max_ps": 34.9628,
+        "eval_excess_max_ps": 12.1879,
+        "bus_hold_shortfall_max_ps": 29.7567,
+        "eval_rise_from_clk_fall_ps": [
+          35.9195312,
+          36.1297135
+        ],
+        "eval_fall_from_clk_rise_ps": [
+          47.9497903,
+          48.1108293
+        ],
+        "pass_gate": false,
+        "verdict": "FAIL"
+      },
+      "T3": {
+        "pass_gate": true,
+        "worst_clk_to_bp6_50pct_ns": 0.7369487,
+        "worst_clk_to_bp6_7mV_ns": 1.524418,
+        "events": [
+          {
+            "side": "p",
+            "clk_ns": 25.0,
+            "s6_ns": 0.3011827,
+            "drv_ns": 0.4357267,
+            "t50_ns": 0.7369094,
+            "settle_7mV_ns": 1.5243421,
+            "max_abs_residual_after_crossing_mV": 6.9022694
+          },
+          {
+            "side": "n",
+            "clk_ns": 125.0,
+            "s6_ns": 0.2950693,
+            "drv_ns": 0.4299189,
+            "t50_ns": 0.7249881,
+            "settle_7mV_ns": 1.5119314,
+            "max_abs_residual_after_crossing_mV": 6.6611259
+          },
+          {
+            "side": "p",
+            "clk_ns": 225.0,
+            "s6_ns": 0.3012249,
+            "drv_ns": 0.4357238,
+            "t50_ns": 0.7369487,
+            "settle_7mV_ns": 1.524418,
+            "max_abs_residual_after_crossing_mV": 6.776744
+          },
+          {
+            "side": "p",
+            "clk_ns": 325.0,
+            "s6_ns": 0.3012211,
+            "drv_ns": 0.4357215,
+            "t50_ns": 0.7369426,
+            "settle_7mV_ns": 1.5244139,
+            "max_abs_residual_after_crossing_mV": 6.7520447
+          }
+        ],
+        "verdict": "PASS"
+      },
+      "T4": {
+        "pass_gate": true,
+        "logical_uW": 161.4209267,
+        "driver_uW": 85.5185982,
+        "total_uW": 246.9395249,
+        "logical_percent": 65.3686066,
+        "driver_percent": 34.6313934,
+        "frame_totals_uW": [
+          244.8770892,
+          252.2614447,
+          243.6800409
+        ],
+        "verdict": "PASS"
+      },
+      "n_samples": 42320,
+      "temperature_C": 85,
+      "rail_V": 1.8
+    },
+    "FF": {
+      "T1": {
+        "pass_gate": true,
+        "clk_to_q_rise_ns": 0.1402021,
+        "clk_to_q_fall_ns": 0.118483,
+        "t_ck2q_ns": 0.1402021,
+        "arst_to_q_max_ns": 0.1263067,
+        "aset_to_q_max_ns": 0.1120721,
+        "async_ok": true,
+        "clocked_transitions": 6,
+        "extra_edges": 0,
+        "verdict": "PASS"
+      },
+      "T2": {
+        "codes": [
+          192,
+          85,
+          170
+        ],
+        "wrap_word": 192,
+        "latched_at_clk_ns": [
+          95,
+          195,
+          295,
+          395
+        ],
+        "frame_period_ns": [
+          100,
+          100,
+          100
+        ],
+        "bus_stable_50pct_ns": [
+          99.9800559,
+          99.9796891,
+          99.980148
+        ],
+        "bus_skew_max_ps": 20.1877239,
+        "smp_full_width_ns": [
+          19.9765585,
+          19.9766762,
+          19.9766259
+        ],
+        "smp_high_cycles": 2,
+        "eval_pulse_count": 32,
+        "eval_per_frame": 8,
+        "eval_width_range_ns": [
+          5.009128,
+          5.0094814
+        ],
+        "cdac_rst_active_q1_ns": [
+          5.3395502,
+          105.339564,
+          205.3395613,
+          305.3395607
+        ],
+        "sp_sn_clear_delay_ns": [
+          0.5132512,
+          0.5757746
+        ],
+        "all_14_clear_in_q1": true,
+        "all_14_driver_polarities_ok": true,
+        "one_hot_midphase_ok": true,
+        "unexpected_transitions": 0,
+        "thresholds_V": [
+          0.36,
+          0.9,
+          1.44
+        ],
+        "cycle_logic_pass": true,
+        "smp_shortfall_max_ps": 23.4415,
+        "eval_excess_max_ps": 9.4814,
+        "bus_hold_shortfall_max_ps": 20.3109,
+        "eval_rise_from_clk_fall_ps": [
+          24.6419651,
+          24.8777667
+        ],
+        "eval_fall_from_clk_rise_ps": [
+          33.9833122,
+          34.3044791
+        ],
+        "pass_gate": false,
+        "verdict": "FAIL"
+      },
+      "T3": {
+        "pass_gate": true,
+        "worst_clk_to_bp6_50pct_ns": 0.50944,
+        "worst_clk_to_bp6_7mV_ns": 1.0591014,
+        "events": [
+          {
+            "side": "p",
+            "clk_ns": 25.0,
+            "s6_ns": 0.1979929,
+            "drv_ns": 0.3114219,
+            "t50_ns": 0.5094148,
+            "settle_7mV_ns": 1.0590216,
+            "max_abs_residual_after_crossing_mV": 6.9077497
+          },
+          {
+            "side": "n",
+            "clk_ns": 125.0,
+            "s6_ns": 0.1942303,
+            "drv_ns": 0.3080673,
+            "t50_ns": 0.5022976,
+            "settle_7mV_ns": 1.0516896,
+            "max_abs_residual_after_crossing_mV": 6.7429716
+          },
+          {
+            "side": "p",
+            "clk_ns": 225.0,
+            "s6_ns": 0.1980199,
+            "drv_ns": 0.3113969,
+            "t50_ns": 0.5094168,
+            "settle_7mV_ns": 1.0591014,
+            "max_abs_residual_after_crossing_mV": 6.5304839
+          },
+          {
+            "side": "p",
+            "clk_ns": 325.0,
+            "s6_ns": 0.1980476,
+            "drv_ns": 0.3113924,
+            "t50_ns": 0.50944,
+            "settle_7mV_ns": 1.0590908,
+            "max_abs_residual_after_crossing_mV": 6.4069287
+          }
+        ],
+        "verdict": "PASS"
+      },
+      "T4": {
+        "pass_gate": true,
+        "logical_uW": 174.1420472,
+        "driver_uW": 85.5810486,
+        "total_uW": 259.7230958,
+        "logical_percent": 67.0491188,
+        "driver_percent": 32.9508812,
+        "frame_totals_uW": [
+          257.7820501,
+          265.065683,
+          256.3215543
+        ],
+        "verdict": "PASS"
+      },
+      "n_samples": 43415,
+      "temperature_C": 27,
+      "rail_V": 1.8
+    }
+  },
+  "verification": {
+    "technology": "tsmc18rf",
+    "library": "lib_logic_c",
+    "check_and_save": {
+      "schematic": "schHiCheckAndSave",
+      "symbol": "schHiVICAndSave",
+      "passed_views": 16,
+      "errors": 0,
+      "check_warnings": 0,
+      "markers": 0
+    },
+    "cells": {
+      "inv": {
+        "ports": [
+          "a",
+          "y",
+          "dvdd",
+          "dgnd"
+        ],
+        "instances": 2,
+        "schematic": "PASS",
+        "symbol": "PASS"
+      },
+      "nand2": {
+        "ports": [
+          "a",
+          "b",
+          "y",
+          "dvdd",
+          "dgnd"
+        ],
+        "instances": 4,
+        "schematic": "PASS",
+        "symbol": "PASS"
+      },
+      "nor2": {
+        "ports": [
+          "a",
+          "b",
+          "y",
+          "dvdd",
+          "dgnd"
+        ],
+        "instances": 4,
+        "schematic": "PASS",
+        "symbol": "PASS"
+      },
+      "tg": {
+        "ports": [
+          "a",
+          "b",
+          "en",
+          "en_b",
+          "dvdd",
+          "dgnd"
+        ],
+        "instances": 2,
+        "schematic": "PASS",
+        "symbol": "PASS"
+      },
+      "dff_rst": {
+        "ports": [
+          "d",
+          "clk",
+          "arst",
+          "aset",
+          "q",
+          "dvdd",
+          "dgnd"
+        ],
+        "instances": 11,
+        "schematic": "PASS",
+        "symbol": "PASS"
+      },
+      "dff_en": {
+        "ports": [
+          "d",
+          "en",
+          "clk",
+          "arst",
+          "q",
+          "dvdd",
+          "dgnd"
+        ],
+        "instances": 4,
+        "schematic": "PASS",
+        "symbol": "PASS"
+      },
+      "sar_logic_8b_sync": {
+        "ports": [
+          "clk",
+          "rst",
+          "outp",
+          "outn",
+          "smp",
+          "eval",
+          "sp6",
+          "sp5",
+          "sp4",
+          "sp3",
+          "sp2",
+          "sp1",
+          "sp0",
+          "sn6",
+          "sn5",
+          "sn4",
+          "sn3",
+          "sn2",
+          "sn1",
+          "sn0",
+          "d7",
+          "d6",
+          "d5",
+          "d4",
+          "d3",
+          "d2",
+          "d1",
+          "d0",
+          "dvdd",
+          "dgnd"
+        ],
+        "instances": 38,
+        "schematic": "PASS",
+        "symbol": "PASS"
+      },
+      "cdac_drv_7b": {
+        "ports": [
+          "s6",
+          "s5",
+          "s4",
+          "s3",
+          "s2",
+          "s1",
+          "s0",
+          "bp6",
+          "bp5",
+          "bp4",
+          "bp3",
+          "bp2",
+          "bp1",
+          "bp0",
+          "vref",
+          "vss_dac"
+        ],
+        "instances": 14,
+        "schematic": "PASS",
+        "symbol": "PASS"
+      }
+    },
+    "native_netlist": "Virtuoso createNetlist，两个顶层均 0 errors / 0 warnings。比较 79 个层级实例的端口映射、网名、模型及参数，全部与 OA 回读和基准电路一致。",
+    "packaging": {
+      "file": "lib_logic_c_W1.tar.gz",
+      "sha256": "5ceb02d3ca2c8558e05730d7d437b71dd46bc3b7e601b9d07e70cdb4e9b74ccc",
+      "regular_file_count": 67,
+      "oa_views": 16,
+      "lock_files": 0,
+      "process_library_files": 0,
+      "raw_wave_files": 0,
+      "forbidden_files": 0,
+      "closed_before_archive": true,
+      "reopened_and_dut_compared": true
+    }
+  },
+  "testbench": {
+    "environment": "Virtuoso IC6.1.8-64b.83 / Spectre 18.1.0.077",
+    "guest_project": "/home/IC/wo_c01",
+    "guest_signoff": "/home/IC/wo_c01/confirm",
+    "design_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+    "model_includes": [
+      "/home/IC/Tech/tsmc180_course/rf/models/spectre/cor_std_mos.scs section=tt|ss|ff",
+      "/home/IC/Tech/tsmc180_course/rf/models/spectre/cr018gpii_v1d0.scs section=stat_noise"
+    ],
+    "nmos_pmos": [
+      "nch",
+      "pch"
+    ],
+    "bsim4_count_including_T1": 1196,
+    "frequency_MHz": 100,
+    "supply_V": 1.8,
+    "digital_rails": [
+      "dvdd",
+      "dgnd"
+    ],
+    "driver_rails": [
+      "vref",
+      "vss_dac"
+    ],
+    "edge_ps": 100,
+    "duty_percent": 50,
+    "clk_rise0_ns": 5,
+    "reset_release_ns": 2,
+    "stimulus": "互补 outp/outn 以 100 ps 边沿在比较低半拍开始 1.5 ns 后给出决定，MSB 优先。",
+    "stimulus_codes": [
+      192,
+      85,
+      170,
+      192
+    ],
+    "load": {
+      "sides": 2,
+      "Cu_fF": 20,
+      "switched_Cu_per_side": [
+        64,
+        32,
+        16,
+        8,
+        4,
+        2,
+        1
+      ],
+      "termination_Cu_per_side": 1,
+      "total_per_side_pF": 2.56,
+      "top_plate": "接固定 0 V，负载含两侧各 127 Cu 开关和 1 Cu 固定接 vref 的终端。",
+      "bp6_load_pF": 1.28
+    },
+    "analysis": "tran 402 ns, gear2only, maxstep 10 ps, reltol 0.001, gmin=gmindc=1 fS, dc_pivot_check=yes",
+    "edge_definition": "按相邻原始样本线性插值，时延和脉宽取 0.9 V。额外边沿在 0.36/0.9/1.44 V 交叉核对。",
+    "per_corner_evidence": {
+      "tt": {
+        "simulator_exit": "0 errors, 0 warnings, 0 notices",
+        "deck_sha256": "acb9d98f3991dd6f8ce1e3be1d3fa49aaf0bf73667c1396b2d436b15dde4a1f3",
+        "wave_sha256": "6bbfdc2ef65852b30f1ade3eb4aa8d85c1d1efc0bf9c69d740d1ce5bc2f56927",
+        "log_sha256": "5da66eec6dc80eb442ee0de52ec4987437f5f801bb805f62163633ef2a4cde91"
+      },
+      "ss": {
+        "simulator_exit": "0 errors, 0 warnings, 0 notices",
+        "deck_sha256": "8353f31bbaed5ce6ca50cd3c579e5d593469cdcc915d527960ea1577b2aef20f",
+        "wave_sha256": "74f5bd88897cf1e678dc5618df4ec3121cb946bc68704b9bf9da4c369bdaa9ee",
+        "log_sha256": "a46d133195839b6917128ce8b4c592ed8c44e92c9b0fbc30f898d57c7b813655"
+      },
+      "ff": {
+        "simulator_exit": "0 errors, 0 warnings, 0 notices",
+        "deck_sha256": "8d3900068d75ec2ccbfe59bf901eef7c0b908cb2a6fbdf4d91dcd04376cd770a",
+        "wave_sha256": "53ac2f8bb28ed249a4844bae247f10e83dc88216d9e2a2773ab39b4fd822ab74",
+        "log_sha256": "a1855142b2ea36e9a9a97e6c65a0b177bca48aa0776616b13336844b428db458"
+      }
+    }
+  },
+  "criteria_and_measurement": {
+    "T1": "实接 dff_rst，独立 1.8 V 电源，Q 加 5 fF。统计 6 次有效时钟翻转，正负斜率取最差 50% 交点延时。检查异步复位、置位及释放，SS 限值严格小于 0.5 ns。",
+    "T2": "按 q0、q1 两拍采样，q2 至 q9 每拍低半周判决。检查 40 个时钟上升沿、完整有向阈值交点序列和全部 14 路 sp/sn。第 4 字回送 192 以观察第三字的整个保持窗。逻辑拍序与 0.9 V 交点绝对时间分列。工单未指定脉宽容差，绝对时间按 20 ns、5 ns、100 ns 严格核对。",
+    "T2_bus": "每帧从最后一个变化输出位跨过 0.9 V 至下一帧第一个变化位跨过 0.9 V。帧周期用相邻锁存时钟上升沿间隔表示。没有把正常位间偏斜算成额外边沿。",
+    "T3": "两侧实际 SAR 输出直接驱动奇数级反相链。用时钟上升至 0.9 V 为起点，分别测 s6 上升和 bp6 下降的 0.9 V 交点、bp6 下降进入 7 mV 窗并持续到复位前。双侧 4 次有效跌落取最差，要求小于 1.5 ns 和 3.0 ns。",
+    "T4": "100 MHz 下积分 -1.8 × I(VDD:p)、-1.8 × I(VREF:p)，使用原始非等间隔采样和边界插值。窗口 99–399 ns 覆盖连续三整帧且首尾状态相同。功耗含静态分量，独立 T1 与外部激励源不计入。两域合计要求小于 800 µW。"
+  },
+  "sizing": {
+    "width_mapping": "CDF w 为单指宽，wf 为总宽，Spectre w 映射 wf。所有 MOS 采用单指、m=1、L=180 nm。",
+    "driver_topology": "各位单级 CMOS 反相器，0 输出 vref，1 输出 vss_dac。沿用蓝图初值。",
+    "devices": {
+      "inv": {
+        "Mn": {
+          "model": "nch",
+          "W_um": 0.6,
+          "L_um": 0.18,
+          "nf": 1,
+          "m": 1
+        },
+        "Mp": {
+          "model": "pch",
+          "W_um": 1.5,
+          "L_um": 0.18,
+          "nf": 1,
+          "m": 1
+        }
+      },
+      "nand2": {
+        "MnA": {
+          "model": "nch",
+          "W_um": 1.2,
+          "L_um": 0.18,
+          "nf": 1,
+          "m": 1
+        },
+        "MnB": {
+          "model": "nch",
+          "W_um": 1.2,
+          "L_um": 0.18,
+          "nf": 1,
+          "m": 1
+        },
+        "MpA": {
+          "model": "pch",
+          "W_um": 1.5,
+          "L_um": 0.18,
+          "nf": 1,
+          "m": 1
+        },
+        "MpB": {
+          "model": "pch",
+          "W_um": 1.5,
+          "L_um": 0.18,
+          "nf": 1,
+          "m": 1
+        }
+      },
+      "nor2": {
+        "MnA": {
+          "model": "nch",
+          "W_um": 0.6,
+          "L_um": 0.18,
+          "nf": 1,
+          "m": 1
+        },
+        "MnB": {
+          "model": "nch",
+          "W_um": 0.6,
+          "L_um": 0.18,
+          "nf": 1,
+          "m": 1
+        },
+        "MpA": {
+          "model": "pch",
+          "W_um": 3.0,
+          "L_um": 0.18,
+          "nf": 1,
+          "m": 1
+        },
+        "MpB": {
+          "model": "pch",
+          "W_um": 3.0,
+          "L_um": 0.18,
+          "nf": 1,
+          "m": 1
+        }
+      },
+      "tg": {
+        "Mn": {
+          "model": "nch",
+          "W_um": 0.6,
+          "L_um": 0.18,
+          "nf": 1,
+          "m": 1
+        },
+        "Mp": {
+          "model": "pch",
+          "W_um": 1.5,
+          "L_um": 0.18,
+          "nf": 1,
+          "m": 1
+        }
+      },
+      "cdac_drv_7b": {
+        "MN6": {
+          "model": "nch",
+          "W_um": 8,
+          "L_um": 0.18,
+          "nf": 1,
+          "m": 1
+        },
+        "MP6": {
+          "model": "pch",
+          "W_um": 16,
+          "L_um": 0.18,
+          "nf": 1,
+          "m": 1
+        },
+        "MN5": {
+          "model": "nch",
+          "W_um": 4,
+          "L_um": 0.18,
+          "nf": 1,
+          "m": 1
+        },
+        "MP5": {
+          "model": "pch",
+          "W_um": 8,
+          "L_um": 0.18,
+          "nf": 1,
+          "m": 1
+        },
+        "MN4": {
+          "model": "nch",
+          "W_um": 2,
+          "L_um": 0.18,
+          "nf": 1,
+          "m": 1
+        },
+        "MP4": {
+          "model": "pch",
+          "W_um": 4,
+          "L_um": 0.18,
+          "nf": 1,
+          "m": 1
+        },
+        "MN3": {
+          "model": "nch",
+          "W_um": 1,
+          "L_um": 0.18,
+          "nf": 1,
+          "m": 1
+        },
+        "MP3": {
+          "model": "pch",
+          "W_um": 2,
+          "L_um": 0.18,
+          "nf": 1,
+          "m": 1
+        },
+        "MN2": {
+          "model": "nch",
+          "W_um": 0.6,
+          "L_um": 0.18,
+          "nf": 1,
+          "m": 1
+        },
+        "MP2": {
+          "model": "pch",
+          "W_um": 1.5,
+          "L_um": 0.18,
+          "nf": 1,
+          "m": 1
+        },
+        "MN1": {
+          "model": "nch",
+          "W_um": 0.6,
+          "L_um": 0.18,
+          "nf": 1,
+          "m": 1
+        },
+        "MP1": {
+          "model": "pch",
+          "W_um": 1.5,
+          "L_um": 0.18,
+          "nf": 1,
+          "m": 1
+        },
+        "MN0": {
+          "model": "nch",
+          "W_um": 0.6,
+          "L_um": 0.18,
+          "nf": 1,
+          "m": 1
+        },
+        "MP0": {
+          "model": "pch",
+          "W_um": 1.5,
+          "L_um": 0.18,
+          "nf": 1,
+          "m": 1
+        }
+      }
+    }
+  },
+  "notes": [
+    "T2 的数字时序检查通过。严格按绝对波形交点核对，采样高宽和总线稳定窗低于目标，eval 的下降沿迟于对应时钟上升沿。",
+    "三个工艺角均用 1.8 V。测试覆盖工单 3 个码字与一次回送。",
+    "Virtuoso 隔离批处理记录了 PDK 信息窗、显示资源保存窗和 CIW 初始化提示。最终符号和原理图检查均已通过，三个最终 Spectre 日志均无警告、错误或提示。",
+    "课程包初始化脚本引用固定库名。来宾独立副本使用 tsmc18rf，仿真引用工单指定的原始模型路径。"
+  ],
+  "evidence_images": {
+    "cdac_64c_settling_ss.png": "34b27eb222423a1dc8c57ce88116d23c62ccfaecc0f58a324762a68d9130aa4b",
+    "sar_timing_ss.png": "8f50c53d34f1384ccfa8755b80d596e13139330db6913011fa7ac854177e68cf"
+  }
+}
