@@ -1,0 +1,2097 @@
+{
+  "order_id": "WO-C-04",
+  "status": "PARTIAL",
+  "library": "lib_logic_c",
+  "technology": "tsmc18rf",
+  "signoff_complete": false,
+  "baseline_commit": "f63e9e97def7e043e3c195423631ae8f492e2f12",
+  "total_area_um2": 35750.4,
+  "area_definition": "两个独立 prBoundary 外框面积之和，包含保护环。",
+  "coordinates": "左下角为原点，单位 µm。xy_um 是引脚中心，bbox_um 是 [x_min, y_min, x_max, y_max]，layer 是金属层序号。instances 依次为单元名、实例名、原点 x 和 y。",
+  "gate_results": {
+    "Gate-1": {
+      "result": "PASS",
+      "native_layouts": 2,
+      "check_and_save_errors": 0,
+      "matching_pins": 46,
+      "stream_errors": 0,
+      "stream_warnings": 0
+    },
+    "Gate-2": {
+      "result": "PASS",
+      "independent": true,
+      "geometric_checks_per_top": 100,
+      "geometry_violations": 0,
+      "antenna_stages_per_top": 11,
+      "antenna_violations": 0,
+      "closed_rings": 4
+    },
+    "Gate-3": {
+      "result": "PASS",
+      "independent": true,
+      "native_CDL_matches": 2,
+      "mos_total": 1152,
+      "pin_name_constraints": true,
+      "source_drain_symmetry": true
+    },
+    "Gate-4": {
+      "result": "PASS",
+      "launcher_check_exit": 0,
+      "gds_cells": 8,
+      "cdl_inputs": 8,
+      "deck_configurations": 32,
+      "git_staged": 0,
+      "forbidden_staged": 0,
+      "unchanged_preexisting_OA_files": 85,
+      "new_OA_files": 6
+    }
+  },
+  "cells": {
+    "sar_logic_8b_sync": {
+      "width_um": 228.0,
+      "height_um": 147.6,
+      "area_um2": 33652.8,
+      "instances": [
+        [
+          "nor2",
+          "Xeval",
+          7.44,
+          7.2
+        ],
+        [
+          "dff_rst",
+          "Xtrack",
+          11.76,
+          7.2
+        ],
+        [
+          "nor2",
+          "XtrackNor",
+          52.08,
+          7.2
+        ],
+        [
+          "inv",
+          "XtrackInv",
+          56.4,
+          7.2
+        ],
+        [
+          "dff_rst",
+          "Xphase0",
+          59.28,
+          7.2
+        ],
+        [
+          "dff_rst",
+          "Xphase1",
+          99.6,
+          7.2
+        ],
+        [
+          "dff_rst",
+          "Xphase9",
+          139.92,
+          7.2
+        ],
+        [
+          "dff_rst",
+          "Xphase8",
+          180.24,
+          7.2
+        ],
+        [
+          "dff_en",
+          "XN0",
+          7.44,
+          24.0
+        ],
+        [
+          "dff_en",
+          "XP0",
+          57.84,
+          24.0
+        ],
+        [
+          "nor2",
+          "XcdacRstNor",
+          108.24,
+          24.0
+        ],
+        [
+          "inv",
+          "XcdacRstInv",
+          112.56,
+          24.0
+        ],
+        [
+          "dff_en",
+          "Xword0",
+          115.44,
+          24.0
+        ],
+        [
+          "dff_en",
+          "Xword1",
+          165.84,
+          24.0
+        ],
+        [
+          "dff_en",
+          "XN1",
+          7.44,
+          40.8
+        ],
+        [
+          "dff_en",
+          "XP1",
+          57.84,
+          40.8
+        ],
+        [
+          "dff_rst",
+          "Xphase7",
+          108.24,
+          40.8
+        ],
+        [
+          "dff_en",
+          "Xword2",
+          148.56,
+          40.8
+        ],
+        [
+          "dff_en",
+          "XN2",
+          7.44,
+          57.6
+        ],
+        [
+          "dff_en",
+          "XP2",
+          57.84,
+          57.6
+        ],
+        [
+          "dff_rst",
+          "Xphase6",
+          108.24,
+          57.6
+        ],
+        [
+          "dff_en",
+          "Xword3",
+          148.56,
+          57.6
+        ],
+        [
+          "dff_en",
+          "XN3",
+          7.44,
+          74.4
+        ],
+        [
+          "dff_en",
+          "XP3",
+          57.84,
+          74.4
+        ],
+        [
+          "dff_rst",
+          "Xphase5",
+          108.24,
+          74.4
+        ],
+        [
+          "dff_en",
+          "Xword4",
+          148.56,
+          74.4
+        ],
+        [
+          "dff_en",
+          "XN4",
+          7.44,
+          91.2
+        ],
+        [
+          "dff_en",
+          "XP4",
+          57.84,
+          91.2
+        ],
+        [
+          "dff_rst",
+          "Xphase4",
+          108.24,
+          91.2
+        ],
+        [
+          "dff_en",
+          "Xword5",
+          148.56,
+          91.2
+        ],
+        [
+          "dff_en",
+          "XN5",
+          7.44,
+          108.0
+        ],
+        [
+          "dff_en",
+          "XP5",
+          57.84,
+          108.0
+        ],
+        [
+          "dff_rst",
+          "Xphase3",
+          108.24,
+          108.0
+        ],
+        [
+          "dff_en",
+          "Xword6",
+          148.56,
+          108.0
+        ],
+        [
+          "dff_en",
+          "XN6",
+          7.44,
+          124.8
+        ],
+        [
+          "dff_en",
+          "XP6",
+          57.84,
+          124.8
+        ],
+        [
+          "dff_rst",
+          "Xphase2",
+          108.24,
+          124.8
+        ],
+        [
+          "dff_en",
+          "Xword7",
+          148.56,
+          124.8
+        ]
+      ],
+      "ports": {
+        "smp": {
+          "layer": 4,
+          "direction": "output",
+          "side": "left",
+          "xy_um": [
+            0.4,
+            9.24
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            0.0,
+            9.0,
+            0.8,
+            9.48
+          ],
+          "label": "smp"
+        },
+        "eval": {
+          "layer": 4,
+          "direction": "output",
+          "side": "left",
+          "xy_um": [
+            0.4,
+            14.04
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            0.0,
+            13.8,
+            0.8,
+            14.28
+          ],
+          "label": "eval"
+        },
+        "d0": {
+          "layer": 4,
+          "direction": "output",
+          "side": "right",
+          "xy_um": [
+            227.6,
+            17.88
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            227.2,
+            17.64,
+            228.0,
+            18.12
+          ],
+          "label": "d0"
+        },
+        "sn0": {
+          "layer": 4,
+          "direction": "output",
+          "side": "left",
+          "xy_um": [
+            0.4,
+            29.88
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            0.0,
+            29.64,
+            0.8,
+            30.12
+          ],
+          "label": "sn0"
+        },
+        "sp0": {
+          "layer": 4,
+          "direction": "output",
+          "side": "left",
+          "xy_um": [
+            0.4,
+            30.84
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            0.0,
+            30.6,
+            0.8,
+            31.08
+          ],
+          "label": "sp0"
+        },
+        "d1": {
+          "layer": 4,
+          "direction": "output",
+          "side": "right",
+          "xy_um": [
+            227.6,
+            34.68
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            227.2,
+            34.44,
+            228.0,
+            34.92
+          ],
+          "label": "d1"
+        },
+        "sn1": {
+          "layer": 4,
+          "direction": "output",
+          "side": "left",
+          "xy_um": [
+            0.4,
+            46.68
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            0.0,
+            46.44,
+            0.8,
+            46.92
+          ],
+          "label": "sn1"
+        },
+        "sp1": {
+          "layer": 4,
+          "direction": "output",
+          "side": "left",
+          "xy_um": [
+            0.4,
+            47.64
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            0.0,
+            47.4,
+            0.8,
+            47.88
+          ],
+          "label": "sp1"
+        },
+        "d2": {
+          "layer": 4,
+          "direction": "output",
+          "side": "right",
+          "xy_um": [
+            227.6,
+            51.48
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            227.2,
+            51.24,
+            228.0,
+            51.72
+          ],
+          "label": "d2"
+        },
+        "sn2": {
+          "layer": 4,
+          "direction": "output",
+          "side": "left",
+          "xy_um": [
+            0.4,
+            63.48
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            0.0,
+            63.24,
+            0.8,
+            63.72
+          ],
+          "label": "sn2"
+        },
+        "sp2": {
+          "layer": 4,
+          "direction": "output",
+          "side": "left",
+          "xy_um": [
+            0.4,
+            64.44
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            0.0,
+            64.2,
+            0.8,
+            64.68
+          ],
+          "label": "sp2"
+        },
+        "d3": {
+          "layer": 4,
+          "direction": "output",
+          "side": "right",
+          "xy_um": [
+            227.6,
+            68.28
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            227.2,
+            68.04,
+            228.0,
+            68.52
+          ],
+          "label": "d3"
+        },
+        "sn3": {
+          "layer": 4,
+          "direction": "output",
+          "side": "left",
+          "xy_um": [
+            0.4,
+            80.28
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            0.0,
+            80.04,
+            0.8,
+            80.52
+          ],
+          "label": "sn3"
+        },
+        "sp3": {
+          "layer": 4,
+          "direction": "output",
+          "side": "left",
+          "xy_um": [
+            0.4,
+            81.24
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            0.0,
+            81.0,
+            0.8,
+            81.48
+          ],
+          "label": "sp3"
+        },
+        "d4": {
+          "layer": 4,
+          "direction": "output",
+          "side": "right",
+          "xy_um": [
+            227.6,
+            85.08
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            227.2,
+            84.84,
+            228.0,
+            85.32
+          ],
+          "label": "d4"
+        },
+        "sn4": {
+          "layer": 4,
+          "direction": "output",
+          "side": "left",
+          "xy_um": [
+            0.4,
+            97.08
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            0.0,
+            96.84,
+            0.8,
+            97.32
+          ],
+          "label": "sn4"
+        },
+        "sp4": {
+          "layer": 4,
+          "direction": "output",
+          "side": "left",
+          "xy_um": [
+            0.4,
+            98.04
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            0.0,
+            97.8,
+            0.8,
+            98.28
+          ],
+          "label": "sp4"
+        },
+        "d5": {
+          "layer": 4,
+          "direction": "output",
+          "side": "right",
+          "xy_um": [
+            227.6,
+            101.88
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            227.2,
+            101.64,
+            228.0,
+            102.12
+          ],
+          "label": "d5"
+        },
+        "sn5": {
+          "layer": 4,
+          "direction": "output",
+          "side": "left",
+          "xy_um": [
+            0.4,
+            113.88
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            0.0,
+            113.64,
+            0.8,
+            114.12
+          ],
+          "label": "sn5"
+        },
+        "sp5": {
+          "layer": 4,
+          "direction": "output",
+          "side": "left",
+          "xy_um": [
+            0.4,
+            114.84
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            0.0,
+            114.6,
+            0.8,
+            115.08
+          ],
+          "label": "sp5"
+        },
+        "d6": {
+          "layer": 4,
+          "direction": "output",
+          "side": "right",
+          "xy_um": [
+            227.6,
+            118.68
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            227.2,
+            118.44,
+            228.0,
+            118.92
+          ],
+          "label": "d6"
+        },
+        "sn6": {
+          "layer": 4,
+          "direction": "output",
+          "side": "left",
+          "xy_um": [
+            0.4,
+            130.68
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            0.0,
+            130.44,
+            0.8,
+            130.92
+          ],
+          "label": "sn6"
+        },
+        "sp6": {
+          "layer": 4,
+          "direction": "output",
+          "side": "left",
+          "xy_um": [
+            0.4,
+            131.64
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            0.0,
+            131.4,
+            0.8,
+            131.88
+          ],
+          "label": "sp6"
+        },
+        "outn": {
+          "layer": 4,
+          "direction": "input",
+          "side": "left",
+          "xy_um": [
+            0.4,
+            134.52
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            0.0,
+            134.28,
+            0.8,
+            134.76
+          ],
+          "label": "outn"
+        },
+        "d7": {
+          "layer": 4,
+          "direction": "output",
+          "side": "right",
+          "xy_um": [
+            227.6,
+            135.48
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            227.2,
+            135.24,
+            228.0,
+            135.72
+          ],
+          "label": "d7"
+        },
+        "outp": {
+          "layer": 4,
+          "direction": "input",
+          "side": "left",
+          "xy_um": [
+            0.4,
+            136.44
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            0.0,
+            136.2,
+            0.8,
+            136.68
+          ],
+          "label": "outp"
+        },
+        "rst": {
+          "layer": 4,
+          "direction": "input",
+          "side": "right",
+          "xy_um": [
+            227.6,
+            137.4
+          ],
+          "size_um": [
+            0.8,
+            0.56
+          ],
+          "bbox_um": [
+            227.2,
+            137.12,
+            228.0,
+            137.68
+          ],
+          "label": "rst"
+        },
+        "clk": {
+          "layer": 4,
+          "direction": "input",
+          "side": "right",
+          "xy_um": [
+            227.6,
+            138.36
+          ],
+          "size_um": [
+            0.8,
+            0.64
+          ],
+          "bbox_um": [
+            227.2,
+            138.04,
+            228.0,
+            138.68
+          ],
+          "label": "clk"
+        },
+        "dgnd": {
+          "layer": 5,
+          "direction": "inputOutput",
+          "side": "bottom",
+          "xy_um": [
+            111.0,
+            0.48
+          ],
+          "size_um": [
+            1.8,
+            0.96
+          ],
+          "bbox_um": [
+            110.1,
+            0.0,
+            111.9,
+            0.96
+          ],
+          "label": "dgnd"
+        },
+        "dvdd": {
+          "layer": 5,
+          "direction": "inputOutput",
+          "side": "top",
+          "xy_um": [
+            117.0,
+            147.12
+          ],
+          "size_um": [
+            1.8,
+            0.96
+          ],
+          "bbox_um": [
+            116.1,
+            146.64,
+            117.9,
+            147.6
+          ],
+          "label": "dvdd"
+        }
+      },
+      "vdd": "dvdd",
+      "gnd": "dgnd",
+      "row_widths_um": [
+        213.12,
+        208.8,
+        191.52,
+        191.52,
+        191.52,
+        191.52,
+        191.52,
+        191.52
+      ],
+      "row_pitch_um": 16.8,
+      "row_height_um": 15.6,
+      "M3_trunks_um": {
+        "clk": 90.0,
+        "rst": 151.2,
+        "q9": 144.48,
+        "q1": 117.96,
+        "q8": 154.8,
+        "q7": 132.24,
+        "outn": 12.24,
+        "cdac_rst": 70.32,
+        "outp": 55.92,
+        "d0": 213.0,
+        "q6": 130.32,
+        "q5": 129.36,
+        "q4": 126.0,
+        "q3": 125.04,
+        "q2": 121.68
+      },
+      "power_stacks_x_um": [
+        17.04,
+        42.96,
+        73.44,
+        104.88,
+        134.04,
+        164.64,
+        193.44
+      ],
+      "native_OA": {
+        "dbCheck": true,
+        "dbSave": true,
+        "errors": 0,
+        "reopened": true,
+        "markers": 0,
+        "prBoundary_matches_bbox": true,
+        "ports_matched_across_symbol_schematic_layout": 30,
+        "layout_sha256": "1ee78f7d1df45449a7ba305b263f62fb84d547b3248fa8662a90513cd58b03ef"
+      },
+      "pin_order_top_to_bottom": {
+        "left": [
+          "outp",
+          "outn",
+          "sp6",
+          "sn6",
+          "sp5",
+          "sn5",
+          "sp4",
+          "sn4",
+          "sp3",
+          "sn3",
+          "sp2",
+          "sn2",
+          "sp1",
+          "sn1",
+          "sp0",
+          "sn0",
+          "eval",
+          "smp"
+        ],
+        "right": [
+          "clk",
+          "rst",
+          "d7",
+          "d6",
+          "d5",
+          "d4",
+          "d3",
+          "d2",
+          "d1",
+          "d0"
+        ]
+      },
+      "row_gap_um": 1.2,
+      "direct_instance_counts": {
+        "nor2": 3,
+        "dff_rst": 11,
+        "inv": 2,
+        "dff_en": 22
+      },
+      "top_routing": "M3 纵向和 M4 横向正交信号，M4 横向电源宽 1.40 µm，M5 纵向主干宽 2.40 µm。",
+      "rows": [
+        {
+          "index_from_bottom": 0,
+          "origin_y_um": 7.2,
+          "orientation": "R0",
+          "cell_names": [
+            "Xeval",
+            "Xtrack",
+            "XtrackNor",
+            "XtrackInv",
+            "Xphase0",
+            "Xphase1",
+            "Xphase9",
+            "Xphase8"
+          ]
+        },
+        {
+          "index_from_bottom": 1,
+          "origin_y_um": 24.0,
+          "orientation": "R0",
+          "cell_names": [
+            "XN0",
+            "XP0",
+            "XcdacRstNor",
+            "XcdacRstInv",
+            "Xword0",
+            "Xword1"
+          ]
+        },
+        {
+          "index_from_bottom": 2,
+          "origin_y_um": 40.8,
+          "orientation": "R0",
+          "cell_names": [
+            "XN1",
+            "XP1",
+            "Xphase7",
+            "Xword2"
+          ]
+        },
+        {
+          "index_from_bottom": 3,
+          "origin_y_um": 57.6,
+          "orientation": "R0",
+          "cell_names": [
+            "XN2",
+            "XP2",
+            "Xphase6",
+            "Xword3"
+          ]
+        },
+        {
+          "index_from_bottom": 4,
+          "origin_y_um": 74.4,
+          "orientation": "R0",
+          "cell_names": [
+            "XN3",
+            "XP3",
+            "Xphase5",
+            "Xword4"
+          ]
+        },
+        {
+          "index_from_bottom": 5,
+          "origin_y_um": 91.2,
+          "orientation": "R0",
+          "cell_names": [
+            "XN4",
+            "XP4",
+            "Xphase4",
+            "Xword5"
+          ]
+        },
+        {
+          "index_from_bottom": 6,
+          "origin_y_um": 108.0,
+          "orientation": "R0",
+          "cell_names": [
+            "XN5",
+            "XP5",
+            "Xphase3",
+            "Xword6"
+          ]
+        },
+        {
+          "index_from_bottom": 7,
+          "origin_y_um": 124.8,
+          "orientation": "R0",
+          "cell_names": [
+            "XN6",
+            "XP6",
+            "Xphase2",
+            "Xword7"
+          ]
+        }
+      ],
+      "metal_layers": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "M6_used": false,
+      "power_connectivity": {
+        "dvdd": {
+          "all_taps_connected_without_silicon": true,
+          "connected_tap_contacts": 8574,
+          "supply_vias": {
+            "VIA12": 200,
+            "VIA23": 200,
+            "VIA34": 200,
+            "VIA45": 240
+          },
+          "reference_rails_verified": 38
+        },
+        "dgnd": {
+          "all_taps_connected_without_silicon": true,
+          "connected_tap_contacts": 8494,
+          "supply_vias": {
+            "VIA12": 255,
+            "VIA23": 211,
+            "VIA34": 211,
+            "VIA45": 240
+          },
+          "reference_rails_verified": 38
+        }
+      },
+      "guard_rings": {
+        "outer_N_well_N_tap": {
+          "inset_um": 1.4,
+          "net": "dvdd",
+          "M1_width_um": 1.4,
+          "tap_width_um": 0.92,
+          "contacts": 3072,
+          "closed": true,
+          "net_verified": true
+        },
+        "inner_P_tap": {
+          "inset_um": 3.8,
+          "net": "dgnd",
+          "M1_width_um": 1.4,
+          "tap_width_um": 0.92,
+          "contacts": 2992,
+          "closed": true,
+          "net_verified": true
+        }
+      },
+      "independent_precheck": {
+        "geometry": {
+          "checked": 100,
+          "markers": 0,
+          "coverage_pct": {
+            "POinclDummy": 15.9916,
+            "M1": 30.0674,
+            "M2": 8.8934,
+            "M3": 2.5731,
+            "M4": 23.7749,
+            "M5": 8.6008
+          },
+          "port_geometry_checked": 30,
+          "via_counts": {
+            "CO": 22359,
+            "V12": 2418,
+            "V23": 578,
+            "V34": 642,
+            "V45": 480
+          }
+        },
+        "antenna_violations": 0,
+        "antenna": {
+          "POLY": {
+            "gate_nets": 1138,
+            "maximum": 7.55556,
+            "limit": 200,
+            "exceeded": 0
+          },
+          "CO": {
+            "gate_nets": 1138,
+            "maximum": 0.44815,
+            "limit": 10,
+            "exceeded": 0
+          },
+          "M1": {
+            "gate_nets": 745,
+            "maximum": 64.38519,
+            "limit": 400,
+            "exceeded": 0
+          },
+          "VIA1": {
+            "gate_nets": 745,
+            "maximum": 0.62593,
+            "limit": 20,
+            "exceeded": 0
+          },
+          "M2": {
+            "gate_nets": 367,
+            "maximum": 45.76508,
+            "limit": 400,
+            "exceeded": 0
+          },
+          "VIA2": {
+            "gate_nets": 367,
+            "maximum": 1.25185,
+            "limit": 20,
+            "exceeded": 0
+          },
+          "M3": {
+            "gate_nets": 367,
+            "maximum": 27.87407,
+            "limit": 400,
+            "exceeded": 0
+          },
+          "VIA3": {
+            "gate_nets": 367,
+            "maximum": 1.25185,
+            "limit": 20,
+            "exceeded": 0
+          },
+          "M4": {
+            "gate_nets": 270,
+            "maximum": 151.66651,
+            "limit": 400,
+            "exceeded": 0
+          },
+          "VIA4": {
+            "gate_nets": 270,
+            "maximum": 1.30063,
+            "limit": 20,
+            "exceeded": 0
+          },
+          "M5": {
+            "gate_nets": 270,
+            "maximum": 52.2607,
+            "limit": 400,
+            "exceeded": 0
+          }
+        },
+        "LVS": {
+          "guard_contacts_by_net": {
+            "dvdd": 3072,
+            "dgnd": 2992
+          },
+          "reference": {
+            "nmos": 569,
+            "pmos": 569,
+            "nets": 487,
+            "pins": 30
+          },
+          "extracted": {
+            "nmos": 569,
+            "pmos": 569,
+            "nets": 487,
+            "pins": 30
+          },
+          "exact_WL_nm": true,
+          "ports_forced": true,
+          "match": true,
+          "matching_MOS4_sizes": [
+            {
+              "type": "N",
+              "W_um": 0.6,
+              "L_um": 0.18,
+              "count": 305
+            },
+            {
+              "type": "N",
+              "W_um": 1.2,
+              "L_um": 0.18,
+              "count": 264
+            },
+            {
+              "type": "P",
+              "W_um": 1.5,
+              "L_um": 0.18,
+              "count": 563
+            },
+            {
+              "type": "P",
+              "W_um": 3.0,
+              "L_um": 0.18,
+              "count": 6
+            }
+          ],
+          "mos_count": 1138,
+          "bulk_nets_verified": true,
+          "reference_native_cdl_sha256": "198516e437d0f822dcdda7559102d3da67ee6893a189b63719433f0265b75784",
+          "extracted_netlist_sha256": "67fe881e978ef74d465b45e2683b50c2705d44c52fc2ce878a5554ade963e08c"
+        }
+      },
+      "calibre": {
+        "DRC": null,
+        "antenna": null,
+        "LVS": null,
+        "xRC": null
+      },
+      "figure": {
+        "file": "docs/assets/role_c/sar_logic_layout.png",
+        "pixels": [
+          6525,
+          4371
+        ],
+        "sha256": "0776010ab984361a9322faf42b99ac782a7ce26b47100a374a4168810b36a58f",
+        "capture_source_sha256": "02e070dab009497fae70efba148594d0b06b1392f4e0e517c6a1de8752ad85c0"
+      }
+    },
+    "cdac_drv_7b": {
+      "width_um": 46.0,
+      "height_um": 45.6,
+      "area_um2": 2097.6,
+      "instances": [],
+      "ports": {
+        "s0": {
+          "layer": 4,
+          "direction": "input",
+          "side": "right",
+          "xy_um": [
+            45.6,
+            8.4
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            45.2,
+            8.16,
+            46.0,
+            8.64
+          ],
+          "label": "s0"
+        },
+        "bp0": {
+          "layer": 4,
+          "direction": "output",
+          "side": "left",
+          "xy_um": [
+            0.4,
+            9.4
+          ],
+          "size_um": [
+            0.8,
+            0.72
+          ],
+          "bbox_um": [
+            0.0,
+            9.04,
+            0.8,
+            9.76
+          ],
+          "label": "bp0"
+        },
+        "s1": {
+          "layer": 4,
+          "direction": "input",
+          "side": "right",
+          "xy_um": [
+            45.6,
+            13.2
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            45.2,
+            12.96,
+            46.0,
+            13.44
+          ],
+          "label": "s1"
+        },
+        "bp1": {
+          "layer": 4,
+          "direction": "output",
+          "side": "left",
+          "xy_um": [
+            0.4,
+            14.2
+          ],
+          "size_um": [
+            0.8,
+            0.72
+          ],
+          "bbox_um": [
+            0.0,
+            13.84,
+            0.8,
+            14.56
+          ],
+          "label": "bp1"
+        },
+        "s2": {
+          "layer": 4,
+          "direction": "input",
+          "side": "right",
+          "xy_um": [
+            45.6,
+            18.0
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            45.2,
+            17.76,
+            46.0,
+            18.24
+          ],
+          "label": "s2"
+        },
+        "bp2": {
+          "layer": 4,
+          "direction": "output",
+          "side": "left",
+          "xy_um": [
+            0.4,
+            19.0
+          ],
+          "size_um": [
+            0.8,
+            0.72
+          ],
+          "bbox_um": [
+            0.0,
+            18.64,
+            0.8,
+            19.36
+          ],
+          "label": "bp2"
+        },
+        "s3": {
+          "layer": 4,
+          "direction": "input",
+          "side": "right",
+          "xy_um": [
+            45.6,
+            22.8
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            45.2,
+            22.56,
+            46.0,
+            23.04
+          ],
+          "label": "s3"
+        },
+        "bp3": {
+          "layer": 4,
+          "direction": "output",
+          "side": "left",
+          "xy_um": [
+            0.4,
+            23.8
+          ],
+          "size_um": [
+            0.8,
+            0.72
+          ],
+          "bbox_um": [
+            0.0,
+            23.44,
+            0.8,
+            24.16
+          ],
+          "label": "bp3"
+        },
+        "s4": {
+          "layer": 4,
+          "direction": "input",
+          "side": "right",
+          "xy_um": [
+            45.6,
+            27.6
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            45.2,
+            27.36,
+            46.0,
+            27.84
+          ],
+          "label": "s4"
+        },
+        "bp4": {
+          "layer": 4,
+          "direction": "output",
+          "side": "left",
+          "xy_um": [
+            0.4,
+            28.6
+          ],
+          "size_um": [
+            0.8,
+            0.72
+          ],
+          "bbox_um": [
+            0.0,
+            28.24,
+            0.8,
+            28.96
+          ],
+          "label": "bp4"
+        },
+        "s5": {
+          "layer": 4,
+          "direction": "input",
+          "side": "right",
+          "xy_um": [
+            45.6,
+            32.4
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            45.2,
+            32.16,
+            46.0,
+            32.64
+          ],
+          "label": "s5"
+        },
+        "bp5": {
+          "layer": 4,
+          "direction": "output",
+          "side": "left",
+          "xy_um": [
+            0.4,
+            33.4
+          ],
+          "size_um": [
+            0.8,
+            0.72
+          ],
+          "bbox_um": [
+            0.0,
+            33.04,
+            0.8,
+            33.76
+          ],
+          "label": "bp5"
+        },
+        "s6": {
+          "layer": 4,
+          "direction": "input",
+          "side": "right",
+          "xy_um": [
+            45.6,
+            37.2
+          ],
+          "size_um": [
+            0.8,
+            0.48
+          ],
+          "bbox_um": [
+            45.2,
+            36.96,
+            46.0,
+            37.44
+          ],
+          "label": "s6"
+        },
+        "bp6": {
+          "layer": 4,
+          "direction": "output",
+          "side": "left",
+          "xy_um": [
+            0.4,
+            38.2
+          ],
+          "size_um": [
+            0.8,
+            0.72
+          ],
+          "bbox_um": [
+            0.0,
+            37.84,
+            0.8,
+            38.56
+          ],
+          "label": "bp6"
+        },
+        "vref": {
+          "layer": 5,
+          "direction": "inputOutput",
+          "side": "top",
+          "xy_um": [
+            20.25,
+            45.12
+          ],
+          "size_um": [
+            1.8,
+            0.96
+          ],
+          "bbox_um": [
+            19.35,
+            44.64,
+            21.15,
+            45.6
+          ],
+          "label": "vref"
+        },
+        "vss_dac": {
+          "layer": 5,
+          "direction": "inputOutput",
+          "side": "bottom",
+          "xy_um": [
+            30.65,
+            0.48
+          ],
+          "size_um": [
+            1.8,
+            0.96
+          ],
+          "bbox_um": [
+            29.75,
+            0.0,
+            31.55,
+            0.96
+          ],
+          "label": "vss_dac"
+        }
+      },
+      "vdd": "vref",
+      "gnd": "vss_dac",
+      "channel_pitch_um": 4.8,
+      "widths_um": {
+        "MN6": 8,
+        "MP6": 16,
+        "MN5": 4,
+        "MP5": 8,
+        "MN4": 2,
+        "MP4": 4,
+        "MN3": 1,
+        "MP3": 2,
+        "MN2": 0.6,
+        "MP2": 1.5,
+        "MN1": 0.6,
+        "MP1": 1.5,
+        "MN0": 0.6,
+        "MP0": 1.5
+      },
+      "gate_length_um": 0.18,
+      "fingers": 1,
+      "native_OA": {
+        "dbCheck": true,
+        "dbSave": true,
+        "errors": 0,
+        "reopened": true,
+        "markers": 0,
+        "prBoundary_matches_bbox": true,
+        "ports_matched_across_symbol_schematic_layout": 16,
+        "layout_sha256": "7abf250b7207058ca01f0d786a3148e3c3c58989c8c31aec52e2513ddeb8701d"
+      },
+      "pin_order_top_to_bottom": {
+        "left": [
+          "bp6",
+          "bp5",
+          "bp4",
+          "bp3",
+          "bp2",
+          "bp1",
+          "bp0"
+        ],
+        "right": [
+          "s6",
+          "s5",
+          "s4",
+          "s3",
+          "s2",
+          "s1",
+          "s0"
+        ]
+      },
+      "top_routing": "M1/M2 局部栅、源漏接线，经 M3 过孔焊盘到 M4 边界线。M4 供电宽 1.36 µm，M5 主干宽 2.40 µm。",
+      "metal_layers": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "M6_used": false,
+      "power_connectivity": {
+        "vref": {
+          "all_taps_connected_without_silicon": true,
+          "connected_tap_contacts": 846,
+          "supply_vias": {
+            "VIA12": 168,
+            "VIA23": 98,
+            "VIA34": 98,
+            "VIA45": 168
+          },
+          "reference_rails_verified": 0
+        },
+        "vss_dac": {
+          "all_taps_connected_without_silicon": true,
+          "connected_tap_contacts": 766,
+          "supply_vias": {
+            "VIA12": 98,
+            "VIA23": 56,
+            "VIA34": 56,
+            "VIA45": 84
+          },
+          "reference_rails_verified": 0
+        }
+      },
+      "guard_rings": {
+        "outer_N_well_N_tap": {
+          "inset_um": 1.4,
+          "net": "vref",
+          "M1_width_um": 1.4,
+          "tap_width_um": 0.92,
+          "contacts": 708,
+          "closed": true,
+          "net_verified": true
+        },
+        "inner_P_tap": {
+          "inset_um": 3.8,
+          "net": "vss_dac",
+          "M1_width_um": 1.4,
+          "tap_width_um": 0.92,
+          "contacts": 628,
+          "closed": true,
+          "net_verified": true
+        }
+      },
+      "independent_precheck": {
+        "geometry": {
+          "checked": 100,
+          "markers": 0,
+          "coverage_pct": {
+            "POinclDummy": 15.9078,
+            "M1": 33.8276,
+            "M2": 8.2243,
+            "M3": 3.177,
+            "M4": 27.8756,
+            "M5": 22.643
+          },
+          "port_geometry_checked": 16,
+          "via_counts": {
+            "CO": 1832,
+            "V12": 358,
+            "V23": 182,
+            "V34": 182,
+            "V45": 252
+          }
+        },
+        "antenna_violations": 0,
+        "antenna": {
+          "POLY": {
+            "gate_nets": 14,
+            "maximum": 8.2963,
+            "limit": 200,
+            "exceeded": 0
+          },
+          "CO": {
+            "gate_nets": 14,
+            "maximum": 0.44815,
+            "limit": 10,
+            "exceeded": 0
+          },
+          "M1": {
+            "gate_nets": 7,
+            "maximum": 6.61799,
+            "limit": 400,
+            "exceeded": 0
+          },
+          "VIA1": {
+            "gate_nets": 7,
+            "maximum": 0.17884,
+            "limit": 20,
+            "exceeded": 0
+          },
+          "M2": {
+            "gate_nets": 7,
+            "maximum": 2.74815,
+            "limit": 400,
+            "exceeded": 0
+          },
+          "VIA2": {
+            "gate_nets": 7,
+            "maximum": 0.17884,
+            "limit": 20,
+            "exceeded": 0
+          },
+          "M3": {
+            "gate_nets": 7,
+            "maximum": 2.74815,
+            "limit": 400,
+            "exceeded": 0
+          },
+          "VIA3": {
+            "gate_nets": 7,
+            "maximum": 0.17884,
+            "limit": 20,
+            "exceeded": 0
+          },
+          "M4": {
+            "gate_nets": 7,
+            "maximum": 55.29947,
+            "limit": 400,
+            "exceeded": 0
+          },
+          "VIA4": {
+            "gate_nets": 7,
+            "maximum": 0.0,
+            "limit": 20,
+            "exceeded": 0
+          },
+          "M5": {
+            "gate_nets": 7,
+            "maximum": 0.0,
+            "limit": 400,
+            "exceeded": 0
+          }
+        },
+        "LVS": {
+          "guard_contacts_by_net": {
+            "vref": 708,
+            "vss_dac": 628
+          },
+          "reference": {
+            "nmos": 7,
+            "pmos": 7,
+            "nets": 16,
+            "pins": 16
+          },
+          "extracted": {
+            "nmos": 7,
+            "pmos": 7,
+            "nets": 16,
+            "pins": 16
+          },
+          "exact_WL_nm": true,
+          "ports_forced": true,
+          "match": true,
+          "matching_MOS4_sizes": [
+            {
+              "type": "N",
+              "W_um": 0.6,
+              "L_um": 0.18,
+              "count": 3
+            },
+            {
+              "type": "N",
+              "W_um": 1.0,
+              "L_um": 0.18,
+              "count": 1
+            },
+            {
+              "type": "N",
+              "W_um": 2.0,
+              "L_um": 0.18,
+              "count": 1
+            },
+            {
+              "type": "N",
+              "W_um": 4.0,
+              "L_um": 0.18,
+              "count": 1
+            },
+            {
+              "type": "N",
+              "W_um": 8.0,
+              "L_um": 0.18,
+              "count": 1
+            },
+            {
+              "type": "P",
+              "W_um": 1.5,
+              "L_um": 0.18,
+              "count": 3
+            },
+            {
+              "type": "P",
+              "W_um": 2.0,
+              "L_um": 0.18,
+              "count": 1
+            },
+            {
+              "type": "P",
+              "W_um": 4.0,
+              "L_um": 0.18,
+              "count": 1
+            },
+            {
+              "type": "P",
+              "W_um": 8.0,
+              "L_um": 0.18,
+              "count": 1
+            },
+            {
+              "type": "P",
+              "W_um": 16.0,
+              "L_um": 0.18,
+              "count": 1
+            }
+          ],
+          "mos_count": 14,
+          "bulk_nets_verified": true,
+          "reference_native_cdl_sha256": "0ef7fec6954575e13e03714e9c711440dee993770445ad72c1fef5a3ae417f4e",
+          "extracted_netlist_sha256": "584b1897f8e3e1758068235d7f679ab7228a336543d05f45f99d6081d3a2c48c"
+        }
+      },
+      "calibre": {
+        "DRC": null,
+        "antenna": null,
+        "LVS": null,
+        "xRC": null
+      },
+      "figure": {
+        "file": "docs/assets/role_c/cdac_drv_layout.png",
+        "pixels": [
+          4863,
+          4371
+        ],
+        "sha256": "f5777be2e78a79595330336cc97185127b36db40c59c352621ee24b90f822a9d",
+        "capture_source_sha256": "58ad3554be0c1c5ac41c441c1b5d3b4883792bebe7f75244017c2b9def4f3124"
+      }
+    }
+  },
+  "verification": {
+    "geometry_engine": "KLayout Python 0.30.14",
+    "stream_origin": "Virtuoso IC6.1.8-64b.83 strmout of both top-level layout views. Raw GDS, database unit 1 nm. Physical layer XOR vs final layout plan is empty.",
+    "coverage": "独立预检仅覆盖下列几何检查和天线比值。全片金属密度、ESD、完整闩锁和工艺特例仍待 Calibre 检查。没有密度豁免。未计入任何二极管放宽。",
+    "geometric_checks": [
+      "NW_width",
+      "NW_space",
+      "OD_width",
+      "OD_space",
+      "OD_area",
+      "PP_width",
+      "PP_space",
+      "PP_area",
+      "NP_width",
+      "NP_space",
+      "NP_area",
+      "PO_width",
+      "PO_space",
+      "CO_width",
+      "CO_space",
+      "CO_square",
+      "M1_width",
+      "M1_space",
+      "M1_area",
+      "VIA1_width",
+      "VIA1_space",
+      "VIA1_square",
+      "M2_width",
+      "M2_space",
+      "M2_area",
+      "M3_width",
+      "M3_space",
+      "M3_area",
+      "M4_width",
+      "M4_space",
+      "M4_area",
+      "M5_width",
+      "M5_space",
+      "M5_area",
+      "VIA2_width",
+      "VIA2_space",
+      "VIA2_square",
+      "VIA3_width",
+      "VIA3_space",
+      "VIA3_square",
+      "VIA4_width",
+      "VIA4_space",
+      "VIA4_square",
+      "NW_NTAP_enclosure",
+      "NW_PACT_enclosure",
+      "PP_PACT_enclosure",
+      "NP_NACT_enclosure",
+      "NP_NTAP_enclosure",
+      "PP_PTAP_enclosure",
+      "OD_CO_enclosure",
+      "POLY_CO_enclosure",
+      "PP_CO_enclosure",
+      "NP_CO_enclosure",
+      "M1_CO_enclosure",
+      "M1_V1_enclosure",
+      "M2_V1_enclosure",
+      "NW_NACT_gap",
+      "NW_PTAP_gap",
+      "PP_NACT_gap",
+      "NP_PACT_gap",
+      "PP_NTAP_gap",
+      "NP_PTAP_gap",
+      "OD_CO_GATE_gap",
+      "PO_CO_OD_gap",
+      "DPO_OD_gap",
+      "DPO_PO_gap",
+      "P_implant_gate",
+      "N_implant_gate",
+      "OD_overhang",
+      "PO_overhang",
+      "gate_separation",
+      "dummy_isolated",
+      "M2_V2_enclosure",
+      "M3_V2_enclosure",
+      "M3_V3_enclosure",
+      "M4_V3_enclosure",
+      "M4_V4_enclosure",
+      "M5_V4_enclosure",
+      "min_poly_coverage",
+      "M1_over_10um",
+      "M2_over_10um",
+      "M3_over_10um",
+      "M4_over_10um",
+      "M5_over_10um",
+      "exclude_upper_39",
+      "exclude_upper_45",
+      "exclude_upper_48",
+      "exclude_upper_49",
+      "inner_P_implant_continuous",
+      "inner_P_diff_continuous",
+      "inner_P_M1_continuous",
+      "inner_P_tap_spacing",
+      "inner_P_well_polarity",
+      "outer_N_implant_continuous",
+      "outer_N_diff_continuous",
+      "outer_N_M1_continuous",
+      "outer_N_NWELL_continuous",
+      "outer_N_tap_spacing",
+      "outer_N_well_polarity",
+      "offgrid"
+    ],
+    "antenna_method": "按制程顺序分步连接 Poly、接触孔、M1 至 M5 和 VIA12 至 VIA45。导体周长乘厚度再除以已连接栅面积，Poly 厚度 0.20 µm，金属 0.53 µm。孔层按孔面积除以栅面积。各层列出所有相关网络的最大值、上限与超限数。",
+    "LVS_method": "KLayout MOS4 提取，CDL 由 Cadence si/auCdl 从原理图直接导出。KLayout 读取副本只去除子电路调用行的独立斜线分隔符，原始 CDL 不变。展平两侧，强制同名端口匹配，逐项对比模型、W/L、拓扑、体端和电源。仅排除外圈阱与外框间无器件无接触的空白衬底条带。",
+    "guard_method": "逐层检查环带几何异或、单连通环形和接触孔覆盖。另用纯金属及孔层抽取，验证内外环及所有体接触连接指定电源，不依赖衬底或阱导通。",
+    "screenshots": "Virtuoso hiExportImage 原生视图。尺寸、保护环指示、边界端口与方向由 OA 坐标及引脚定义标注。",
+    "linux_library": "/home/IC/wo_c04/cadence/lib_logic_c",
+    "native_pin_log": "/home/IC/wo_c04/pins.tsv",
+    "native_check_save_log": "/home/IC/wo_c04/layout.out",
+    "readback_log": "/home/IC/wo_c04/readback.out",
+    "klayout_evidence": "/home/IC/wo_c04/checks",
+    "frozen_hash_manifest": "/home/IC/wo_c04/frozen.sha",
+    "top_hash_manifest": "/home/IC/wo_c04/top.sha"
+  },
+  "calibre": {
+    "status": "PENDING_AUTHORIZATION",
+    "official_results": null,
+    "script_repository": "docs/assets/role_c/run_calibre.py",
+    "script_linux": "/home/IC/wo_c04/run_calibre.py",
+    "script_sha256": "deee4680cc2632dfd9586f21be1efa6884a10c0821303d2352f071a36ffca5a7",
+    "check_only": "python3 /home/IC/wo_c04/run_calibre.py --check-only",
+    "check_only_exit_code": 0,
+    "check_only_stdout": [
+      "INPUT_OK: 91 OA files, 1 GDS (8 cells), 8 native CDLs, 5 rule files, 32 deck configurations",
+      "GDS SHA-256: e3131531861e234a1aea009739832851d2d71ec92e94604af03c63b953298c60",
+      "CHECK_ONLY: no Calibre job started"
+    ],
+    "run_after_license": "python3 /home/IC/wo_c04/run_calibre.py",
+    "workdir": "/home/IC/wo_c04",
+    "gds": "/home/IC/wo_c04/export/role_c.gds",
+    "native_cdl_pattern": "/home/IC/wo_c04/cdl/{cell}/native.cdl",
+    "rule_root": "/home/IC/Tech/tsmc180_course/rf/Calibre",
+    "output_root": "~/calibre_runs",
+    "scope": [
+      "inv",
+      "nand2",
+      "nor2",
+      "tg",
+      "dff_rst",
+      "dff_en",
+      "sar_logic_8b_sync",
+      "cdac_drv_7b"
+    ],
+    "steps": [
+      "DRC",
+      "antenna",
+      "LVS",
+      "xRC PHDB",
+      "xRC PDB -rcc",
+      "xRC FMT -rcc"
+    ],
+    "input_sha256": {
+      "GDS": "e3131531861e234a1aea009739832851d2d71ec92e94604af03c63b953298c60",
+      "CDL": {
+        "inv": "09fcbae8c2a352f780e91f84e56df98e573608a426fa2dbbe7e62b27043d436c",
+        "nand2": "027d94b8fba6b1c06973e162be13bc2c7cdbbf4ca447154c03ba32bf939476fa",
+        "nor2": "ba33160f9d3af5a481366faf6c04ece263f564f31726897bc92d6353ad17c1eb",
+        "tg": "c678dfbafd9c88b9a508dae9f9a9b9063cd56adbb1dae496aa6a1f55c6a3fc95",
+        "dff_rst": "a76f7078522bb8fa52bde552e1d0b940b95650cc2d50f60db2e97599d15382b7",
+        "dff_en": "c1ed0b52e7515e891fd43e2c780191927d78b8ae8f6047bbe8b6a5fc84960d28",
+        "sar_logic_8b_sync": "198516e437d0f822dcdda7559102d3da67ee6893a189b63719433f0265b75784",
+        "cdac_drv_7b": "0ef7fec6954575e13e03714e9c711440dee993770445ad72c1fef5a3ae417f4e"
+      },
+      "RULES": {
+        "drc/calibre.drc": "0323d3c2127ee48cca5c499fcb671712c64b090e5a8f817494537f69427197bb",
+        "drc/ant.drc": "b2e22866df418436e2b613a00ff76fd0fab82701e8e10a7ab4cd62bea25b9a0e",
+        "lvs/calibre.lvs": "9236ebd49bca2fc302b168f2f98688cfb329f8c71382f24f97c2abf159d99306",
+        "rcx/calibre.rcx": "ee6b65d2340daca3ae406eca527f0a53fed4ce89f52fc1a06fd80d20b1d66e05",
+        "rcx/rules": "a9d3049aa691bd067254ce913cd4e4a306ba2230bbd3d2cd5a69049623e4c215"
+      },
+      "OA": {
+        "frozen.sha": "17ad680cca52385b953e52e48b02637e579186309d9da9ae3a39d852d7162a5f",
+        "top.sha": "88e8bbaf6219aec5ca78d1047ee88d28b8faee7dd14310c32afd60714f814686"
+      }
+    },
+    "density_waivers": [],
+    "input_tests": "错误的 GDS/CDL 哈希会被拒绝。空报告、进程非零退出以及有违例的报告不会计为通过。"
+  },
+  "anomalies": [
+    "Calibre 授权待课程方确认。本工单只做输入和配置自检，未执行正式 Calibre DRC、LVS 或 xRC。",
+    "命令行启动与导图时有工艺信息表、techSaveDrmForm 及 CIW 历史菜单初始化提示。两份布局均保存并重开成功，GDS 导出 0 Error、0 Warning。",
+    "原始 xRC 模板的 include 指向其他机器。脚本仅在运行副本中解析为当前规则目录，原始文件不变。"
+  ]
+}

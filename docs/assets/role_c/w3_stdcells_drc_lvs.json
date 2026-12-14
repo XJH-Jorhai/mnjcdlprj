@@ -1,0 +1,1459 @@
+{
+  "order_id": "WO-C-03",
+  "status": "PARTIAL",
+  "library": "lib_logic_c",
+  "process": "tsmc18rf",
+  "date_linux_local": "2026-12-15",
+  "frozen_commit": "f63e9e97def7e043e3c195423631ae8f492e2f12",
+  "signoff_complete": false,
+  "gate_results": {
+    "Gate-1": {
+      "result": "PASS",
+      "scope": "统一几何与 R0 水平拼接，基于原生 OA 和 GDS 实测。Calibre 状态另列。",
+      "cells_aligned": 6,
+      "ordered_pairs_verified": 36,
+      "ordered_pairs_total": 36
+    },
+    "Gate-2": {
+      "result": "FAIL",
+      "reason": "BLOCKED_LICENSE",
+      "calibre_drc_attempts": 6,
+      "calibre_antenna_attempts": 6,
+      "signed_off_cells": 0,
+      "completed_reports": 0,
+      "violations": null
+    },
+    "Gate-3": {
+      "result": "FAIL",
+      "reason": "BLOCKED_LICENSE",
+      "calibre_lvs_attempts": 6,
+      "signed_off_cells": 0,
+      "completed_reports": 0,
+      "clean_matches": null
+    },
+    "Gate-4": {
+      "result": "PASS",
+      "native_views": 6,
+      "library_files_added": 18,
+      "frozen_OA_files_verified_unchanged": 67,
+      "git_staged_files": 0,
+      "forbidden_files_staged": 0,
+      "png_pixels": [
+        12240,
+        3072
+      ],
+      "png_sha256": "c217f326789012be80b4236230b56f94de9aa46fb1a0dd9d2d2c62f549046c11"
+    }
+  },
+  "geometry_um": {
+    "origin": "各单元 prBoundary 左下角",
+    "height": 15.6,
+    "widths": {
+      "inv": 2.88,
+      "nand2": 4.32,
+      "nor2": 4.32,
+      "tg": 3.6,
+      "dff_rst": 40.32,
+      "dff_en": 50.4
+    },
+    "vertical_grid": 0.005,
+    "M1_dvdd": {
+      "y_center": 15.0,
+      "y_span": [
+        14.52,
+        15.48
+      ],
+      "width": 0.96
+    },
+    "M1_dgnd": {
+      "y_center": 0.6,
+      "y_span": [
+        0.12,
+        1.08
+      ],
+      "width": 0.96
+    },
+    "NWELL_y_span": [
+      6.9,
+      15.6
+    ],
+    "N_tap": {
+      "net": "dvdd",
+      "active_y_span": [
+        14.55,
+        15.45
+      ],
+      "contact_row_centers": [
+        14.76,
+        15.24
+      ]
+    },
+    "P_tap": {
+      "net": "dgnd",
+      "active_y_span": [
+        0.15,
+        1.05
+      ],
+      "contact_row_centers": [
+        0.36,
+        0.84
+      ]
+    },
+    "signals": "METAL1/pin 与同名 Text，GDS 40:0。水平接线使用 M2，层间使用 VIA12。无 M3 或更高金属。",
+    "poly": "栅及就近接触引出。13:1 为场区分立 dummy，与栅、OD 与接触孔隔离。"
+  },
+  "evidence": {
+    "linux_workdir": "/home/IC/wo_c03",
+    "linux_library": "/home/IC/wo_c03/cadence/lib_logic_c",
+    "check_save": "layout.out",
+    "reopen": "readback.out",
+    "pin_readback": "pins.tsv",
+    "pins_compared_in_three_views": 34,
+    "stream": "export/strm.log",
+    "stream_errors": 0,
+    "stream_warnings": 0,
+    "layout_manifest_sha256": "47d124eaf0b7021d25bf662a1fd04f25cce201c7f81635273bf3766f7f538a50",
+    "original_manifest_sha256": "4b06d65fd5efb07a0396aa4ec6bf8752eb10d8442daa4277dddbd90c24848c05",
+    "native_stream_sha256": "84e5d415ab9bf07bf5f9fe02c027bb6316b0c011f5d64354739a83743a9caacc",
+    "calibre_input_gds_sha256": "e7ae2ae5c1328be47fb8b65e6276168b67536007c5baeae8c87f2b626ba77cb1",
+    "source_CDL_sha256": "31c49a647edbd024e621a77430d0cecaf0f7be83ccf02056974a98f37a385c0d",
+    "source_reference": "WO-C-01 冻结原理图读回网表。按 auCdl 模型名 N/P 转换为 CDL，逐行核对端口顺序、实例连接、W、L、m=1、nf=1。",
+    "layout_screenshot": "docs/assets/role_c/stdcells_layout.png",
+    "capture": "Virtuoso hiExportImage，六个 1500 px 高的原始视图按同一比例并排，添加尺寸和轨道标注。"
+  },
+  "calibre": {
+    "engine": "Calibre v2019.3_15.11",
+    "environment": "课程 Linux 虚拟机，未接入另行授权的机房服务。",
+    "rules": {
+      "drc": {
+        "file": "calibre.drc",
+        "linux_path": "/home/IC/Tech/tsmc180_course/rf/Calibre/drc/calibre.drc",
+        "sha256": "0323d3c2127ee48cca5c499fcb671712c64b090e5a8f817494537f69427197bb"
+      },
+      "antenna": {
+        "file": "ant.drc",
+        "linux_path": "/home/IC/Tech/tsmc180_course/rf/Calibre/drc/ant.drc",
+        "sha256": "b2e22866df418436e2b613a00ff76fd0fab82701e8e10a7ab4cd62bea25b9a0e"
+      },
+      "lvs": {
+        "file": "calibre.lvs",
+        "linux_path": "/home/IC/Tech/tsmc180_course/rf/Calibre/lvs/calibre.lvs",
+        "sha256": "9236ebd49bca2fc302b168f2f98688cfb329f8c71382f24f97c2abf159d99306"
+      },
+      "stream_layer_map": {
+        "file": "tsmc18.layermap",
+        "linux_path": "/home/IC/Tech/tsmc180_course/rf/tsmc18/tsmc18.layermap",
+        "sha256": "201011e2c1c731c7450c0a068942e74dc7cb055e7af5986dc05c715d24acf9aa"
+      }
+    },
+    "status": "BLOCKED_LICENSE",
+    "error": "FlexNet -9,57 Invalid host",
+    "features": [
+      "calibredrc",
+      "calibrelvs"
+    ],
+    "run_root": "/home/IC/wo_c03/sweep01",
+    "evidence_dir": "/home/IC/wo_c03/checks03",
+    "rerun_after_license_available": "bash /home/IC/wo_c03/checks03/rerun.sh",
+    "rerun_input_hash_check": "PASS",
+    "rerun_notes": "已在课程 Linux 运行 --check-only，对原库、版图、CDL、GDS、三个规则文件和层映射执行 SHA-256 核对。复跑使用新建目录。执行后仍须审读实际报告。",
+    "log_archive": "labjobs.tgz",
+    "log_archive_sha256": "81fbb485ffb49639c42fb15e94ef94eb180154e2d2b35b2cae6b5739ce4818dd",
+    "commands": {
+      "drc_and_antenna": "calibre -drc -hier run.rule",
+      "lvs": "calibre -lvs -hier -spice extracted.spi run.rule"
+    },
+    "deck_setup": "工作副本设置 LAYOUT PATH/PRIMARY 及 SOURCE PATH/PRIMARY，向已有地名表 VSS_TEXT 或 GROUND_NAME 加入 DGND。电源名表含 DVDD。保留原规则及阈值。每个单元独立指定主单元。拼接顶层 abut_all 另跑 DRC 和天线。",
+    "attempts_in_matrix": 20,
+    "nonempty_reports": 0,
+    "density_evaluated": false,
+    "global_metal_density_waivers": [],
+    "null_meaning": "许可检查中止，未产生可判定的结果。未将空报告或独立检查计作签核。"
+  },
+  "independent_method": {
+    "engine": "KLayout Python 0.30.14 + GDS 几何与网络交叉核对",
+    "scope": "辅助检查，不构成 Calibre 签核。以下仅覆盖列出的条件，无全芯片金属密度、ESD 或完整闩锁检查。",
+    "layout_comparison": "GDS 展平，按有源层、注入层、阱及 Poly 提取四端 MOS。体端通过阱、衬底及接触连接。固定同名端口，按完整拓扑对比展平 CDL，并逐项检查器件数和纳米级 W/L。",
+    "matches": 6,
+    "geometry_checks": [
+      "NW_width",
+      "NW_space",
+      "OD_width",
+      "OD_space",
+      "OD_area",
+      "PP_width",
+      "PP_space",
+      "PP_area",
+      "NP_width",
+      "NP_space",
+      "NP_area",
+      "PO_width",
+      "PO_space",
+      "CO_width",
+      "CO_space",
+      "CO_square",
+      "M1_width",
+      "M1_space",
+      "M1_area",
+      "VIA1_width",
+      "VIA1_space",
+      "VIA1_square",
+      "M2_width",
+      "M2_space",
+      "M2_area",
+      "NW_NTAP_enclosure",
+      "NW_PACT_enclosure",
+      "PP_PACT_enclosure",
+      "NP_NACT_enclosure",
+      "NP_NTAP_enclosure",
+      "PP_PTAP_enclosure",
+      "OD_CO_enclosure",
+      "POLY_CO_enclosure",
+      "PP_CO_enclosure",
+      "NP_CO_enclosure",
+      "M1_CO_enclosure",
+      "M1_V1_enclosure",
+      "M2_V1_enclosure",
+      "NW_NACT_gap",
+      "NW_PTAP_gap",
+      "PP_NACT_gap",
+      "NP_PACT_gap",
+      "PP_NTAP_gap",
+      "NP_PTAP_gap",
+      "OD_CO_GATE_gap",
+      "PO_CO_OD_gap",
+      "DPO_OD_gap",
+      "DPO_PO_gap",
+      "P_implant_gate",
+      "N_implant_gate",
+      "OD_overhang",
+      "PO_overhang",
+      "gate_separation",
+      "dummy_isolated",
+      "min_poly_coverage",
+      "no_wide_metal",
+      "fill_M1_lower",
+      "fill_M1_upper",
+      "well_edge"
+    ],
+    "antenna_method": "按照 Poly、CO、M1、VIA1、M2 分步建立连通性。Poly 及金属使用周长乘以厚度再除以栅面积，厚度分别 0.20、0.53、0.53 µm。CO 和 VIA1 使用孔面积除以栅面积。未计二极管放宽。",
+    "coverage": "各单元包围盒内的独立面积占比，不推断全芯片密度规则命中或豁免。"
+  },
+  "cells": {
+    "inv": {
+      "width_um": 2.88,
+      "height_um": 15.6,
+      "layout": "cadence/lib_logic_c/inv/layout",
+      "oa_sha256": "b17f029e54f8f196a8738ea99fb9c848bd81b86506d6471b20196196de8c1209",
+      "virtuoso": {
+        "dbCheck": true,
+        "dbSave": true,
+        "errors": 0,
+        "reopened": true,
+        "markers": 0,
+        "prBoundary_matches_bbox": true,
+        "pin_directions_match_symbol_schematic": true,
+        "M1_pins_with_exact_text": 4
+      },
+      "ports": {
+        "a": {
+          "direction": "input",
+          "x_um": 1.44,
+          "y_um": 6.84
+        },
+        "y": {
+          "direction": "output",
+          "x_um": 2.16,
+          "y_um": 6.84
+        },
+        "dvdd": {
+          "direction": "inputOutput",
+          "x_um": 1.44,
+          "y_um": 15.0
+        },
+        "dgnd": {
+          "direction": "inputOutput",
+          "x_um": 1.44,
+          "y_um": 0.6
+        }
+      },
+      "direct_instances": {},
+      "tap_contact_count": {
+        "dvdd": 10,
+        "dgnd": 10
+      },
+      "via12_count": 0,
+      "max_metal": "M1",
+      "calibre": {
+        "drc": {
+          "status": "BLOCKED_LICENSE",
+          "exit_code": 1,
+          "log": "runs/inv/drc/stdout.txt",
+          "log_sha256": "c6adfa98735eb06c896882db418451ed87fa88ebbb7496247b86123c709d97bb",
+          "report_present": false,
+          "violations": null
+        },
+        "antenna": {
+          "status": "BLOCKED_LICENSE",
+          "exit_code": 1,
+          "log": "runs/inv/ant/stdout.txt",
+          "log_sha256": "afc8ba52f900159d74971c6552d61862220888f0d014deb434c622408d7ae309",
+          "report_present": false,
+          "violations": null
+        },
+        "lvs": {
+          "status": "BLOCKED_LICENSE",
+          "exit_code": 4,
+          "log": "runs/inv/lvs/stdout.txt",
+          "log_sha256": "f17e028b14fcfc83278d96ef509872bb1fc1b2b99be186cedf5b744821c216ab",
+          "report_bytes": 0,
+          "clean_match": null,
+          "devices": null,
+          "nets": null,
+          "ports": null,
+          "wl_match": null
+        }
+      },
+      "global_metal_density_waivers": [],
+      "independent_checks": {
+        "mos_count": 2,
+        "mos_W_L_nm": {
+          "P_1500_180": 1,
+          "N_600_180": 1
+        },
+        "gds_connectivity": "MATCH",
+        "klayout_mos4_comparison": {
+          "reference": {
+            "nmos": 1,
+            "pmos": 1,
+            "nets": 4,
+            "pins": 4
+          },
+          "extracted": {
+            "nmos": 1,
+            "pmos": 1,
+            "nets": 4,
+            "pins": 4
+          },
+          "exact_WL_nm": true,
+          "ports_forced": true,
+          "match": true
+        },
+        "geometry_subset": {
+          "checked": 59,
+          "markers": 0,
+          "coverage_pct": {
+            "POinclDummy": 17.1305,
+            "M1": 32.0726,
+            "M2": 0.0
+          }
+        },
+        "antenna_subset": {
+          "POLY": {
+            "gate_nets": 2,
+            "maximum": 7.55556,
+            "limit": 200,
+            "exceeded": 0
+          },
+          "CO": {
+            "gate_nets": 2,
+            "maximum": 0.44815,
+            "limit": 10,
+            "exceeded": 0
+          },
+          "M1": {
+            "gate_nets": 1,
+            "maximum": 20.75132,
+            "limit": 400,
+            "exceeded": 0
+          },
+          "VIA1": {
+            "gate_nets": 1,
+            "maximum": 0.0,
+            "limit": 20,
+            "exceeded": 0
+          },
+          "M2": {
+            "gate_nets": 1,
+            "maximum": 0.0,
+            "limit": 400,
+            "exceeded": 0
+          }
+        }
+      }
+    },
+    "nand2": {
+      "width_um": 4.32,
+      "height_um": 15.6,
+      "layout": "cadence/lib_logic_c/nand2/layout",
+      "oa_sha256": "7c2ce996514e3f414ea2fe260968b70f8a14caa08086c6c6abb6150d77f42ec8",
+      "virtuoso": {
+        "dbCheck": true,
+        "dbSave": true,
+        "errors": 0,
+        "reopened": true,
+        "markers": 0,
+        "prBoundary_matches_bbox": true,
+        "pin_directions_match_symbol_schematic": true,
+        "M1_pins_with_exact_text": 5
+      },
+      "ports": {
+        "a": {
+          "direction": "input",
+          "x_um": 1.44,
+          "y_um": 6.84
+        },
+        "b": {
+          "direction": "input",
+          "x_um": 2.88,
+          "y_um": 6.84
+        },
+        "y": {
+          "direction": "output",
+          "x_um": 0.72,
+          "y_um": 6.84
+        },
+        "dvdd": {
+          "direction": "inputOutput",
+          "x_um": 2.16,
+          "y_um": 15.0
+        },
+        "dgnd": {
+          "direction": "inputOutput",
+          "x_um": 2.16,
+          "y_um": 0.6
+        }
+      },
+      "direct_instances": {},
+      "tap_contact_count": {
+        "dvdd": 16,
+        "dgnd": 16
+      },
+      "via12_count": 2,
+      "max_metal": "M2",
+      "calibre": {
+        "drc": {
+          "status": "BLOCKED_LICENSE",
+          "exit_code": 1,
+          "log": "runs/nand2/drc/stdout.txt",
+          "log_sha256": "16b519c7387a0c0756cf4893de28a927cf7f3924b19927aa2b4b721289ffa7e0",
+          "report_present": false,
+          "violations": null
+        },
+        "antenna": {
+          "status": "BLOCKED_LICENSE",
+          "exit_code": 1,
+          "log": "runs/nand2/ant/stdout.txt",
+          "log_sha256": "dc9cd36766b0d3ed94702729e7d057254a6d4df0483f785a733cabb8bbe56ef2",
+          "report_present": false,
+          "violations": null
+        },
+        "lvs": {
+          "status": "BLOCKED_LICENSE",
+          "exit_code": 4,
+          "log": "runs/nand2/lvs/stdout.txt",
+          "log_sha256": "e1adb2bafdd4ff0aefdb15a6b318d759ffa44c68c547aa8dee54f66512afc9b6",
+          "report_bytes": 0,
+          "clean_match": null,
+          "devices": null,
+          "nets": null,
+          "ports": null,
+          "wl_match": null
+        }
+      },
+      "global_metal_density_waivers": [],
+      "independent_checks": {
+        "mos_count": 4,
+        "mos_W_L_nm": {
+          "P_1500_180": 2,
+          "N_1200_180": 2
+        },
+        "gds_connectivity": "MATCH",
+        "klayout_mos4_comparison": {
+          "reference": {
+            "nmos": 2,
+            "pmos": 2,
+            "nets": 6,
+            "pins": 5
+          },
+          "extracted": {
+            "nmos": 2,
+            "pmos": 2,
+            "nets": 6,
+            "pins": 5
+          },
+          "exact_WL_nm": true,
+          "ports_forced": true,
+          "match": true
+        },
+        "geometry_subset": {
+          "checked": 59,
+          "markers": 0,
+          "coverage_pct": {
+            "POinclDummy": 18.1844,
+            "M1": 30.9004,
+            "M2": 1.9468
+          }
+        },
+        "antenna_subset": {
+          "POLY": {
+            "gate_nets": 4,
+            "maximum": 4.88889,
+            "limit": 200,
+            "exceeded": 0
+          },
+          "CO": {
+            "gate_nets": 4,
+            "maximum": 0.22407,
+            "limit": 10,
+            "exceeded": 0
+          },
+          "M1": {
+            "gate_nets": 2,
+            "maximum": 16.13992,
+            "limit": 400,
+            "exceeded": 0
+          },
+          "VIA1": {
+            "gate_nets": 2,
+            "maximum": 0.0,
+            "limit": 20,
+            "exceeded": 0
+          },
+          "M2": {
+            "gate_nets": 2,
+            "maximum": 0.0,
+            "limit": 400,
+            "exceeded": 0
+          }
+        }
+      }
+    },
+    "nor2": {
+      "width_um": 4.32,
+      "height_um": 15.6,
+      "layout": "cadence/lib_logic_c/nor2/layout",
+      "oa_sha256": "abc6cf84a8a42959551096d20bc65f2b180dbed65e82be6ceee88d1f1e5b47b4",
+      "virtuoso": {
+        "dbCheck": true,
+        "dbSave": true,
+        "errors": 0,
+        "reopened": true,
+        "markers": 0,
+        "prBoundary_matches_bbox": true,
+        "pin_directions_match_symbol_schematic": true,
+        "M1_pins_with_exact_text": 5
+      },
+      "ports": {
+        "a": {
+          "direction": "input",
+          "x_um": 2.88,
+          "y_um": 6.84
+        },
+        "b": {
+          "direction": "input",
+          "x_um": 1.44,
+          "y_um": 6.84
+        },
+        "y": {
+          "direction": "output",
+          "x_um": 0.72,
+          "y_um": 6.84
+        },
+        "dvdd": {
+          "direction": "inputOutput",
+          "x_um": 2.16,
+          "y_um": 15.0
+        },
+        "dgnd": {
+          "direction": "inputOutput",
+          "x_um": 2.16,
+          "y_um": 0.6
+        }
+      },
+      "direct_instances": {},
+      "tap_contact_count": {
+        "dvdd": 16,
+        "dgnd": 16
+      },
+      "via12_count": 2,
+      "max_metal": "M2",
+      "calibre": {
+        "drc": {
+          "status": "BLOCKED_LICENSE",
+          "exit_code": 1,
+          "log": "runs/nor2/drc/stdout.txt",
+          "log_sha256": "b7f5ecdbad31071402c86393d2a6ddb7237a1ff4d823154fcc70228f04ffc5a3",
+          "report_present": false,
+          "violations": null
+        },
+        "antenna": {
+          "status": "BLOCKED_LICENSE",
+          "exit_code": 1,
+          "log": "runs/nor2/ant/stdout.txt",
+          "log_sha256": "67d3d6f794a30f7cfa5bd817dadc7db9063561a1b180d0d5231711515f45da6c",
+          "report_present": false,
+          "violations": null
+        },
+        "lvs": {
+          "status": "BLOCKED_LICENSE",
+          "exit_code": 4,
+          "log": "runs/nor2/lvs/stdout.txt",
+          "log_sha256": "ae0903146c931def2b13a291c6ee065868ee3e43bbf9bb7e1b4e5cbb69b9ba4d",
+          "report_bytes": 0,
+          "clean_match": null,
+          "devices": null,
+          "nets": null,
+          "ports": null,
+          "wl_match": null
+        }
+      },
+      "global_metal_density_waivers": [],
+      "independent_checks": {
+        "mos_count": 4,
+        "mos_W_L_nm": {
+          "P_3000_180": 2,
+          "N_600_180": 2
+        },
+        "gds_connectivity": "MATCH",
+        "klayout_mos4_comparison": {
+          "reference": {
+            "nmos": 2,
+            "pmos": 2,
+            "nets": 6,
+            "pins": 5
+          },
+          "extracted": {
+            "nmos": 2,
+            "pmos": 2,
+            "nets": 6,
+            "pins": 5
+          },
+          "exact_WL_nm": true,
+          "ports_forced": true,
+          "match": true
+        },
+        "geometry_subset": {
+          "checked": 59,
+          "markers": 0,
+          "coverage_pct": {
+            "POinclDummy": 18.6651,
+            "M1": 30.9004,
+            "M2": 1.9468
+          }
+        },
+        "antenna_subset": {
+          "POLY": {
+            "gate_nets": 4,
+            "maximum": 7.55556,
+            "limit": 200,
+            "exceeded": 0
+          },
+          "CO": {
+            "gate_nets": 4,
+            "maximum": 0.44815,
+            "limit": 10,
+            "exceeded": 0
+          },
+          "M1": {
+            "gate_nets": 2,
+            "maximum": 12.10494,
+            "limit": 400,
+            "exceeded": 0
+          },
+          "VIA1": {
+            "gate_nets": 2,
+            "maximum": 0.0,
+            "limit": 20,
+            "exceeded": 0
+          },
+          "M2": {
+            "gate_nets": 2,
+            "maximum": 0.0,
+            "limit": 400,
+            "exceeded": 0
+          }
+        }
+      }
+    },
+    "tg": {
+      "width_um": 3.6,
+      "height_um": 15.6,
+      "layout": "cadence/lib_logic_c/tg/layout",
+      "oa_sha256": "f7e2eed70f0d6751291ce7868c79c591e3efc3dd91a4e0796f2f0fbe3b9c29cf",
+      "virtuoso": {
+        "dbCheck": true,
+        "dbSave": true,
+        "errors": 0,
+        "reopened": true,
+        "markers": 0,
+        "prBoundary_matches_bbox": true,
+        "pin_directions_match_symbol_schematic": true,
+        "M1_pins_with_exact_text": 6
+      },
+      "ports": {
+        "a": {
+          "direction": "inputOutput",
+          "x_um": 0.72,
+          "y_um": 6.84
+        },
+        "b": {
+          "direction": "inputOutput",
+          "x_um": 2.16,
+          "y_um": 6.84
+        },
+        "en": {
+          "direction": "input",
+          "x_um": 1.44,
+          "y_um": 6.84
+        },
+        "en_b": {
+          "direction": "input",
+          "x_um": 2.88,
+          "y_um": 6.84
+        },
+        "dvdd": {
+          "direction": "inputOutput",
+          "x_um": 1.8,
+          "y_um": 15.0
+        },
+        "dgnd": {
+          "direction": "inputOutput",
+          "x_um": 1.8,
+          "y_um": 0.6
+        }
+      },
+      "direct_instances": {},
+      "tap_contact_count": {
+        "dvdd": 12,
+        "dgnd": 12
+      },
+      "via12_count": 2,
+      "max_metal": "M2",
+      "calibre": {
+        "drc": {
+          "status": "BLOCKED_LICENSE",
+          "exit_code": 1,
+          "log": "runs/tg/drc/stdout.txt",
+          "log_sha256": "3703e9819ec182dd51aa8196ee165c2c910e3c699f3a381afb7bc0d0aaa4e785",
+          "report_present": false,
+          "violations": null
+        },
+        "antenna": {
+          "status": "BLOCKED_LICENSE",
+          "exit_code": 1,
+          "log": "runs/tg/ant/stdout.txt",
+          "log_sha256": "43ac03f8424d4895b8836982eee37743d58905a480fe184a3383343910808e37",
+          "report_present": false,
+          "violations": null
+        },
+        "lvs": {
+          "status": "BLOCKED_LICENSE",
+          "exit_code": 4,
+          "log": "runs/tg/lvs/stdout.txt",
+          "log_sha256": "5dd579aebb4b88e4cb84b40be16b8f656d64653880321c40ffd1fa322ba6ac99",
+          "report_bytes": 0,
+          "clean_match": null,
+          "devices": null,
+          "nets": null,
+          "ports": null,
+          "wl_match": null
+        }
+      },
+      "global_metal_density_waivers": [],
+      "independent_checks": {
+        "mos_count": 2,
+        "mos_W_L_nm": {
+          "P_1500_180": 1,
+          "N_600_180": 1
+        },
+        "gds_connectivity": "MATCH",
+        "klayout_mos4_comparison": {
+          "reference": {
+            "nmos": 1,
+            "pmos": 1,
+            "nets": 6,
+            "pins": 6
+          },
+          "extracted": {
+            "nmos": 1,
+            "pmos": 1,
+            "nets": 6,
+            "pins": 6
+          },
+          "exact_WL_nm": true,
+          "ports_forced": true,
+          "match": true
+        },
+        "geometry_subset": {
+          "checked": 59,
+          "markers": 0,
+          "coverage_pct": {
+            "POinclDummy": 16.6905,
+            "M1": 35.1709,
+            "M2": 1.3105
+          }
+        },
+        "antenna_subset": {
+          "POLY": {
+            "gate_nets": 2,
+            "maximum": 7.55556,
+            "limit": 200,
+            "exceeded": 0
+          },
+          "CO": {
+            "gate_nets": 2,
+            "maximum": 0.44815,
+            "limit": 10,
+            "exceeded": 0
+          },
+          "M1": {
+            "gate_nets": 2,
+            "maximum": 64.38519,
+            "limit": 400,
+            "exceeded": 0
+          },
+          "VIA1": {
+            "gate_nets": 2,
+            "maximum": 0.25037,
+            "limit": 20,
+            "exceeded": 0
+          },
+          "M2": {
+            "gate_nets": 2,
+            "maximum": 8.79407,
+            "limit": 400,
+            "exceeded": 0
+          }
+        }
+      }
+    },
+    "dff_rst": {
+      "width_um": 40.32,
+      "height_um": 15.6,
+      "layout": "cadence/lib_logic_c/dff_rst/layout",
+      "oa_sha256": "48ef06b3974d60cf9478161022f809adfc357516ad8046e8aefc3b7e3784abd3",
+      "virtuoso": {
+        "dbCheck": true,
+        "dbSave": true,
+        "errors": 0,
+        "reopened": true,
+        "markers": 0,
+        "prBoundary_matches_bbox": true,
+        "pin_directions_match_symbol_schematic": true,
+        "M1_pins_with_exact_text": 7
+      },
+      "ports": {
+        "d": {
+          "direction": "input",
+          "x_um": 3.6,
+          "y_um": 6.84
+        },
+        "clk": {
+          "direction": "input",
+          "x_um": 1.44,
+          "y_um": 6.84
+        },
+        "arst": {
+          "direction": "input",
+          "x_um": 15.84,
+          "y_um": 6.84
+        },
+        "aset": {
+          "direction": "input",
+          "x_um": 23.04,
+          "y_um": 6.84
+        },
+        "q": {
+          "direction": "output",
+          "x_um": 28.8,
+          "y_um": 6.84
+        },
+        "dvdd": {
+          "direction": "inputOutput",
+          "x_um": 20.16,
+          "y_um": 15.0
+        },
+        "dgnd": {
+          "direction": "inputOutput",
+          "x_um": 20.16,
+          "y_um": 0.6
+        }
+      },
+      "direct_instances": {
+        "inv": 3,
+        "tg": 4,
+        "nand2": 4
+      },
+      "tap_contact_count": {
+        "dvdd": 142,
+        "dgnd": 142
+      },
+      "via12_count": 47,
+      "max_metal": "M2",
+      "calibre": {
+        "drc": {
+          "status": "BLOCKED_LICENSE",
+          "exit_code": 1,
+          "log": "runs/dff_rst/drc/stdout.txt",
+          "log_sha256": "75eedc0afbdd4870c6d8dd566b7cf7057819d9e364c66dce173de7921a63cd4e",
+          "report_present": false,
+          "violations": null
+        },
+        "antenna": {
+          "status": "BLOCKED_LICENSE",
+          "exit_code": 1,
+          "log": "runs/dff_rst/ant/stdout.txt",
+          "log_sha256": "1f96dfa0eb55f21ac70d13ae2745af84f2ddcaa5e74a73afbc287a81c30844e5",
+          "report_present": false,
+          "violations": null
+        },
+        "lvs": {
+          "status": "BLOCKED_LICENSE",
+          "exit_code": 4,
+          "log": "runs/dff_rst/lvs/stdout.txt",
+          "log_sha256": "f6495f2646e252b73010cfeeddf386c6c9b1edc2b466ce1e597c665583b858d9",
+          "report_bytes": 0,
+          "clean_match": null,
+          "devices": null,
+          "nets": null,
+          "ports": null,
+          "wl_match": null
+        }
+      },
+      "global_metal_density_waivers": [],
+      "independent_checks": {
+        "mos_count": 30,
+        "mos_W_L_nm": {
+          "P_1500_180": 15,
+          "N_600_180": 7,
+          "N_1200_180": 8
+        },
+        "gds_connectivity": "MATCH",
+        "klayout_mos4_comparison": {
+          "reference": {
+            "nmos": 15,
+            "pmos": 15,
+            "nets": 19,
+            "pins": 7
+          },
+          "extracted": {
+            "nmos": 15,
+            "pmos": 15,
+            "nets": 19,
+            "pins": 7
+          },
+          "exact_WL_nm": true,
+          "ports_forced": true,
+          "match": true
+        },
+        "geometry_subset": {
+          "checked": 59,
+          "markers": 0,
+          "coverage_pct": {
+            "POinclDummy": 17.425,
+            "M1": 32.6768,
+            "M2": 11.0348
+          }
+        },
+        "antenna_subset": {
+          "POLY": {
+            "gate_nets": 30,
+            "maximum": 7.55556,
+            "limit": 200,
+            "exceeded": 0
+          },
+          "CO": {
+            "gate_nets": 30,
+            "maximum": 0.44815,
+            "limit": 10,
+            "exceeded": 0
+          },
+          "M1": {
+            "gate_nets": 19,
+            "maximum": 64.38519,
+            "limit": 400,
+            "exceeded": 0
+          },
+          "VIA1": {
+            "gate_nets": 19,
+            "maximum": 0.62593,
+            "limit": 20,
+            "exceeded": 0
+          },
+          "M2": {
+            "gate_nets": 10,
+            "maximum": 45.76508,
+            "limit": 400,
+            "exceeded": 0
+          }
+        }
+      }
+    },
+    "dff_en": {
+      "width_um": 50.4,
+      "height_um": 15.6,
+      "layout": "cadence/lib_logic_c/dff_en/layout",
+      "oa_sha256": "621f830946d39f91d59f5e3a07d3ad067a73981e75bff032d4bbb3ee572c7867",
+      "virtuoso": {
+        "dbCheck": true,
+        "dbSave": true,
+        "errors": 0,
+        "reopened": true,
+        "markers": 0,
+        "prBoundary_matches_bbox": true,
+        "pin_directions_match_symbol_schematic": true,
+        "M1_pins_with_exact_text": 7
+      },
+      "ports": {
+        "d": {
+          "direction": "input",
+          "x_um": 3.6,
+          "y_um": 6.84
+        },
+        "en": {
+          "direction": "input",
+          "x_um": 1.44,
+          "y_um": 6.84
+        },
+        "clk": {
+          "direction": "input",
+          "x_um": 11.52,
+          "y_um": 6.84
+        },
+        "arst": {
+          "direction": "input",
+          "x_um": 25.92,
+          "y_um": 6.84
+        },
+        "q": {
+          "direction": "output",
+          "x_um": 7.2,
+          "y_um": 6.84
+        },
+        "dvdd": {
+          "direction": "inputOutput",
+          "x_um": 25.2,
+          "y_um": 15.0
+        },
+        "dgnd": {
+          "direction": "inputOutput",
+          "x_um": 25.2,
+          "y_um": 0.6
+        }
+      },
+      "direct_instances": {
+        "inv": 1,
+        "tg": 2,
+        "dff_rst": 1
+      },
+      "tap_contact_count": {
+        "dvdd": 176,
+        "dgnd": 176
+      },
+      "via12_count": 64,
+      "max_metal": "M2",
+      "calibre": {
+        "drc": {
+          "status": "BLOCKED_LICENSE",
+          "exit_code": 1,
+          "log": "runs/dff_en/drc/stdout.txt",
+          "log_sha256": "1ab9495e0c87dbac76c2376a38690a249120cbcd31af4084ec5ed014f9cc1b64",
+          "report_present": false,
+          "violations": null
+        },
+        "antenna": {
+          "status": "BLOCKED_LICENSE",
+          "exit_code": 1,
+          "log": "runs/dff_en/ant/stdout.txt",
+          "log_sha256": "0ffe9d825980eb1088235bc268533e92aa2b7e1fd511e3cbf28e0aef4267f146",
+          "report_present": false,
+          "violations": null
+        },
+        "lvs": {
+          "status": "BLOCKED_LICENSE",
+          "exit_code": 4,
+          "log": "runs/dff_en/lvs/stdout.txt",
+          "log_sha256": "87aff0394fadf8287903a6879d1a1e06dd6274a6d43073d72bebe377c4b3afde",
+          "report_bytes": 0,
+          "clean_match": null,
+          "devices": null,
+          "nets": null,
+          "ports": null,
+          "wl_match": null
+        }
+      },
+      "global_metal_density_waivers": [],
+      "independent_checks": {
+        "mos_count": 36,
+        "mos_W_L_nm": {
+          "P_1500_180": 18,
+          "N_600_180": 10,
+          "N_1200_180": 8
+        },
+        "gds_connectivity": "MATCH",
+        "klayout_mos4_comparison": {
+          "reference": {
+            "nmos": 18,
+            "pmos": 18,
+            "nets": 21,
+            "pins": 7
+          },
+          "extracted": {
+            "nmos": 18,
+            "pmos": 18,
+            "nets": 21,
+            "pins": 7
+          },
+          "exact_WL_nm": true,
+          "ports_forced": true,
+          "match": true
+        },
+        "geometry_subset": {
+          "checked": 59,
+          "markers": 0,
+          "coverage_pct": {
+            "POinclDummy": 17.3033,
+            "M1": 33.0759,
+            "M2": 11.9007
+          }
+        },
+        "antenna_subset": {
+          "POLY": {
+            "gate_nets": 36,
+            "maximum": 7.55556,
+            "limit": 200,
+            "exceeded": 0
+          },
+          "CO": {
+            "gate_nets": 36,
+            "maximum": 0.44815,
+            "limit": 10,
+            "exceeded": 0
+          },
+          "M1": {
+            "gate_nets": 24,
+            "maximum": 64.38519,
+            "limit": 400,
+            "exceeded": 0
+          },
+          "VIA1": {
+            "gate_nets": 24,
+            "maximum": 0.62593,
+            "limit": 20,
+            "exceeded": 0
+          },
+          "M2": {
+            "gate_nets": 12,
+            "maximum": 45.76508,
+            "limit": 400,
+            "exceeded": 0
+          }
+        }
+      }
+    }
+  },
+  "abutment": {
+    "placement": "R0, single row, zero gap",
+    "width_um": 637.92,
+    "height_um": 15.6,
+    "instances": 37,
+    "distinct_ordered_pairs": 36,
+    "aligned_edge_intervals": [
+      [
+        2,
+        6900,
+        15600
+      ],
+      [
+        7,
+        0,
+        1230
+      ],
+      [
+        7,
+        9780,
+        14180
+      ],
+      [
+        8,
+        1420,
+        4020
+      ],
+      [
+        8,
+        14370,
+        15600
+      ],
+      [
+        16,
+        120,
+        1080
+      ],
+      [
+        16,
+        14520,
+        15480
+      ]
+    ],
+    "edge_interval_units": [
+      "GDS layer",
+      "low_nm",
+      "high_nm"
+    ],
+    "minimum_positive_rect_gap_at_sequences_um": {
+      "OD": 0.48,
+      "POLY1_including_dummy": 0.29,
+      "CONT": 0.74,
+      "M1": 0.52,
+      "VIA12": 1.18,
+      "M2": 1.04
+    },
+    "seams_left_right_x_um": [
+      [
+        "inv",
+        "inv",
+        2.88
+      ],
+      [
+        "inv",
+        "nand2",
+        5.76
+      ],
+      [
+        "nand2",
+        "inv",
+        10.08
+      ],
+      [
+        "inv",
+        "nor2",
+        12.96
+      ],
+      [
+        "nor2",
+        "inv",
+        17.28
+      ],
+      [
+        "inv",
+        "tg",
+        20.16
+      ],
+      [
+        "tg",
+        "inv",
+        23.76
+      ],
+      [
+        "inv",
+        "dff_rst",
+        26.64
+      ],
+      [
+        "dff_rst",
+        "inv",
+        66.96
+      ],
+      [
+        "inv",
+        "dff_en",
+        69.84
+      ],
+      [
+        "dff_en",
+        "nand2",
+        120.24
+      ],
+      [
+        "nand2",
+        "nand2",
+        124.56
+      ],
+      [
+        "nand2",
+        "nor2",
+        128.88
+      ],
+      [
+        "nor2",
+        "nand2",
+        133.2
+      ],
+      [
+        "nand2",
+        "tg",
+        137.52
+      ],
+      [
+        "tg",
+        "nand2",
+        141.12
+      ],
+      [
+        "nand2",
+        "dff_rst",
+        145.44
+      ],
+      [
+        "dff_rst",
+        "nand2",
+        185.76
+      ],
+      [
+        "nand2",
+        "dff_en",
+        190.08
+      ],
+      [
+        "dff_en",
+        "nor2",
+        240.48
+      ],
+      [
+        "nor2",
+        "nor2",
+        244.8
+      ],
+      [
+        "nor2",
+        "tg",
+        249.12
+      ],
+      [
+        "tg",
+        "nor2",
+        252.72
+      ],
+      [
+        "nor2",
+        "dff_rst",
+        257.04
+      ],
+      [
+        "dff_rst",
+        "nor2",
+        297.36
+      ],
+      [
+        "nor2",
+        "dff_en",
+        301.68
+      ],
+      [
+        "dff_en",
+        "tg",
+        352.08
+      ],
+      [
+        "tg",
+        "tg",
+        355.68
+      ],
+      [
+        "tg",
+        "dff_rst",
+        359.28
+      ],
+      [
+        "dff_rst",
+        "tg",
+        399.6
+      ],
+      [
+        "tg",
+        "dff_en",
+        403.2
+      ],
+      [
+        "dff_en",
+        "dff_rst",
+        453.6
+      ],
+      [
+        "dff_rst",
+        "dff_rst",
+        493.92
+      ],
+      [
+        "dff_rst",
+        "dff_en",
+        534.24
+      ],
+      [
+        "dff_en",
+        "dff_en",
+        584.64
+      ],
+      [
+        "dff_en",
+        "inv",
+        635.04
+      ]
+    ],
+    "independent_geometry": {
+      "checked": 59,
+      "markers": 0,
+      "coverage_pct": {
+        "POinclDummy": 17.4144,
+        "M1": 32.787,
+        "M2": 10.0287
+      }
+    },
+    "independent_antenna": {
+      "POLY": {
+        "gate_nets": 470,
+        "maximum": 7.55556,
+        "limit": 200,
+        "exceeded": 0
+      },
+      "CO": {
+        "gate_nets": 470,
+        "maximum": 0.44815,
+        "limit": 10,
+        "exceeded": 0
+      },
+      "M1": {
+        "gate_nets": 301,
+        "maximum": 64.38519,
+        "limit": 400,
+        "exceeded": 0
+      },
+      "VIA1": {
+        "gate_nets": 301,
+        "maximum": 0.62593,
+        "limit": 20,
+        "exceeded": 0
+      },
+      "M2": {
+        "gate_nets": 170,
+        "maximum": 45.76508,
+        "limit": 400,
+        "exceeded": 0
+      }
+    },
+    "calibre": {
+      "drc": {
+        "status": "BLOCKED_LICENSE",
+        "exit_code": 1,
+        "log": "runs/abut_all/drc/stdout.txt",
+        "log_sha256": "c41fe30733f42dc415b152d8cc42fd8f289e6f2b0808f84a2a4a0307db5746d6",
+        "report_present": false,
+        "violations": null
+      },
+      "antenna": {
+        "status": "BLOCKED_LICENSE",
+        "exit_code": 1,
+        "log": "runs/abut_all/ant/stdout.txt",
+        "log_sha256": "ab02f25ade9324ef0bcfd725073f4a703a6361ce566b396a4850c2cb922a516a",
+        "report_present": false,
+        "violations": null
+      }
+    }
+  },
+  "anomalies": [
+    "课程 Linux 与独立恢复的课程镜像均报告 FlexNet -9,57 Invalid host。DRC 与天线退出码 1，LVS 退出码 4。六份 lvs.rep 均为 0 字节，DRC.rep 未生成。需要可签出 DRC 与 LVS 的环境后复跑。",
+    "金属密度未由 Calibre 评估，无已确认或获豁免规则。",
+    "Virtuoso 在无图形界面启动时提示无法显示 techSaveDrmForm。六个 dbCheck 与 dbSave 均返回 t，重开无错误标记，strmout 0 错误、0 警告。"
+  ]
+}

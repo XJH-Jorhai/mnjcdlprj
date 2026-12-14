@@ -7,8 +7,8 @@
     "course": "混合信号集成电路课程设计 · 全定制前仿 + 版图 + PEX 后仿",
     "currentWeek": 1,
     "totalWeeks": 4,
-    "currentStage": "角色 C（数字+驱动）前仿签核通过 · 推进角色 A / B 前仿",
-    "lastUpdated": "2026-12-14",
+    "currentStage": "角色 C 前仿签核 + 版图预检完成（0.0358 mm²）· 待 Calibre 授权与 A/B 汇合",
+    "lastUpdated": "2026-12-15",
     "repoUrl": "https://github.com/XJH-Jorhai/mnjcdlprj",
     "defaultBranch": "main",
     "assetBase": "../",
@@ -164,7 +164,7 @@
         { "item": "时序总延时（SS 角，85 °C）", "target": "tck2q + tdrv < 1.5 ns", "method": "为 CDAC 建立留出 > 3.5 ns（半周期 5 ns）", "status": "pass", "measured": "0.737 ns（dff_rst 0.214 ns，余量 0.763 ns）" },
         { "item": "64C 底极板建立时间", "target": "< 3.0 ns（误差 < 0.5 LSB）", "method": "驱动 1.28 pF 从 1.8 V 切至 0 V，反相器按二进制放大", "status": "pass", "measured": "1.524 ns（< 7 mV，SS 85°C，余量 1.476 ns）" },
         { "item": "数字 + 驱动总动态功耗", "target": "< 800 μW", "method": "100 MHz 瞬态平均功耗", "status": "pass", "measured": "TT 249.2 μW / FF 259.7 μW（逻辑 66% + 驱动 34%）" },
-        { "item": "版图规范", "target": "等高标准单元 + Guard Ring", "method": "共享 dvdd/dgnd 轨，外围双层保护环", "status": "pending", "measured": null }
+        { "item": "版图规范", "target": "等高标准单元 + Guard Ring", "method": "共享 dvdd/dgnd 轨，外围双层保护环", "status": "running", "measured": "8/8 原生版图 0.0358 mm²（KLayout 0 违例/100% LVS，待 Calibre 授权签核）" }
       ]
     },
     {
@@ -251,8 +251,8 @@
           { "text": "Day 20–21 牵头顶层拼装与 Guard Ring", "done": false }
         ],
         "role_c": [
-          { "text": "4 个等高标准单元版图", "done": false },
-          { "text": "拼出 SAR 逻辑与驱动行版图，过子模块 DRC/LVS", "done": false },
+          { "text": "6 个等高标准单元版图（15.60 μm 行高，KLayout 6/6 LVS MATCH）", "done": true },
+          { "text": "拼出 SAR 逻辑（228×147.6 μm）与驱动（46×45.6 μm）+ 双层 Guard Ring，待 Calibre 授权签核", "done": true },
           { "text": "配合顶层拼装", "done": false }
         ]
       }
@@ -370,6 +370,15 @@
       "caption": "目标：64/128 点相干 FFT ENOB ≥ 7.6 bit（SNDR ≥ 47.5 dB），TT/SS/FF 三角。",
       "expected": "docs/assets/role_a/top_presim_fft.png" },
 
+    { "tab": "layout", "title": "6 个等高标准数字单元版图（15.60 μm）", "role": "role_c", "image": "docs/assets/role_c/stdcells_layout.png",
+      "caption": "inv/nand2/nor2/tg/dff_rst/dff_en 统一行高 15.60 μm，M1 共享电源轨，36/36 无缝拼接组合通过，KLayout 6/6 LVS MATCH。",
+      "expected": "docs/assets/role_c/stdcells_layout.png" },
+    { "tab": "layout", "title": "8-bit 同步 SAR 控制逻辑版图（228 × 147.6 μm）", "role": "role_c", "image": "docs/assets/role_c/sar_logic_layout.png",
+      "caption": "8 行 38 实例（1,138 管）+ M5 电源主干 + 闭合双层保护环；左模拟口右数字口，KLayout 100 项几何/11 阶段天线 0 违例、LVS MATCH（待 Calibre 正式签核）。",
+      "expected": "docs/assets/role_c/sar_logic_layout.png" },
+    { "tab": "layout", "title": "7 路 CDAC 底极板驱动版图（46 × 45.6 μm）", "role": "role_c", "image": "docs/assets/role_c/cdac_drv_layout.png",
+      "caption": "独立 vref/vss_dac 宽 M5 电源轨与闭合保护环。s6..s0 在右侧，bp6..bp0 在左侧，两列分别按 4.80 μm 等距排列，同位 bp 引脚高出 1.00 μm。KLayout 预检 0 违例，14 管 LVS MATCH。",
+      "expected": "docs/assets/role_c/cdac_drv_layout.png" },
     { "tab": "layout", "title": "CDAC 共质心 + Dummy 阵列", "role": "role_a", "image": null,
       "caption": "共质心 / 对称 MIM 阵列，外围 Dummy 环降低边缘失配与顶极板寄生。",
       "expected": "docs/assets/role_a/cdac_layout.png" },
