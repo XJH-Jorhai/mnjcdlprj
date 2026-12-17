@@ -8,7 +8,7 @@
     "currentWeek": 1,
     "totalWeeks": 4,
     "currentStage": "角色 C 前仿签核 + 版图预检完成（0.0358 mm²）· 待 Calibre 授权与 A/B 汇合",
-    "lastUpdated": "2026-12-15",
+    "lastUpdated": "2026-12-17",
     "repoUrl": "https://github.com/XJH-Jorhai/mnjcdlprj",
     "defaultBranch": "main",
     "assetBase": "../",
@@ -143,7 +143,7 @@
       "owner": "",
       "lib": "cadence/lib_logic_c", "branch": "feat/role-c-logic", "assetsDir": "docs/assets/role_c",
       "status": "presim_pass",
-      "summary": "INV / NAND2 / NOR2 / DFF 四个等高标准单元、10 拍同步 SAR 控制逻辑与底极板分级反相器驱动链（已通过 Gate 1 全角 Spectre 前仿签核）；负责四阶段数据汇总与最终报告 / 答辩 PPT。",
+      "summary": "INV / NAND2 / NOR2 / DFF 等高标准单元、10 拍同步 SAR 控制逻辑与双侧底极板分级反相器驱动链（W1 功能/建立/功耗通过、严格交点脉宽待复验；W2 1,166 管混合闭环通过；W3 8/8 原生版图 KLayout 预检通过、待 Calibre 签核）；负责四阶段数据汇总与最终报告 / 答辩 PPT。",
       "subckts": [
         "sar_logic_8b_sync (clk rst outp outn smp eval sp6..sp0 sn6..sn0 d7..d0 dvdd dgnd)",
         "cdac_drv_7b (s6..s0 bp6..bp0 vref vss_dac)",
@@ -164,7 +164,7 @@
         { "item": "时序总延时（SS 角，85 °C）", "target": "tck2q + tdrv < 1.5 ns", "method": "为 CDAC 建立留出 > 3.5 ns（半周期 5 ns）", "status": "pass", "measured": "0.737 ns（dff_rst 0.214 ns，余量 0.763 ns）" },
         { "item": "64C 底极板建立时间", "target": "< 3.0 ns（误差 < 0.5 LSB）", "method": "驱动 1.28 pF 从 1.8 V 切至 0 V，反相器按二进制放大", "status": "pass", "measured": "1.524 ns（< 7 mV，SS 85°C，余量 1.476 ns）" },
         { "item": "数字 + 驱动总动态功耗", "target": "< 800 μW", "method": "100 MHz 瞬态平均功耗", "status": "pass", "measured": "TT 249.2 μW / FF 259.7 μW（逻辑 66% + 驱动 34%）" },
-        { "item": "版图规范", "target": "等高标准单元 + Guard Ring", "method": "共享 dvdd/dgnd 轨，外围双层保护环", "status": "running", "measured": "8/8 原生版图 0.0358 mm²（KLayout 0 违例/100% LVS，待 Calibre 授权签核）" }
+        { "item": "版图规范", "target": "等高标准单元 + Guard Ring", "method": "共享 dvdd/dgnd 轨，外围双层保护环", "status": "running", "measured": "8/8 原生版图，双驱动实例合计 0.037848 mm² / 1,166 管（KLayout 0 违例/LVS MATCH，待 Calibre 签核）" }
       ]
     },
     {
@@ -322,6 +322,15 @@
       "consequence": "自举开关 τ < 1.0 ns，比较器低共模 SS 角延时 < 2.5 ns，64C 底极板建立 < 3.0 ns，总功耗目标调整为 < 1.2 mW（FoM < 0.6 pJ/step）。",
       "roles": ["role_a", "role_b", "role_c"],
       "refs": [{ "label": "分工与指标细则", "path": "docs/TEAM_PLAN_AND_SPEC.md" }]
+    },
+    {
+      "id": "ADR-006", "date": "2026-12-16", "category": "联调审查",
+      "title": "联调前 P0 约束：MIM 最小单元 (~35.6 fF)、全 8 拍共模 (→ 7.03 mV) 与固定输入寄生 (~1%)",
+      "context": "角色 B 架构审查与本地工艺库核验发现：mimcap_2p0_sin 4×4 μm 典型值约 35.6 fF；单调切换末拍共模降至 7.03 mV；固定 99% 满量程输入下 2% 顶板寄生即导致 ENOB 跌至 7.337 bit。",
+      "decision": "保留单调切换、10 拍逻辑与独立双侧驱动边界；暂缓冻结 20 fF、比较器拓扑与整机时序。A 优先确认本地合法 MIM 单元并收紧采样/寄生预算；B 优先评估 PMOS 输入比较器并覆盖全部 8 拍共模与 SR 匹配；C 待新 Cu 确定后复测真实浮顶板驱动与接收端时序容差。",
+      "consequence": "避免 NMOS 比较器低共模失效、MIM 不可实现及寄生削顶三大流片/联调级风险，按 A+C、B+C 并行混合仿真后再冻结 Gate 2。",
+      "roles": ["role_a", "role_b", "role_c"],
+      "refs": [{ "label": "联调前审查报告", "path": "docs/reviews/2026-12-16/SAR_ADC_联调审查.md" }]
     }
   ],
 
@@ -410,6 +419,7 @@
     { "id": "report", "group": "核心文档", "title": "设计报告", "desc": "指标推导、架构、子模块设计与验证方案（持续更新）", "path": "docs/SAR_ADC_Design_Report.md" },
     { "id": "team-plan", "group": "核心文档", "title": "分工方案与接口契约", "desc": "三人分工、接口宪法、子模块指标与 Gate", "path": "docs/TEAM_PLAN_AND_SPEC.md" },
     { "id": "readme", "group": "核心文档", "title": "仓库说明与协作流程", "desc": "目录导航、分支与签核、命名红线", "path": "README.md" },
+    { "id": "review-20261216", "group": "核心文档", "title": "联调前审查意见（2026-12-16）", "desc": "MIM 35.6 fF、全 8 拍共模、1% 寄生预算与 C 状态核实", "path": "docs/reviews/2026-12-16/SAR_ADC_联调审查.md" },
     { "id": "dashboard-guide", "group": "核心文档", "title": "看板维护指南", "desc": "如何只改 JSON 更新本网站", "path": "site/README.md" },
     { "id": "spec-repo", "group": "过程任务书", "title": "仓库初始化", "desc": "目录规范与入库安全红线", "path": "docs/TASK_SPEC_Repo_Setup.md" },
     { "id": "spec-sim", "group": "过程任务书", "title": "行为级仿真", "desc": "Python 模型、FFT 评估与网表骨架", "path": "docs/TASK_SPEC_Behavioral_Sim.md" },
@@ -422,6 +432,7 @@
     { "group": "核心文档", "title": "接口契约与分工", "desc": "TEAM_PLAN_AND_SPEC：端口、极性、电源域、指标预算与 Gate", "path": "docs/TEAM_PLAN_AND_SPEC.md", "kind": "md" },
     { "group": "核心文档", "title": "加固版 Spectre 网表蓝图", "desc": "sar_adc_8b_template.scs：核对子电路端口顺序", "path": "netlist/sar_adc_8b_template.scs", "kind": "netlist" },
     { "group": "核心文档", "title": "Verilog-A 顶层闭环上手套件", "desc": "netlist/veriloga/README.md：4 个理想 .va 模型、测试台与混合替换指南", "path": "netlist/veriloga/README.md", "kind": "md" },
+    { "group": "核心文档", "title": "联调前审查意见与验证脚本", "desc": "2026-12-16 跨角色与本地工艺核验（MIM / 共模 / 寄生 / 面积口径）", "path": "docs/reviews/2026-12-16/SAR_ADC_联调审查.md", "kind": "md" },
     { "group": "核心文档", "title": "行为级指标汇总 JSON", "desc": "sim/outputs/metrics_summary.json（run_behavioral_sim.py 生成）", "path": "sim/outputs/metrics_summary.json", "kind": "data" },
     { "group": "核心文档", "title": "Cadence CSV 评估脚本", "desc": "eval_cadence_csv.py：前仿 / 后仿码值 → SNDR / ENOB", "path": "sim/eval_cadence_csv.py", "kind": "code" },
 
