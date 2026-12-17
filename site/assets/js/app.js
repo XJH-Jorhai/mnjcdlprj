@@ -135,7 +135,7 @@
     var v = val(raw);
     if (isNum(v)) return { v: v, pm: pmOf(raw), auto: false };
     if (metric.auto === 'walden') {
-      var p = val(stage.power_uW), e = val(stage.enob), fs = D.project.fs_Hz || 1e6;
+      var p = val(stage.power_uW), e = val(stage.enob), fs = val(stage.fs_Hz) || D.project.fs_Hz || 1e6;
       if (isNum(p) && isNum(e)) return { v: (p * 1e-6) / (fs * Math.pow(2, e)) * 1e12, pm: null, auto: true };
     }
     return { v: null, pm: null, auto: false };

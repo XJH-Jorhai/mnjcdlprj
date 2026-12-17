@@ -9,9 +9,11 @@ ahdl_include "sar_logic_ideal.va"
 ahdl_include "cdac_drv_ideal.va"
 // END ROLE C
 
-parameters vfs=1.8 vcm=0.9 cu=20f f_clk=100M nfft=64 mfft=19 warm=2
-parameters tclk=1/f_clk ts=10*tclk fin=mfft/(nfft*ts) amp=0.99*vfs/2
-parameters edge=100p tstop=(nfft+warm)*ts
+// BEGIN RUN
+parameters fs=10M cu=20f nfft=64 mfft=19 warm=2 tempC=27 stepmax=200p
+// END RUN
+parameters vfs=1.8 vcm=0.9 f_clk=10*fs ts=1/fs tclk=1/f_clk
+parameters fin=fs*mfft/nfft amp=0.99*vfs/2 edge=100p tstop=(nfft+warm)*ts
 
 VA (avdd 0) vsource dc=vfs
 VD (dvdd 0) vsource dc=vfs
@@ -20,7 +22,7 @@ VAG (agnd 0) vsource dc=0
 VDG (dgnd 0) vsource dc=0
 VRG (vss_dac 0) vsource dc=0
 Vclock (clk dgnd) vsource type=pulse val0=0 val1=vfs delay=(tclk-edge)/2 rise=edge fall=edge width=tclk/2-edge period=tclk
-Vreset (rst dgnd) vsource type=pwl wave=[0 vfs 1.95n vfs 2.05n 0]
+Vreset (rst dgnd) vsource type=pwl wave=[0 vfs (0.2*tclk-edge/2) vfs (0.2*tclk+edge/2) 0]
 
 // BEGIN STIMULUS
 VIP (vip agnd) vsource type=sine dc=vcm sinedc=vcm ampl=amp freq=fin sinephase=0
@@ -62,8 +64,8 @@ Cd2 (d2 dgnd) capacitor c=1f
 Cd1 (d1 dgnd) capacitor c=1f
 Cd0 (d0 dgnd) capacitor c=1f
 
-opts options temp=27 tnom=27 reltol=0.0005 vabstol=1u iabstol=1p gmin=1e-15 gmindc=1e-15 dc_pivot_check=yes
-tran tran stop=tstop maxstep=200p method=gear2only errpreset=moderate
+opts options temp=tempC tnom=27 reltol=0.0005 vabstol=1u iabstol=1p gmin=1e-15 gmindc=1e-15 dc_pivot_check=yes
+tran tran stop=tstop maxstep=stepmax method=gear2only errpreset=moderate
 saveOptions options save=selected currents=selected
 save clk rst vip vin vtop_p vtop_n smp eval outp outn VD:p VR:p VA:p
 save sp6 sp5 sp4 sp3 sp2 sp1 sp0 sn6 sn5 sn4 sn3 sn2 sn1 sn0
