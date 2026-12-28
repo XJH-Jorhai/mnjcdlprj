@@ -1,0 +1,72 @@
+subckt h2b_nand2 a b y dvdd dgnd
+    MpB (y b dvdd dvdd) pch l=180n w=1.5u m=1 nf=1 sd=540n ad=7.2e-13 \
+        as=7.2e-13 pd=3.96u ps=3.96u nrd=0.18 nrs=0.18 sa=480n sb=480n \
+        sca=0 scb=0 scc=0
+    MpA (y a dvdd dvdd) pch l=180n w=1.5u m=1 nf=1 sd=540n ad=7.2e-13 \
+        as=7.2e-13 pd=3.96u ps=3.96u nrd=0.18 nrs=0.18 sa=480n sb=480n \
+        sca=0 scb=0 scc=0
+    MnB (ns b dgnd dgnd) nch l=180n w=1.2u m=1 nf=1 sd=540n ad=5.76e-13 \
+        as=5.76e-13 pd=3.36u ps=3.36u nrd=0.225 nrs=0.225 sa=480n sb=480n \
+        sca=0 scb=0 scc=0
+    MnA (y a ns dgnd) nch l=180n w=1.2u m=1 nf=1 sd=540n ad=5.76e-13 \
+        as=5.76e-13 pd=3.36u ps=3.36u nrd=0.225 nrs=0.225 sa=480n sb=480n \
+        sca=0 scb=0 scc=0
+ends h2b_nand2
+subckt h2b_inv a y dvdd dgnd
+    Mn (y a dgnd dgnd) nch l=180n w=0.6u m=1 nf=1 sd=540n ad=2.88e-13 \
+        as=2.88e-13 pd=2.16u ps=2.16u nrd=0.45 nrs=0.45 sa=480n sb=480n \
+        sca=0 scb=0 scc=0
+    Mp (y a dvdd dvdd) pch l=180n w=1.5u m=1 nf=1 sd=540n ad=7.2e-13 \
+        as=7.2e-13 pd=3.96u ps=3.96u nrd=0.18 nrs=0.18 sa=480n sb=480n \
+        sca=0 scb=0 scc=0
+ends h2b_inv
+subckt sr_latch_nand_buf agnd avdd outn outp raw_n raw_p
+    I1 (R_b outp outn avdd agnd) h2b_nand2
+    I0 (S_b outn outp avdd agnd) h2b_nand2
+    I3 (raw_n R_b avdd agnd) h2b_inv
+    I2 (raw_p S_b avdd agnd) h2b_inv
+ends sr_latch_nand_buf
+subckt strong_arm_core_p agnd avdd eval raw_n raw_p vin vip
+    M4 (raw_p raw_n xn avdd) pch l=180.0n w=24u m=1 nf=1 sd=540.0n \
+        ad=11.52p as=11.52p pd=48.96u ps=48.96u nrd=0.01125 nrs=0.01125 \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    M3 (raw_n raw_p xp avdd) pch l=180.0n w=24u m=1 nf=1 sd=540.0n \
+        ad=11.52p as=11.52p pd=48.96u ps=48.96u nrd=0.01125 nrs=0.01125 \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    M2 (xn vin st avdd) pch l=180.0n w=24u m=1 nf=1 sd=540.0n ad=11.52p \
+        as=11.52p pd=48.96u ps=48.96u nrd=0.01125 nrs=0.01125 sa=480.0n \
+        sb=480.0n sca=0 scb=0 scc=0
+    M1 (xp vip st avdd) pch l=180.0n w=24u m=1 nf=1 sd=540.0n ad=11.52p \
+        as=11.52p pd=48.96u ps=48.96u nrd=0.01125 nrs=0.01125 sa=480.0n \
+        sb=480.0n sca=0 scb=0 scc=0
+    M0 (st eval_b avdd avdd) pch l=180.0n w=24u m=1 nf=1 sd=540.0n \
+        ad=11.52p as=11.52p pd=48.96u ps=48.96u nrd=0.01125 nrs=0.01125 \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    M10 (raw_p eval_b agnd agnd) nch l=180.0n w=2u m=1 nf=1 sd=540.0n \
+        ad=9.6e-13 as=9.6e-13 pd=4.96u ps=4.96u nrd=0.135 nrs=0.135 \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    M8 (xn eval_b agnd agnd) nch l=180.0n w=2u m=1 nf=1 sd=540.0n \
+        ad=9.6e-13 as=9.6e-13 pd=4.96u ps=4.96u nrd=0.135 nrs=0.135 \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    M9 (raw_n eval_b agnd agnd) nch l=180.0n w=2u m=1 nf=1 sd=540.0n \
+        ad=9.6e-13 as=9.6e-13 pd=4.96u ps=4.96u nrd=0.135 nrs=0.135 \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    M7 (xp eval_b agnd agnd) nch l=180.0n w=2u m=1 nf=1 sd=540.0n \
+        ad=9.6e-13 as=9.6e-13 pd=4.96u ps=4.96u nrd=0.135 nrs=0.135 \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    M6 (raw_n raw_p agnd agnd) nch l=180.0n w=12u m=1 nf=1 sd=540.0n \
+        ad=5.76p as=5.76p pd=24.96u ps=24.96u nrd=0.0225 nrs=0.0225 \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    M5 (raw_p raw_n agnd agnd) nch l=180.0n w=12u m=1 nf=1 sd=540.0n \
+        ad=5.76p as=5.76p pd=24.96u ps=24.96u nrd=0.0225 nrs=0.0225 \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    I0 (eval eval_b avdd agnd) h2b_inv
+    Xkn (vin xp agnd) cfmom nr=8 lr=3.5u w=0.28u s=0.28u stm=1 spm=3 mf=1 \
+        mismatchflag=1
+    Xkp (vip xn agnd) cfmom nr=8 lr=3.5u w=0.28u s=0.28u stm=1 spm=3 mf=1 \
+        mismatchflag=1
+ends strong_arm_core_p
+subckt strong_arm_comp_buf agnd avdd eval outn outp vin vip
+    I2 (agnd avdd outn outp raw_n raw_p) sr_latch_nand_buf
+    I0 (agnd avdd eval raw_n raw_p vin vip) strong_arm_core_p
+ends strong_arm_comp_buf
