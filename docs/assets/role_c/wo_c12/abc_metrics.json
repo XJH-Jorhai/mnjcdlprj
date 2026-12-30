@@ -1,0 +1,3426 @@
+{
+  "order": "WO-C-12",
+  "simulator": "Spectre APS",
+  "runs": [
+    {
+      "case": "tt",
+      "kind": "fft",
+      "driver": "stock",
+      "delay_ps": 0,
+      "run": {
+        "mode": "mixed",
+        "test": "fft",
+        "driver_tag": "stock",
+        "condition": "tt",
+        "corner": "tt",
+        "mom": "tt",
+        "mim": "tt",
+        "temperature_C": 27,
+        "fs_Hz": 10000000.0,
+        "f_clk_Hz": 100000000.0,
+        "n": 64,
+        "m": 29,
+        "tone_n": 64,
+        "fin_Hz": 4531250.0,
+        "warm": 2,
+        "maxstep_ps": 60,
+        "reltol": 0.0005,
+        "b_sha256": "7c85fdc637ab1fa5260730fa2b387b9b77dfd10e9916f7dd3c6d4b0a6b5ab01b",
+        "c_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+        "a_sha256": "e21b794b5c365d64890d0a490d4c6908ece136280e175a8d7cb34f1ccadfcb6a",
+        "driver_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+        "variant_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+        "delay_ps": 0,
+        "shift_mode": "direct",
+        "engine": "Spectre APS",
+        "kind": "fft",
+        "vectors": null,
+        "widths_um": {
+          "N": [
+            0.6,
+            0.6,
+            0.6,
+            1.0,
+            2.0,
+            4.0,
+            8.0
+          ],
+          "P": [
+            1.5,
+            1.5,
+            1.5,
+            2.0,
+            4.0,
+            8.0,
+            16.0
+          ]
+        },
+        "stimulus_V": null,
+        "counts": [
+          0,
+          0,
+          5
+        ],
+        "exit_code": 0,
+        "bsim4": 1219,
+        "elapsed_s": 794.42
+      },
+      "points": 223004,
+      "capture_ok": true,
+      "min_slack_ps": {
+        "value": 3821.9704846469685,
+        "frame": 53,
+        "bit": 7
+      },
+      "min_D7_slack_ps": {
+        "value": 3821.9704846469685,
+        "frame": 53,
+        "bit": 7
+      },
+      "phase_errors": 0,
+      "bad_words": 0,
+      "held_code_diffs": 44,
+      "faults": 0,
+      "frame_issues": 0,
+      "polarity_diffs": 8,
+      "polarity_diffs_at_eval": 5,
+      "power_uW": {
+        "VD:p": 165.00779277978722,
+        "VR:p": 114.21571144624399,
+        "VA:p": 245.81203749386472
+      },
+      "total_uW": 525.035541719896,
+      "q1_max_V": 1.94086389807,
+      "min_pre_smp_ps": 1946.97870405,
+      "min_smp_pre_ps": 2088.50366229,
+      "max_d7_dynamic1_ps": {
+        "n": 64,
+        "miss": 0,
+        "worst": 4580.764638967364
+      },
+      "max_d7_bp7_ps": {
+        "n": 64,
+        "miss": 0,
+        "worst": 1563.5101610192908
+      },
+      "vg_minus_vtop": {
+        "frames_gt_0p9_V": [
+          4,
+          5,
+          6,
+          15,
+          16,
+          17,
+          26,
+          27,
+          36,
+          37,
+          38,
+          47,
+          48,
+          49,
+          58,
+          59
+        ],
+        "max_V": 1.4153165571363,
+        "max_D7_motion_flagged_mV": 39.7838392808,
+        "max_D7_motion_others_mV": 6.07158667621
+      },
+      "offline_quantizer": {
+        "before_diff_V": {
+          "SNDR_dB": 50.17958129861687,
+          "SFDR_dB": 57.753784275906554,
+          "ENOB": 8.043119817045993
+        },
+        "hold_diff_V": {
+          "SNDR_dB": 43.455036636241495,
+          "SFDR_dB": 45.54937299811726,
+          "ENOB": 6.926085819973671
+        }
+      },
+      "code_delta_vs_D7": {
+        "threshold_V": 0.9,
+        "when_flagged_rms_lsb": 3.2015621187164243,
+        "other_rms_lsb": 0.7905694150420949,
+        "flagged_squared_fraction": 0.845360824742268,
+        "peak_abs_lsb": 5,
+        "peak_frames": [
+          16,
+          48
+        ]
+      },
+      "adc": {
+        "offset": 127.49999999999996,
+        "amplitude": 125.69330869551791,
+        "rms_residual": 1.5519583069834966,
+        "peak_residual": 3.768966818575783,
+        "SNDR_dB": 35.15834221751271,
+        "SFDR_dB": 37.8977702177819,
+        "spur_bin": 23,
+        "H2_dBc": null,
+        "H3_dBc": -37.8977702177819,
+        "H5_dBc": -40.494777546977744,
+        "phase_rad": -0.11415572886349082,
+        "ENOB": 5.547897378324356
+      },
+      "analog": {
+        "smp_diff_V": {
+          "offset": -3.3065290687694917e-06,
+          "amplitude": 1.7815209117964401,
+          "rms_residual": 9.771018941317487e-05,
+          "peak_residual": 0.00016112954503966215,
+          "SNDR_dB": 82.20672143067445,
+          "SFDR_dB": 82.39499735109564,
+          "spur_bin": 23,
+          "H2_dBc": -129.479195676932,
+          "H3_dBc": -82.39499735109564,
+          "H5_dBc": -97.45009625322764,
+          "phase_rad": -0.1730320971515902
+        },
+        "before_diff_V": {
+          "offset": 5.434781562025508e-08,
+          "amplitude": 1.7815788481996333,
+          "rms_residual": 4.521265716038785e-05,
+          "peak_residual": 7.291796306904685e-05,
+          "SNDR_dB": 88.9006003734132,
+          "SFDR_dB": 89.03234739136539,
+          "spur_bin": 23,
+          "H2_dBc": -146.40547004502034,
+          "H3_dBc": -89.03234739136539,
+          "H5_dBc": -104.44952126159455,
+          "phase_rad": -0.12306838264812726
+        },
+        "hold_p_V": {
+          "offset": 0.8985343688009622,
+          "amplitude": 0.8900288467589792,
+          "rms_residual": 0.007174058522055341,
+          "peak_residual": 0.021664689796521135,
+          "SNDR_dB": 38.86248339768513,
+          "SFDR_dB": 41.43445584672746,
+          "spur_bin": 6,
+          "H2_dBc": -41.43445584672746,
+          "H3_dBc": -45.656798883483,
+          "H5_dBc": -51.51288827482159,
+          "phase_rad": -0.11301091725164206
+        },
+        "hold_n_V": {
+          "offset": 0.8985379566065059,
+          "amplitude": 0.8900215732780891,
+          "rms_residual": 0.007176628742282313,
+          "peak_residual": 0.02167500056798774,
+          "SNDR_dB": 38.85930111429839,
+          "SFDR_dB": 41.434251418754336,
+          "spur_bin": 6,
+          "H2_dBc": -41.434251418754336,
+          "H3_dBc": -45.65454647623119,
+          "H5_dBc": -51.49991720720547,
+          "phase_rad": 3.028581037571286
+        },
+        "hold_diff_V": {
+          "offset": -3.587806454691862e-06,
+          "amplitude": 1.780050420037002,
+          "rms_residual": 0.007789432358045457,
+          "peak_residual": 0.018741789184611335,
+          "SNDR_dB": 44.16822991465512,
+          "SFDR_dB": 45.65567304381351,
+          "spur_bin": 23,
+          "H2_dBc": -109.35148804976073,
+          "H3_dBc": -45.65567304381351,
+          "H5_dBc": -51.50640383063366,
+          "phase_rad": -0.11301126663415038
+        }
+      },
+      "hold_gain": 0.9989059596167239,
+      "phase_equivalent_ns": 1.7202644502286946,
+      "held_rms_mV": 7.789432358045457,
+      "held_peak_mV": 18.741789184611335,
+      "max_hold_vs_smp_mV": 72.1720133968,
+      "max_hold_vs_pre_mV": 33.9515874614
+    },
+    {
+      "case": "tt",
+      "kind": "fft",
+      "driver": "stock",
+      "delay_ps": 250,
+      "run": {
+        "mode": "mixed",
+        "test": "fft",
+        "driver_tag": "stock",
+        "condition": "tt",
+        "corner": "tt",
+        "mom": "tt",
+        "mim": "tt",
+        "temperature_C": 27,
+        "fs_Hz": 10000000.0,
+        "f_clk_Hz": 100000000.0,
+        "n": 64,
+        "m": 29,
+        "tone_n": 64,
+        "fin_Hz": 4531250.0,
+        "warm": 2,
+        "maxstep_ps": 60,
+        "reltol": 0.0005,
+        "b_sha256": "7c85fdc637ab1fa5260730fa2b387b9b77dfd10e9916f7dd3c6d4b0a6b5ab01b",
+        "c_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+        "a_sha256": "e21b794b5c365d64890d0a490d4c6908ece136280e175a8d7cb34f1ccadfcb6a",
+        "driver_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+        "variant_sha256": "fc85cfb7494ddc9dfe487fa727ccee6b85409f9f62767ad934bddaaedbc320dc",
+        "delay_ps": 250,
+        "shift_mode": "both",
+        "engine": "Spectre APS",
+        "kind": "fft",
+        "vectors": null,
+        "widths_um": {
+          "N": [
+            0.6,
+            0.6,
+            0.6,
+            1.0,
+            2.0,
+            4.0,
+            8.0
+          ],
+          "P": [
+            1.5,
+            1.5,
+            1.5,
+            2.0,
+            4.0,
+            8.0,
+            16.0
+          ]
+        },
+        "stimulus_V": null,
+        "counts": [
+          0,
+          0,
+          5
+        ],
+        "exit_code": 0,
+        "bsim4": 1223,
+        "elapsed_s": 888.84
+      },
+      "points": 253139,
+      "capture_ok": true,
+      "min_slack_ps": {
+        "value": 3571.8983618579805,
+        "frame": 53,
+        "bit": 7
+      },
+      "min_D7_slack_ps": {
+        "value": 3571.8983618579805,
+        "frame": 53,
+        "bit": 7
+      },
+      "phase_errors": 0,
+      "bad_words": 0,
+      "held_code_diffs": 44,
+      "faults": 0,
+      "frame_issues": 0,
+      "polarity_diffs": 10,
+      "polarity_diffs_at_eval": 10,
+      "power_uW": {
+        "VD:p": 164.93685195568938,
+        "VR:p": 114.18976756953886,
+        "VA:p": 246.39444071427206
+      },
+      "total_uW": 525.5210602395003,
+      "q1_max_V": 1.9408616961,
+      "min_pre_smp_ps": 1946.9860671,
+      "min_smp_pre_ps": 2088.44949919,
+      "max_d7_dynamic1_ps": {
+        "n": 64,
+        "miss": 0,
+        "worst": 4580.896255884318
+      },
+      "max_d7_bp7_ps": {
+        "n": 64,
+        "miss": 0,
+        "worst": 1568.4900169074442
+      },
+      "vg_minus_vtop": {
+        "frames_gt_0p9_V": [
+          4,
+          5,
+          6,
+          15,
+          16,
+          17,
+          26,
+          27,
+          36,
+          37,
+          38,
+          47,
+          48,
+          49,
+          58,
+          59
+        ],
+        "max_V": 1.4149373546936,
+        "max_D7_motion_flagged_mV": 39.7789488695,
+        "max_D7_motion_others_mV": 6.07013590377
+      },
+      "offline_quantizer": {
+        "before_diff_V": {
+          "SNDR_dB": 50.17958129861687,
+          "SFDR_dB": 57.753784275906554,
+          "ENOB": 8.043119817045993
+        },
+        "hold_diff_V": {
+          "SNDR_dB": 43.455036636241495,
+          "SFDR_dB": 45.54937299811726,
+          "ENOB": 6.926085819973671
+        }
+      },
+      "code_delta_vs_D7": {
+        "threshold_V": 0.9,
+        "when_flagged_rms_lsb": 3.2015621187164243,
+        "other_rms_lsb": 0.7905694150420949,
+        "flagged_squared_fraction": 0.845360824742268,
+        "peak_abs_lsb": 5,
+        "peak_frames": [
+          16,
+          48
+        ]
+      },
+      "adc": {
+        "offset": 127.49999999999996,
+        "amplitude": 125.69330869551791,
+        "rms_residual": 1.5519583069834966,
+        "peak_residual": 3.768966818575783,
+        "SNDR_dB": 35.15834221751271,
+        "SFDR_dB": 37.8977702177819,
+        "spur_bin": 23,
+        "H2_dBc": null,
+        "H3_dBc": -37.8977702177819,
+        "H5_dBc": -40.494777546977744,
+        "phase_rad": -0.11415572886349082,
+        "ENOB": 5.547897378324356
+      },
+      "analog": {
+        "smp_diff_V": {
+          "offset": -3.8136372765475843e-06,
+          "amplitude": 1.7815207364461902,
+          "rms_residual": 9.705497242857984e-05,
+          "peak_residual": 0.00015938307445195754,
+          "SNDR_dB": 82.26516186815374,
+          "SFDR_dB": 82.45038337730654,
+          "spur_bin": 23,
+          "H2_dBc": -140.40996854584557,
+          "H3_dBc": -82.45038337730654,
+          "H5_dBc": -97.49505389060201,
+          "phase_rad": -0.17303209515738158
+        },
+        "before_diff_V": {
+          "offset": -7.181582801531193e-09,
+          "amplitude": 1.7815791651310047,
+          "rms_residual": 4.5188739903848844e-05,
+          "peak_residual": 7.331288477538389e-05,
+          "SNDR_dB": 88.905197924,
+          "SFDR_dB": 89.03876205729458,
+          "spur_bin": 23,
+          "H2_dBc": -155.53963316679562,
+          "H3_dBc": -89.03876205729458,
+          "H5_dBc": -104.43072504158614,
+          "phase_rad": -0.12306841759224389
+        },
+        "hold_p_V": {
+          "offset": 0.8985358988926605,
+          "amplitude": 0.890024808500925,
+          "rms_residual": 0.007148956149189317,
+          "peak_residual": 0.021672663503395972,
+          "SNDR_dB": 38.89288962631125,
+          "SFDR_dB": 41.45725675470416,
+          "spur_bin": 6,
+          "H2_dBc": -41.45725675470416,
+          "H3_dBc": -45.70055454040329,
+          "H5_dBc": -51.56672190652948,
+          "phase_rad": -0.11302721220995036
+        },
+        "hold_n_V": {
+          "offset": 0.8985337855870871,
+          "amplitude": 0.8900281133491467,
+          "rms_residual": 0.007154985291169231,
+          "peak_residual": 0.02166680995871538,
+          "SNDR_dB": 38.885599636138124,
+          "SFDR_dB": 41.450334788172995,
+          "spur_bin": 6,
+          "H2_dBc": -41.450334788172995,
+          "H3_dBc": -45.690372230008705,
+          "H5_dBc": -51.546574340220424,
+          "phase_rad": 3.0285674034911887
+        },
+        "hold_diff_V": {
+          "offset": 2.1133056218960475e-06,
+          "amplitude": 1.7800529218502057,
+          "rms_residual": 0.00775598374618831,
+          "peak_residual": 0.01874588071278893,
+          "SNDR_dB": 44.20562052356908,
+          "SFDR_dB": 45.695461898630356,
+          "spur_bin": 23,
+          "H2_dBc": -109.19056670953515,
+          "H3_dBc": -45.695461898630356,
+          "H5_dBc": -51.55664361918995,
+          "phase_rad": -0.11302623115233211
+        }
+      },
+      "hold_gain": 0.9989073635523039,
+      "phase_equivalent_ns": 1.7197388387440833,
+      "held_rms_mV": 7.75598374618831,
+      "held_peak_mV": 18.74588071278893,
+      "max_hold_vs_smp_mV": 72.1729293936,
+      "max_hold_vs_pre_mV": 33.9556008007
+    },
+    {
+      "case": "tt",
+      "kind": "fft",
+      "driver": "M20",
+      "delay_ps": 0,
+      "run": {
+        "mode": "mixed",
+        "test": "fft",
+        "driver_tag": "M20",
+        "condition": "tt",
+        "corner": "tt",
+        "mom": "tt",
+        "mim": "tt",
+        "temperature_C": 27,
+        "fs_Hz": 10000000.0,
+        "f_clk_Hz": 100000000.0,
+        "n": 64,
+        "m": 29,
+        "tone_n": 64,
+        "fin_Hz": 4531250.0,
+        "warm": 2,
+        "maxstep_ps": 60,
+        "reltol": 0.0005,
+        "b_sha256": "7c85fdc637ab1fa5260730fa2b387b9b77dfd10e9916f7dd3c6d4b0a6b5ab01b",
+        "c_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+        "a_sha256": "e21b794b5c365d64890d0a490d4c6908ece136280e175a8d7cb34f1ccadfcb6a",
+        "driver_sha256": "5e1ff6b4b0aef521c009667b0eca0a9dacd78c616072475e2e98272d9b893e94",
+        "variant_sha256": "5e1ff6b4b0aef521c009667b0eca0a9dacd78c616072475e2e98272d9b893e94",
+        "delay_ps": 0,
+        "shift_mode": "direct",
+        "engine": "Spectre APS",
+        "kind": "fft",
+        "vectors": null,
+        "widths_um": {
+          "N": [
+            0.6,
+            0.6,
+            0.6,
+            0.75,
+            1.5,
+            3.0,
+            6.0
+          ],
+          "P": [
+            1.5,
+            1.5,
+            1.5,
+            2.5,
+            5.0,
+            10.0,
+            20.0
+          ]
+        },
+        "stimulus_V": null,
+        "counts": [
+          0,
+          0,
+          5
+        ],
+        "exit_code": 0,
+        "bsim4": 1219,
+        "elapsed_s": 788.1
+      },
+      "points": 223196,
+      "capture_ok": true,
+      "min_slack_ps": {
+        "value": 3884.702244443819,
+        "frame": 10,
+        "bit": 7
+      },
+      "min_D7_slack_ps": {
+        "value": 3884.702244443819,
+        "frame": 10,
+        "bit": 7
+      },
+      "phase_errors": 0,
+      "bad_words": 0,
+      "held_code_diffs": 38,
+      "faults": 0,
+      "frame_issues": 0,
+      "polarity_diffs": 3,
+      "polarity_diffs_at_eval": 7,
+      "power_uW": {
+        "VD:p": 165.23044240828622,
+        "VR:p": 114.51408712893644,
+        "VA:p": 246.05681821747214
+      },
+      "total_uW": 525.8013477546948,
+      "q1_max_V": 2.00251640488,
+      "min_pre_smp_ps": 1946.97748404,
+      "min_smp_pre_ps": 2088.50300781,
+      "max_d7_dynamic1_ps": {
+        "n": 64,
+        "miss": 0,
+        "worst": 4580.717970266693
+      },
+      "max_d7_bp7_ps": {
+        "n": 64,
+        "miss": 0,
+        "worst": 1720.4893025860197
+      },
+      "vg_minus_vtop": {
+        "frames_gt_0p9_V": [
+          4,
+          5,
+          6,
+          15,
+          16,
+          17,
+          26,
+          27,
+          36,
+          37,
+          38,
+          47,
+          48,
+          49,
+          58,
+          59
+        ],
+        "max_V": 1.41533789929339,
+        "max_D7_motion_flagged_mV": 39.7952452465,
+        "max_D7_motion_others_mV": 6.07110845782
+      },
+      "offline_quantizer": {
+        "before_diff_V": {
+          "SNDR_dB": 50.17958129861687,
+          "SFDR_dB": 57.753784275906554,
+          "ENOB": 8.043119817045993
+        },
+        "hold_diff_V": {
+          "SNDR_dB": 43.23665117180343,
+          "SFDR_dB": 44.71832308219956,
+          "ENOB": 6.8898091647514015
+        }
+      },
+      "code_delta_vs_D7": {
+        "threshold_V": 0.9,
+        "when_flagged_rms_lsb": 2.850438562747845,
+        "other_rms_lsb": 0.7359800721939872,
+        "flagged_squared_fraction": 0.8333333333333334,
+        "peak_abs_lsb": 4,
+        "peak_frames": [
+          16,
+          26,
+          27,
+          48,
+          58,
+          59
+        ]
+      },
+      "adc": {
+        "offset": 127.49999999999996,
+        "amplitude": 125.92703649371026,
+        "rms_residual": 1.4801148455009412,
+        "peak_residual": 3.9755100339031477,
+        "SNDR_dB": 35.58617141129505,
+        "SFDR_dB": 38.388793382838074,
+        "spur_bin": 23,
+        "H2_dBc": null,
+        "H3_dBc": -38.388793382838074,
+        "H5_dBc": -40.90683588505138,
+        "phase_rad": -0.11164104652428986,
+        "ENOB": 5.618965350713474
+      },
+      "analog": {
+        "smp_diff_V": {
+          "offset": -3.926562848431506e-06,
+          "amplitude": 1.7815764576927489,
+          "rms_residual": 9.654310519744e-05,
+          "peak_residual": 0.00015981303821188675,
+          "SNDR_dB": 82.31136408083049,
+          "SFDR_dB": 82.45273207766442,
+          "spur_bin": 23,
+          "H2_dBc": -136.39434400726907,
+          "H3_dBc": -82.45273207766442,
+          "H5_dBc": -98.62056648336393,
+          "phase_rad": -0.17302607723055183
+        },
+        "before_diff_V": {
+          "offset": 6.665982785290096e-09,
+          "amplitude": 1.7816230135217277,
+          "rms_residual": 4.629248432101453e-05,
+          "peak_residual": 7.383224571072544e-05,
+          "SNDR_dB": 88.69580655872063,
+          "SFDR_dB": 88.82336946660253,
+          "spur_bin": 23,
+          "H2_dBc": -160.1879157787391,
+          "H3_dBc": -88.82336946660253,
+          "H5_dBc": -104.34744164210204,
+          "phase_rad": -0.1230652114276147
+        },
+        "hold_p_V": {
+          "offset": 0.8985309620088955,
+          "amplitude": 0.890027375585964,
+          "rms_residual": 0.007097338157971284,
+          "peak_residual": 0.021161041080255134,
+          "SNDR_dB": 38.95585738204163,
+          "SFDR_dB": 41.50487526490078,
+          "spur_bin": 6,
+          "H2_dBc": -41.50487526490078,
+          "H3_dBc": -45.72619378626318,
+          "H5_dBc": -51.676912153900794,
+          "phase_rad": -0.11154726204820707
+        },
+        "hold_n_V": {
+          "offset": 0.8985324971451278,
+          "amplitude": 0.8900252874486348,
+          "rms_residual": 0.007093478064312266,
+          "peak_residual": 0.02116549776931969,
+          "SNDR_dB": 38.96056236230666,
+          "SFDR_dB": 41.50940086796894,
+          "spur_bin": 6,
+          "H2_dBc": -41.50940086796894,
+          "H3_dBc": -45.73294003712016,
+          "H5_dBc": -51.679661991572885,
+          "phase_rad": 3.030043012324854
+        },
+        "hold_diff_V": {
+          "offset": -1.5351364890661338e-06,
+          "amplitude": 1.7800526630333364,
+          "rms_residual": 0.00768645815407261,
+          "peak_residual": 0.018277910597941593,
+          "SNDR_dB": 44.283831722701194,
+          "SFDR_dB": 45.72956639937496,
+          "spur_bin": 23,
+          "H2_dBc": -111.85223589795396,
+          "H3_dBc": -45.72956639937496,
+          "H5_dBc": -51.67828709029243,
+          "phase_rad": -0.11154845165531743
+        }
+      },
+      "hold_gain": 0.998907218312759,
+      "phase_equivalent_ns": 1.771644143406102,
+      "held_rms_mV": 7.68645815407261,
+      "held_peak_mV": 18.27791059794159,
+      "max_hold_vs_smp_mV": 74.8373730797,
+      "max_hold_vs_pre_mV": 31.2804802842
+    },
+    {
+      "case": "tt",
+      "kind": "fft",
+      "driver": "M20",
+      "delay_ps": 250,
+      "run": {
+        "mode": "mixed",
+        "test": "fft",
+        "driver_tag": "M20",
+        "condition": "tt",
+        "corner": "tt",
+        "mom": "tt",
+        "mim": "tt",
+        "temperature_C": 27,
+        "fs_Hz": 10000000.0,
+        "f_clk_Hz": 100000000.0,
+        "n": 64,
+        "m": 29,
+        "tone_n": 64,
+        "fin_Hz": 4531250.0,
+        "warm": 2,
+        "maxstep_ps": 60,
+        "reltol": 0.0005,
+        "b_sha256": "7c85fdc637ab1fa5260730fa2b387b9b77dfd10e9916f7dd3c6d4b0a6b5ab01b",
+        "c_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+        "a_sha256": "e21b794b5c365d64890d0a490d4c6908ece136280e175a8d7cb34f1ccadfcb6a",
+        "driver_sha256": "5e1ff6b4b0aef521c009667b0eca0a9dacd78c616072475e2e98272d9b893e94",
+        "variant_sha256": "e48d1be76e0167b208555c8ae4f6335d982eeffbd4485278bf42770a9e3083f7",
+        "delay_ps": 250,
+        "shift_mode": "both",
+        "engine": "Spectre APS",
+        "kind": "fft",
+        "vectors": null,
+        "widths_um": {
+          "N": [
+            0.6,
+            0.6,
+            0.6,
+            0.75,
+            1.5,
+            3.0,
+            6.0
+          ],
+          "P": [
+            1.5,
+            1.5,
+            1.5,
+            2.5,
+            5.0,
+            10.0,
+            20.0
+          ]
+        },
+        "stimulus_V": null,
+        "counts": [
+          0,
+          0,
+          5
+        ],
+        "exit_code": 0,
+        "bsim4": 1223,
+        "elapsed_s": 876.9
+      },
+      "points": 253068,
+      "capture_ok": true,
+      "min_slack_ps": {
+        "value": 3634.8432431472465,
+        "frame": 10,
+        "bit": 7
+      },
+      "min_D7_slack_ps": {
+        "value": 3634.8432431472465,
+        "frame": 10,
+        "bit": 7
+      },
+      "phase_errors": 0,
+      "bad_words": 0,
+      "held_code_diffs": 38,
+      "faults": 0,
+      "frame_issues": 0,
+      "polarity_diffs": 0,
+      "polarity_diffs_at_eval": 1,
+      "power_uW": {
+        "VD:p": 165.17383710001204,
+        "VR:p": 114.38642420791416,
+        "VA:p": 246.02413635664473
+      },
+      "total_uW": 525.5843976645709,
+      "q1_max_V": 2.00269739933,
+      "min_pre_smp_ps": 1946.98671614,
+      "min_smp_pre_ps": 2088.4618004,
+      "max_d7_dynamic1_ps": {
+        "n": 64,
+        "miss": 0,
+        "worst": 4580.843161914189
+      },
+      "max_d7_bp7_ps": {
+        "n": 64,
+        "miss": 0,
+        "worst": 1719.4662270029276
+      },
+      "vg_minus_vtop": {
+        "frames_gt_0p9_V": [
+          4,
+          5,
+          6,
+          15,
+          16,
+          17,
+          26,
+          27,
+          36,
+          37,
+          38,
+          47,
+          48,
+          49,
+          58,
+          59
+        ],
+        "max_V": 1.4152075181850001,
+        "max_D7_motion_flagged_mV": 39.7898883313,
+        "max_D7_motion_others_mV": 6.06867178029
+      },
+      "offline_quantizer": {
+        "before_diff_V": {
+          "SNDR_dB": 50.17958129861687,
+          "SFDR_dB": 57.753784275906554,
+          "ENOB": 8.043119817045993
+        },
+        "hold_diff_V": {
+          "SNDR_dB": 43.23665117180343,
+          "SFDR_dB": 44.71832308219956,
+          "ENOB": 6.8898091647514015
+        }
+      },
+      "code_delta_vs_D7": {
+        "threshold_V": 0.9,
+        "when_flagged_rms_lsb": 2.6575364531836625,
+        "other_rms_lsb": 0.7359800721939872,
+        "flagged_squared_fraction": 0.8129496402877698,
+        "peak_abs_lsb": 4,
+        "peak_frames": [
+          16,
+          27,
+          48,
+          59
+        ]
+      },
+      "adc": {
+        "offset": 127.48437499999996,
+        "amplitude": 126.01909198184097,
+        "rms_residual": 1.403204865841311,
+        "peak_residual": 3.08250626929415,
+        "SNDR_dB": 36.056005323617384,
+        "SFDR_dB": 38.83989137563422,
+        "spur_bin": 23,
+        "H2_dBc": -72.11172648688321,
+        "H3_dBc": -38.83989137563422,
+        "H5_dBc": -41.368535790911835,
+        "phase_rad": -0.11160783480593858,
+        "ENOB": 5.697010851099243
+      },
+      "analog": {
+        "smp_diff_V": {
+          "offset": -3.4849476046681224e-06,
+          "amplitude": 1.781577857630199,
+          "rms_residual": 9.763733282749443e-05,
+          "peak_residual": 0.00016037139298741288,
+          "SNDR_dB": 82.21347802733105,
+          "SFDR_dB": 82.34608814386165,
+          "spur_bin": 23,
+          "H2_dBc": -123.43504335962999,
+          "H3_dBc": -82.34608814386165,
+          "H5_dBc": -98.86169338132854,
+          "phase_rad": -0.17302621680428945
+        },
+        "before_diff_V": {
+          "offset": 4.4264143726248366e-08,
+          "amplitude": 1.7816232866144648,
+          "rms_residual": 4.6157228404026295e-05,
+          "peak_residual": 7.362766743618243e-05,
+          "SNDR_dB": 88.72122319475363,
+          "SFDR_dB": 88.85155581268607,
+          "spur_bin": 23,
+          "H2_dBc": -147.07767278302788,
+          "H3_dBc": -88.85155581268607,
+          "H5_dBc": -104.32740917332104,
+          "phase_rad": -0.12306525508493119
+        },
+        "hold_p_V": {
+          "offset": 0.8985285835330638,
+          "amplitude": 0.8900293614006274,
+          "rms_residual": 0.0070679805031366805,
+          "peak_residual": 0.021161895528778146,
+          "SNDR_dB": 38.991879865066224,
+          "SFDR_dB": 41.535798690091816,
+          "spur_bin": 6,
+          "H2_dBc": -41.535798690091816,
+          "H3_dBc": -45.7834967232732,
+          "H5_dBc": -51.72276218321248,
+          "phase_rad": -0.11156976827938812
+        },
+        "hold_n_V": {
+          "offset": 0.898524295112756,
+          "amplitude": 0.8900372221028825,
+          "rms_residual": 0.00707270665682436,
+          "peak_residual": 0.02114840232495252,
+          "SNDR_dB": 38.98615051647036,
+          "SFDR_dB": 41.526713300992846,
+          "spur_bin": 6,
+          "H2_dBc": -41.526713300992846,
+          "H3_dBc": -45.76970258235832,
+          "H5_dBc": -51.72047496497453,
+          "phase_rad": 3.0300287196068716
+        },
+        "hold_diff_V": {
+          "offset": 4.28842075312491e-06,
+          "amplitude": 1.7800665834970009,
+          "rms_residual": 0.007652251086012645,
+          "peak_residual": 0.01828068249307968,
+          "SNDR_dB": 44.322640758246806,
+          "SFDR_dB": 45.776598800329886,
+          "spur_bin": 23,
+          "H2_dBc": -104.50312868266079,
+          "H3_dBc": -45.776598800329886,
+          "H5_dBc": -51.721620444481324,
+          "phase_rad": -0.11156685111840624
+        }
+      },
+      "hold_gain": 0.9989150300207637,
+      "phase_equivalent_ns": 1.7709978834335274,
+      "held_rms_mV": 7.652251086012645,
+      "held_peak_mV": 18.28068249307968,
+      "max_hold_vs_smp_mV": 74.8303957006,
+      "max_hold_vs_pre_mV": 31.2838265374
+    },
+    {
+      "case": "ss",
+      "kind": "fft",
+      "driver": "stock",
+      "delay_ps": 0,
+      "run": {
+        "mode": "mixed",
+        "test": "fft",
+        "driver_tag": "stock",
+        "condition": "ss",
+        "corner": "ss",
+        "mom": "ss",
+        "mim": "tt",
+        "temperature_C": 85,
+        "fs_Hz": 10000000.0,
+        "f_clk_Hz": 100000000.0,
+        "n": 64,
+        "m": 29,
+        "tone_n": 64,
+        "fin_Hz": 4531250.0,
+        "warm": 2,
+        "maxstep_ps": 60,
+        "reltol": 0.0005,
+        "b_sha256": "7c85fdc637ab1fa5260730fa2b387b9b77dfd10e9916f7dd3c6d4b0a6b5ab01b",
+        "c_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+        "a_sha256": "e21b794b5c365d64890d0a490d4c6908ece136280e175a8d7cb34f1ccadfcb6a",
+        "driver_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+        "variant_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+        "delay_ps": 0,
+        "engine": "Spectre APS",
+        "kind": "fft",
+        "vectors": null,
+        "widths_um": {
+          "N": [
+            0.6,
+            0.6,
+            0.6,
+            1.0,
+            2.0,
+            4.0,
+            8.0
+          ],
+          "P": [
+            1.5,
+            1.5,
+            1.5,
+            2.0,
+            4.0,
+            8.0,
+            16.0
+          ]
+        },
+        "stimulus_V": null,
+        "counts": [
+          0,
+          0,
+          4
+        ],
+        "exit_code": 0,
+        "bsim4": 1219,
+        "elapsed_s": 500.58
+      },
+      "points": 217458,
+      "capture_ok": true,
+      "min_slack_ps": {
+        "value": 3518.9140016483143,
+        "frame": 10,
+        "bit": 7
+      },
+      "min_D7_slack_ps": {
+        "value": 3518.9140016483143,
+        "frame": 10,
+        "bit": 7
+      },
+      "phase_errors": 0,
+      "bad_words": 0,
+      "held_code_diffs": 22,
+      "faults": 0,
+      "frame_issues": 0,
+      "polarity_diffs": 22,
+      "polarity_diffs_at_eval": 18,
+      "power_uW": {
+        "VD:p": 162.53925336328297,
+        "VR:p": 113.66343346722847,
+        "VA:p": 193.25816410661488
+      },
+      "total_uW": 469.46085093712634,
+      "q1_max_V": 1.95549242532,
+      "min_pre_smp_ps": 2001.57709209,
+      "min_smp_pre_ps": 2040.19773738,
+      "max_d7_dynamic1_ps": {
+        "n": 64,
+        "miss": 0,
+        "worst": 4529.943369853303
+      },
+      "max_d7_bp7_ps": {
+        "n": 64,
+        "miss": 0,
+        "worst": 1991.1871402626398
+      },
+      "vg_minus_vtop": {
+        "frames_gt_0p9_V": [
+          5,
+          6,
+          15,
+          16,
+          26,
+          27,
+          37,
+          38,
+          47,
+          48,
+          58,
+          59
+        ],
+        "max_V": 1.4144682339762,
+        "max_D7_motion_flagged_mV": 27.9696291682,
+        "max_D7_motion_others_mV": 5.70636658981
+      },
+      "offline_quantizer": {
+        "before_diff_V": {
+          "SNDR_dB": 50.78804443580381,
+          "SFDR_dB": 57.17691533733502,
+          "ENOB": 8.144193427874388
+        },
+        "hold_diff_V": {
+          "SNDR_dB": 44.86949813007556,
+          "SFDR_dB": 47.83543266499958,
+          "ENOB": 7.16104620100923
+        }
+      },
+      "code_delta_vs_D7": {
+        "threshold_V": 0.9,
+        "when_flagged_rms_lsb": 0.7071067811865476,
+        "other_rms_lsb": 0.5547001962252291,
+        "flagged_squared_fraction": 0.2727272727272727,
+        "peak_abs_lsb": 1,
+        "peak_frames": [
+          3,
+          5,
+          6,
+          14,
+          15,
+          17,
+          19,
+          23,
+          25,
+          28,
+          29,
+          35,
+          37,
+          38,
+          46,
+          47,
+          49,
+          51,
+          55,
+          57,
+          60,
+          61
+        ]
+      },
+      "adc": {
+        "offset": 127.49999999999994,
+        "amplitude": 127.05903371629384,
+        "rms_residual": 0.6621748567025515,
+        "peak_residual": 1.7588112942099103,
+        "SNDR_dB": 42.65035728286599,
+        "SFDR_dB": 47.629468002858715,
+        "spur_bin": 23,
+        "H2_dBc": null,
+        "H3_dBc": -47.629468002858715,
+        "H5_dBc": -49.39094413099919,
+        "phase_rad": -0.12032481915031101,
+        "ENOB": 6.792418153300031
+      },
+      "analog": {
+        "smp_diff_V": {
+          "offset": -1.3849711749912284e-06,
+          "amplitude": 1.7808542308651094,
+          "rms_residual": 0.00012068113033292894,
+          "peak_residual": 0.0001926221483823931,
+          "SNDR_dB": 80.36948010644531,
+          "SFDR_dB": 80.57313110307561,
+          "spur_bin": 23,
+          "H2_dBc": -121.87460767380648,
+          "H3_dBc": -80.57313110307561,
+          "H5_dBc": -96.13535761884907,
+          "phase_rad": -0.17795121478980214
+        },
+        "before_diff_V": {
+          "offset": 6.179936609318134e-07,
+          "amplitude": 1.7811887543369125,
+          "rms_residual": 0.00016247146127343424,
+          "peak_residual": 0.0002445409549452493,
+          "SNDR_dB": 77.78835720280966,
+          "SFDR_dB": 77.81080513754243,
+          "spur_bin": 23,
+          "H2_dBc": -132.43395618831778,
+          "H3_dBc": -77.81080513754243,
+          "H5_dBc": -101.25948693353472,
+          "phase_rad": -0.12869681772414895
+        },
+        "hold_p_V": {
+          "offset": 0.8984998315288043,
+          "amplitude": 0.8900827895309755,
+          "rms_residual": 0.006598807614687989,
+          "peak_residual": 0.01665940568216353,
+          "SNDR_dB": 39.58899877935814,
+          "SFDR_dB": 41.13349644504359,
+          "spur_bin": 6,
+          "H2_dBc": -41.13349644504359,
+          "H3_dBc": -47.56954656576313,
+          "H5_dBc": -55.58141759844925,
+          "phase_rad": -0.12052262452750673
+        },
+        "hold_n_V": {
+          "offset": 0.8985002992793544,
+          "amplitude": 0.8900811576110249,
+          "rms_residual": 0.0066025443220518775,
+          "peak_residual": 0.016661851909284903,
+          "SNDR_dB": 39.584065686829646,
+          "SFDR_dB": 41.129766056415235,
+          "spur_bin": 6,
+          "H2_dBc": -41.129766056415235,
+          "H3_dBc": -47.56224361581427,
+          "H5_dBc": -55.56616028954502,
+          "phase_rad": 3.0210729723232546
+        },
+        "hold_diff_V": {
+          "offset": -4.6775042031842174e-07,
+          "amplitude": 1.7801639471399298,
+          "rms_residual": 0.006030221967691726,
+          "peak_residual": 0.013693489658718416,
+          "SNDR_dB": 46.39223409833191,
+          "SFDR_dB": 47.565894540813936,
+          "spur_bin": 23,
+          "H2_dBc": -113.14265432779467,
+          "H3_dBc": -47.565894540813936,
+          "H5_dBc": -55.57378576496376,
+          "phase_rad": -0.12052115289850611
+        }
+      },
+      "hold_gain": 0.9989696673063578,
+      "phase_equivalent_ns": 1.4564883352427265,
+      "held_rms_mV": 6.030221967691726,
+      "held_peak_mV": 13.693489658718416,
+      "max_hold_vs_smp_mV": 57.3108305477,
+      "max_hold_vs_pre_mV": 46.5924994938
+    },
+    {
+      "case": "ss",
+      "kind": "fft",
+      "driver": "stock",
+      "delay_ps": 250,
+      "run": {
+        "mode": "mixed",
+        "test": "fft",
+        "driver_tag": "stock",
+        "condition": "ss",
+        "corner": "ss",
+        "mom": "ss",
+        "mim": "tt",
+        "temperature_C": 85,
+        "fs_Hz": 10000000.0,
+        "f_clk_Hz": 100000000.0,
+        "n": 64,
+        "m": 29,
+        "tone_n": 64,
+        "fin_Hz": 4531250.0,
+        "warm": 2,
+        "maxstep_ps": 60,
+        "reltol": 0.0005,
+        "b_sha256": "7c85fdc637ab1fa5260730fa2b387b9b77dfd10e9916f7dd3c6d4b0a6b5ab01b",
+        "c_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+        "a_sha256": "e21b794b5c365d64890d0a490d4c6908ece136280e175a8d7cb34f1ccadfcb6a",
+        "driver_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+        "variant_sha256": "fc85cfb7494ddc9dfe487fa727ccee6b85409f9f62767ad934bddaaedbc320dc",
+        "delay_ps": 250,
+        "shift_mode": "both",
+        "engine": "Spectre APS",
+        "kind": "fft",
+        "vectors": null,
+        "widths_um": {
+          "N": [
+            0.6,
+            0.6,
+            0.6,
+            1.0,
+            2.0,
+            4.0,
+            8.0
+          ],
+          "P": [
+            1.5,
+            1.5,
+            1.5,
+            2.0,
+            4.0,
+            8.0,
+            16.0
+          ]
+        },
+        "stimulus_V": null,
+        "counts": [
+          0,
+          0,
+          4
+        ],
+        "exit_code": 0,
+        "bsim4": 1223,
+        "elapsed_s": 887.97
+      },
+      "points": 241655,
+      "capture_ok": true,
+      "min_slack_ps": {
+        "value": 3269.132487995783,
+        "frame": 10,
+        "bit": 7
+      },
+      "min_D7_slack_ps": {
+        "value": 3269.132487995783,
+        "frame": 10,
+        "bit": 7
+      },
+      "phase_errors": 0,
+      "bad_words": 0,
+      "held_code_diffs": 23,
+      "faults": 0,
+      "frame_issues": 0,
+      "polarity_diffs": 25,
+      "polarity_diffs_at_eval": 25,
+      "power_uW": {
+        "VD:p": 162.50857706599857,
+        "VR:p": 113.67018861062286,
+        "VA:p": 193.60964961991206
+      },
+      "total_uW": 469.78841529653346,
+      "q1_max_V": 1.95544089341,
+      "min_pre_smp_ps": 2001.52853545,
+      "min_smp_pre_ps": 2040.10119102,
+      "max_d7_dynamic1_ps": {
+        "n": 64,
+        "miss": 0,
+        "worst": 4530.563303390542
+      },
+      "max_d7_bp7_ps": {
+        "n": 64,
+        "miss": 0,
+        "worst": 1995.1033290466494
+      },
+      "vg_minus_vtop": {
+        "frames_gt_0p9_V": [
+          5,
+          6,
+          15,
+          16,
+          26,
+          27,
+          37,
+          38,
+          47,
+          48,
+          58,
+          59
+        ],
+        "max_V": 1.4141204666429,
+        "max_D7_motion_flagged_mV": 27.9508057093,
+        "max_D7_motion_others_mV": 5.70547900828
+      },
+      "offline_quantizer": {
+        "before_diff_V": {
+          "SNDR_dB": 50.78804443580381,
+          "SFDR_dB": 57.17691533733502,
+          "ENOB": 8.144193427874388
+        },
+        "hold_diff_V": {
+          "SNDR_dB": 44.86949813007556,
+          "SFDR_dB": 47.83543266499958,
+          "ENOB": 7.16104620100923
+        }
+      },
+      "code_delta_vs_D7": {
+        "threshold_V": 0.9,
+        "when_flagged_rms_lsb": 0.816496580927726,
+        "other_rms_lsb": 0.5370861555295746,
+        "flagged_squared_fraction": 0.34782608695652173,
+        "peak_abs_lsb": 1,
+        "peak_frames": [
+          3,
+          5,
+          6,
+          14,
+          15,
+          16,
+          17,
+          19,
+          23,
+          25,
+          28,
+          29,
+          37,
+          38,
+          46,
+          47,
+          48,
+          49,
+          51,
+          55,
+          57,
+          60,
+          61
+        ]
+      },
+      "adc": {
+        "offset": 127.51562499999994,
+        "amplitude": 126.97062436946742,
+        "rms_residual": 0.7150380921126119,
+        "peak_residual": 1.855560164365265,
+        "SNDR_dB": 41.97718157714149,
+        "SFDR_dB": 47.15790372328412,
+        "spur_bin": 23,
+        "H2_dBc": -72.17706467056892,
+        "H3_dBc": -47.15790372328412,
+        "H5_dBc": -49.165712136276206,
+        "phase_rad": -0.12025173408704147,
+        "ENOB": 6.680594946369031
+      },
+      "analog": {
+        "smp_diff_V": {
+          "offset": -9.014548921883537e-07,
+          "amplitude": 1.7808572643116902,
+          "rms_residual": 0.0001207099890905262,
+          "peak_residual": 0.00018755354369512367,
+          "SNDR_dB": 80.36741807312777,
+          "SFDR_dB": 80.56220912393619,
+          "spur_bin": 23,
+          "H2_dBc": -126.534913066585,
+          "H3_dBc": -80.56220912393619,
+          "H5_dBc": -96.19416847254499,
+          "phase_rad": -0.1779475668335419
+        },
+        "before_diff_V": {
+          "offset": 6.926212843859704e-07,
+          "amplitude": 1.7811890129507741,
+          "rms_residual": 0.00016234110625278376,
+          "peak_residual": 0.00024470300308233883,
+          "SNDR_dB": 77.79533017313669,
+          "SFDR_dB": 77.81779283143106,
+          "spur_bin": 23,
+          "H2_dBc": -134.5286536543673,
+          "H3_dBc": -77.81779283143106,
+          "H5_dBc": -101.26856751842409,
+          "phase_rad": -0.12869697663532864
+        },
+        "hold_p_V": {
+          "offset": 0.8984942634906746,
+          "amplitude": 0.8900910600035924,
+          "rms_residual": 0.006591782621895704,
+          "peak_residual": 0.016648874976273743,
+          "SNDR_dB": 39.59833128146568,
+          "SFDR_dB": 41.14067290998861,
+          "spur_bin": 6,
+          "H2_dBc": -41.14067290998861,
+          "H3_dBc": -47.58882939601911,
+          "H5_dBc": -55.599979948392864,
+          "phase_rad": -0.1205328461378884
+        },
+        "hold_n_V": {
+          "offset": 0.8984936103924995,
+          "amplitude": 0.8900908987015401,
+          "rms_residual": 0.006591574150311705,
+          "peak_residual": 0.016648219290055208,
+          "SNDR_dB": 39.59860441152515,
+          "SFDR_dB": 41.141101145829076,
+          "spur_bin": 6,
+          "H2_dBc": -41.141101145829076,
+          "H3_dBc": -47.58894083685993,
+          "H5_dBc": -55.60105042870907,
+          "phase_rad": 3.021060673627587
+        },
+        "hold_diff_V": {
+          "offset": 6.530980359471804e-07,
+          "amplitude": 1.780181958706572,
+          "rms_residual": 0.006017506823601131,
+          "peak_residual": 0.013679602080319153,
+          "SNDR_dB": 46.41065612209272,
+          "SFDR_dB": 47.58888512168291,
+          "spur_bin": 23,
+          "H2_dBc": -129.1964220084165,
+          "H3_dBc": -47.58888512168291,
+          "H5_dBc": -55.60051519304328,
+          "phase_rad": -0.12053241304982146
+        }
+      },
+      "hold_gain": 0.9989797748072794,
+      "phase_equivalent_ns": 1.4560928353824667,
+      "held_rms_mV": 6.01750682360113,
+      "held_peak_mV": 13.679602080319153,
+      "max_hold_vs_smp_mV": 57.2948420561,
+      "max_hold_vs_pre_mV": 46.5946875849
+    },
+    {
+      "case": "ss",
+      "kind": "fft",
+      "driver": "M20",
+      "delay_ps": 0,
+      "run": {
+        "mode": "mixed",
+        "test": "fft",
+        "driver_tag": "M20",
+        "condition": "ss",
+        "corner": "ss",
+        "mom": "ss",
+        "mim": "tt",
+        "temperature_C": 85,
+        "fs_Hz": 10000000.0,
+        "f_clk_Hz": 100000000.0,
+        "n": 64,
+        "m": 29,
+        "tone_n": 64,
+        "fin_Hz": 4531250.0,
+        "warm": 2,
+        "maxstep_ps": 60,
+        "reltol": 0.0005,
+        "b_sha256": "7c85fdc637ab1fa5260730fa2b387b9b77dfd10e9916f7dd3c6d4b0a6b5ab01b",
+        "c_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+        "a_sha256": "e21b794b5c365d64890d0a490d4c6908ece136280e175a8d7cb34f1ccadfcb6a",
+        "driver_sha256": "5e1ff6b4b0aef521c009667b0eca0a9dacd78c616072475e2e98272d9b893e94",
+        "variant_sha256": "5e1ff6b4b0aef521c009667b0eca0a9dacd78c616072475e2e98272d9b893e94",
+        "delay_ps": 0,
+        "engine": "Spectre APS",
+        "kind": "fft",
+        "vectors": null,
+        "widths_um": {
+          "N": [
+            0.6,
+            0.6,
+            0.6,
+            0.75,
+            1.5,
+            3.0,
+            6.0
+          ],
+          "P": [
+            1.5,
+            1.5,
+            1.5,
+            2.5,
+            5.0,
+            10.0,
+            20.0
+          ]
+        },
+        "stimulus_V": null,
+        "counts": [
+          0,
+          0,
+          4
+        ],
+        "exit_code": 0,
+        "bsim4": 1219,
+        "elapsed_s": 489.07
+      },
+      "points": 217720,
+      "capture_ok": true,
+      "min_slack_ps": {
+        "value": 3451.7194256968796,
+        "frame": 53,
+        "bit": 7
+      },
+      "min_D7_slack_ps": {
+        "value": 3451.7194256968796,
+        "frame": 53,
+        "bit": 7
+      },
+      "phase_errors": 0,
+      "bad_words": 0,
+      "held_code_diffs": 38,
+      "faults": 0,
+      "frame_issues": 0,
+      "polarity_diffs": 0,
+      "polarity_diffs_at_eval": 6,
+      "power_uW": {
+        "VD:p": 162.81813902175944,
+        "VR:p": 113.89887068377008,
+        "VA:p": 193.46348143030767
+      },
+      "total_uW": 470.1804911358372,
+      "q1_max_V": 2.01332348264,
+      "min_pre_smp_ps": 2001.57598535,
+      "min_smp_pre_ps": 2040.12808504,
+      "max_d7_dynamic1_ps": {
+        "n": 64,
+        "miss": 0,
+        "worst": 4529.816229574606
+      },
+      "max_d7_bp7_ps": {
+        "n": 64,
+        "miss": 0,
+        "worst": 2199.449527605249
+      },
+      "vg_minus_vtop": {
+        "frames_gt_0p9_V": [
+          5,
+          6,
+          15,
+          16,
+          26,
+          27,
+          37,
+          38,
+          47,
+          48,
+          58,
+          59
+        ],
+        "max_V": 1.4145083386198,
+        "max_D7_motion_flagged_mV": 27.9855968819,
+        "max_D7_motion_others_mV": 5.70545257251
+      },
+      "offline_quantizer": {
+        "before_diff_V": {
+          "SNDR_dB": 50.78804443580381,
+          "SFDR_dB": 57.17691533733502,
+          "ENOB": 8.144193427874388
+        },
+        "hold_diff_V": {
+          "SNDR_dB": 44.873348301498595,
+          "SFDR_dB": 47.46893657815156,
+          "ENOB": 7.1616857643685385
+        }
+      },
+      "code_delta_vs_D7": {
+        "threshold_V": 0.9,
+        "when_flagged_rms_lsb": 0.9128709291752769,
+        "other_rms_lsb": 0.7337993857053428,
+        "flagged_squared_fraction": 0.2631578947368421,
+        "peak_abs_lsb": 1,
+        "peak_frames": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          14,
+          15,
+          17,
+          18,
+          20,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          46,
+          47,
+          49,
+          50,
+          52,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61
+        ]
+      },
+      "adc": {
+        "offset": 127.49999999999994,
+        "amplitude": 127.46852039258795,
+        "rms_residual": 0.6713080233325576,
+        "peak_residual": 1.9414759840957059,
+        "SNDR_dB": 42.55932218128819,
+        "SFDR_dB": 47.27348001322277,
+        "spur_bin": 23,
+        "H2_dBc": null,
+        "H3_dBc": -47.27348001322277,
+        "H5_dBc": -50.64991603376825,
+        "phase_rad": -0.11877442546859114,
+        "ENOB": 6.7772960434033935
+      },
+      "analog": {
+        "smp_diff_V": {
+          "offset": -2.124421135919589e-06,
+          "amplitude": 1.7810621164143474,
+          "rms_residual": 0.0001132274757106851,
+          "peak_residual": 0.00017619775852167896,
+          "SNDR_dB": 80.92424486190929,
+          "SFDR_dB": 81.1026414551435,
+          "spur_bin": 23,
+          "H2_dBc": -128.1522467606923,
+          "H3_dBc": -81.1026414551435,
+          "H5_dBc": -97.52034235299757,
+          "phase_rad": -0.17784213109506528
+        },
+        "before_diff_V": {
+          "offset": 4.369757624950349e-07,
+          "amplitude": 1.7812894190880197,
+          "rms_residual": 0.0001666722209783961,
+          "peak_residual": 0.00024773008667189345,
+          "SNDR_dB": 77.56712535481108,
+          "SFDR_dB": 77.58641109023534,
+          "spur_bin": 23,
+          "H2_dBc": -140.88108273696827,
+          "H3_dBc": -77.58641109023534,
+          "H5_dBc": -101.59016116989466,
+          "phase_rad": -0.12866609973627244
+        },
+        "hold_p_V": {
+          "offset": 0.8984766750236652,
+          "amplitude": 0.8901110282901956,
+          "rms_residual": 0.006530801332316514,
+          "peak_residual": 0.01612572775784691,
+          "SNDR_dB": 39.67925422758905,
+          "SFDR_dB": 41.203547319120304,
+          "spur_bin": 6,
+          "H2_dBc": -41.203547319120304,
+          "H3_dBc": -47.64994696081949,
+          "H5_dBc": -55.74078897589467,
+          "phase_rad": -0.11865618175517341
+        },
+        "hold_n_V": {
+          "offset": 0.8984772356755512,
+          "amplitude": 0.8901093717449398,
+          "rms_residual": 0.006533186424954471,
+          "peak_residual": 0.01612812956329638,
+          "SNDR_dB": 39.67606649635841,
+          "SFDR_dB": 41.201673314162264,
+          "spur_bin": 6,
+          "H2_dBc": -41.201673314162264,
+          "H3_dBc": -47.644371221652186,
+          "H5_dBc": -55.72949758243126,
+          "phase_rad": 3.022937919169779
+        },
+        "hold_diff_V": {
+          "offset": -5.606514562493322e-07,
+          "amplitude": 1.7802204000353121,
+          "rms_residual": 0.005943036109773466,
+          "peak_residual": 0.01321913216172721,
+          "SNDR_dB": 46.51900813131565,
+          "SFDR_dB": 47.64715867879665,
+          "spur_bin": 23,
+          "H2_dBc": -119.3590395887248,
+          "H3_dBc": -47.64715867879665,
+          "H5_dBc": -55.73514173307803,
+          "phase_rad": -0.11865545808746457
+        }
+      },
+      "hold_gain": 0.9990013468211628,
+      "phase_equivalent_ns": 1.5220187190172345,
+      "held_rms_mV": 5.943036109773466,
+      "held_peak_mV": 13.21913216172721,
+      "max_hold_vs_smp_mV": 60.6569589218,
+      "max_hold_vs_pre_mV": 43.1941467808
+    },
+    {
+      "case": "ss",
+      "kind": "fft",
+      "driver": "M20",
+      "delay_ps": 250,
+      "run": {
+        "mode": "mixed",
+        "test": "fft",
+        "driver_tag": "M20",
+        "condition": "ss",
+        "corner": "ss",
+        "mom": "ss",
+        "mim": "tt",
+        "temperature_C": 85,
+        "fs_Hz": 10000000.0,
+        "f_clk_Hz": 100000000.0,
+        "n": 64,
+        "m": 29,
+        "tone_n": 64,
+        "fin_Hz": 4531250.0,
+        "warm": 2,
+        "maxstep_ps": 60,
+        "reltol": 0.0005,
+        "b_sha256": "7c85fdc637ab1fa5260730fa2b387b9b77dfd10e9916f7dd3c6d4b0a6b5ab01b",
+        "c_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+        "a_sha256": "e21b794b5c365d64890d0a490d4c6908ece136280e175a8d7cb34f1ccadfcb6a",
+        "driver_sha256": "5e1ff6b4b0aef521c009667b0eca0a9dacd78c616072475e2e98272d9b893e94",
+        "variant_sha256": "e48d1be76e0167b208555c8ae4f6335d982eeffbd4485278bf42770a9e3083f7",
+        "delay_ps": 250,
+        "shift_mode": "both",
+        "engine": "Spectre APS",
+        "kind": "fft",
+        "vectors": null,
+        "widths_um": {
+          "N": [
+            0.6,
+            0.6,
+            0.6,
+            0.75,
+            1.5,
+            3.0,
+            6.0
+          ],
+          "P": [
+            1.5,
+            1.5,
+            1.5,
+            2.5,
+            5.0,
+            10.0,
+            20.0
+          ]
+        },
+        "stimulus_V": null,
+        "counts": [
+          0,
+          0,
+          4
+        ],
+        "exit_code": 0,
+        "bsim4": 1223,
+        "elapsed_s": 888.68
+      },
+      "points": 241982,
+      "capture_ok": true,
+      "min_slack_ps": {
+        "value": 3201.6754751121625,
+        "frame": 53,
+        "bit": 7
+      },
+      "min_D7_slack_ps": {
+        "value": 3201.6754751121625,
+        "frame": 53,
+        "bit": 7
+      },
+      "phase_errors": 0,
+      "bad_words": 0,
+      "held_code_diffs": 38,
+      "faults": 0,
+      "frame_issues": 0,
+      "polarity_diffs": 0,
+      "polarity_diffs_at_eval": 0,
+      "power_uW": {
+        "VD:p": 162.7524717839757,
+        "VR:p": 113.85678016758263,
+        "VA:p": 193.5578094313965
+      },
+      "total_uW": 470.16706138295484,
+      "q1_max_V": 2.01317178358,
+      "min_pre_smp_ps": 2001.53067458,
+      "min_smp_pre_ps": 2040.10132999,
+      "max_d7_dynamic1_ps": {
+        "n": 64,
+        "miss": 0,
+        "worst": 4530.516452996681
+      },
+      "max_d7_bp7_ps": {
+        "n": 64,
+        "miss": 0,
+        "worst": 2197.8360688221887
+      },
+      "vg_minus_vtop": {
+        "frames_gt_0p9_V": [
+          5,
+          6,
+          15,
+          16,
+          26,
+          27,
+          37,
+          38,
+          47,
+          48,
+          58,
+          59
+        ],
+        "max_V": 1.4141570452601,
+        "max_D7_motion_flagged_mV": 27.9672040869,
+        "max_D7_motion_others_mV": 5.70468738343
+      },
+      "offline_quantizer": {
+        "before_diff_V": {
+          "SNDR_dB": 50.78804443580381,
+          "SFDR_dB": 57.17691533733502,
+          "ENOB": 8.144193427874388
+        },
+        "hold_diff_V": {
+          "SNDR_dB": 44.873348301498595,
+          "SFDR_dB": 47.46893657815156,
+          "ENOB": 7.1616857643685385
+        }
+      },
+      "code_delta_vs_D7": {
+        "threshold_V": 0.9,
+        "when_flagged_rms_lsb": 0.9128709291752769,
+        "other_rms_lsb": 0.7337993857053428,
+        "flagged_squared_fraction": 0.2631578947368421,
+        "peak_abs_lsb": 1,
+        "peak_frames": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          14,
+          15,
+          17,
+          18,
+          20,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          46,
+          47,
+          49,
+          50,
+          52,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61
+        ]
+      },
+      "adc": {
+        "offset": 127.49999999999994,
+        "amplitude": 127.46852039258795,
+        "rms_residual": 0.6713080233325576,
+        "peak_residual": 1.9414759840957059,
+        "SNDR_dB": 42.55932218128819,
+        "SFDR_dB": 47.27348001322277,
+        "spur_bin": 23,
+        "H2_dBc": null,
+        "H3_dBc": -47.27348001322277,
+        "H5_dBc": -50.64991603376825,
+        "phase_rad": -0.11877442546859114,
+        "ENOB": 6.7772960434033935
+      },
+      "analog": {
+        "smp_diff_V": {
+          "offset": -2.0553679218882066e-06,
+          "amplitude": 1.7810628400929225,
+          "rms_residual": 0.0001126324404087666,
+          "peak_residual": 0.00017760649298095843,
+          "SNDR_dB": 80.97001501507563,
+          "SFDR_dB": 81.13988193134524,
+          "spur_bin": 23,
+          "H2_dBc": -124.94119893712158,
+          "H3_dBc": -81.13988193134524,
+          "H5_dBc": -97.63460500721783,
+          "phase_rad": -0.17783901208483163
+        },
+        "before_diff_V": {
+          "offset": 4.101982624968649e-07,
+          "amplitude": 1.7812894575302565,
+          "rms_residual": 0.00016666034244880416,
+          "peak_residual": 0.0002474028459782396,
+          "SNDR_dB": 77.56774459727507,
+          "SFDR_dB": 77.58712174529039,
+          "spur_bin": 23,
+          "H2_dBc": -137.5937079892235,
+          "H3_dBc": -77.58712174529039,
+          "H5_dBc": -101.58359863524488,
+          "phase_rad": -0.12866626346063223
+        },
+        "hold_p_V": {
+          "offset": 0.8984707671837167,
+          "amplitude": 0.8901189200086052,
+          "rms_residual": 0.00652273513882193,
+          "peak_residual": 0.0161151638945198,
+          "SNDR_dB": 39.69006581010391,
+          "SFDR_dB": 41.21238615782788,
+          "spur_bin": 6,
+          "H2_dBc": -41.21238615782788,
+          "H3_dBc": -47.67125926565886,
+          "H5_dBc": -55.761963497624826,
+          "phase_rad": -0.11866663237156073
+        },
+        "hold_n_V": {
+          "offset": 0.898470622751248,
+          "amplitude": 0.8901188857414437,
+          "rms_residual": 0.006522734827331251,
+          "peak_residual": 0.016115039162017675,
+          "SNDR_dB": 39.690065890512024,
+          "SFDR_dB": 41.21241746454799,
+          "spur_bin": 6,
+          "H2_dBc": -41.21241746454799,
+          "H3_dBc": -47.67100633542897,
+          "H5_dBc": -55.763019850938505,
+          "phase_rad": 3.022926092339577
+        },
+        "hold_diff_V": {
+          "offset": 1.4443210625582345e-07,
+          "amplitude": 1.7802378057479087,
+          "rms_residual": 0.005930114356787763,
+          "peak_residual": 0.013206992689783537,
+          "SNDR_dB": 46.53799906762195,
+          "SFDR_dB": 47.67113280022291,
+          "spur_bin": 23,
+          "H2_dBc": -145.4132185499426,
+          "H3_dBc": -47.67113280022291,
+          "H5_dBc": -55.76249165808194,
+          "phase_rad": -0.11866659681137619
+        }
+      },
+      "hold_gain": 0.9990111143366491,
+      "phase_equivalent_ns": 1.5216274841548125,
+      "held_rms_mV": 5.9301143567877626,
+      "held_peak_mV": 13.206992689783537,
+      "max_hold_vs_smp_mV": 60.6397803562,
+      "max_hold_vs_pre_mV": 43.1968357854
+    },
+    {
+      "case": "ss",
+      "kind": "stress",
+      "driver": "stock",
+      "delay_ps": 0,
+      "run": {
+        "mode": "mixed",
+        "test": "fft",
+        "driver_tag": "stock",
+        "condition": "ss",
+        "corner": "ss",
+        "mom": "ss",
+        "mim": "tt",
+        "temperature_C": 85,
+        "fs_Hz": 10000000.0,
+        "f_clk_Hz": 100000000.0,
+        "n": 4,
+        "m": 0,
+        "tone_n": 64,
+        "fin_Hz": 0,
+        "warm": 2,
+        "maxstep_ps": 10,
+        "reltol": 0.0001,
+        "b_sha256": "7c85fdc637ab1fa5260730fa2b387b9b77dfd10e9916f7dd3c6d4b0a6b5ab01b",
+        "c_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+        "a_sha256": "e21b794b5c365d64890d0a490d4c6908ece136280e175a8d7cb34f1ccadfcb6a",
+        "driver_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+        "variant_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+        "delay_ps": 0,
+        "shift_mode": "direct",
+        "engine": "Spectre APS",
+        "kind": "stress",
+        "vectors": null,
+        "widths_um": {
+          "N": [
+            0.6,
+            0.6,
+            0.6,
+            1.0,
+            2.0,
+            4.0,
+            8.0
+          ],
+          "P": [
+            1.5,
+            1.5,
+            1.5,
+            2.0,
+            4.0,
+            8.0,
+            16.0
+          ]
+        },
+        "stimulus_V": [
+          1.79296875,
+          1.79296875,
+          1.79296875,
+          -1.79296875,
+          -1.79296875,
+          1.79296875
+        ],
+        "counts": [
+          0,
+          0,
+          4
+        ],
+        "exit_code": 0,
+        "bsim4": 1219,
+        "elapsed_s": 130.88
+      },
+      "points": 69652,
+      "capture_ok": true,
+      "min_slack_ps": {
+        "value": 3736.084662812529,
+        "frame": 1,
+        "bit": 7
+      },
+      "min_D7_slack_ps": {
+        "value": 3736.084662812529,
+        "frame": 1,
+        "bit": 7
+      },
+      "phase_errors": 0,
+      "bad_words": 0,
+      "held_code_diffs": 0,
+      "faults": 0,
+      "frame_issues": 0,
+      "polarity_diffs": 0,
+      "polarity_diffs_at_eval": 0,
+      "power_uW": {
+        "VD:p": 158.9211833216482,
+        "VR:p": 124.75302519031996,
+        "VA:p": 708.1914399131502
+      },
+      "total_uW": 991.8656484251184,
+      "q1_max_V": 3.32929527682,
+      "min_pre_smp_ps": 2001.84282239,
+      "min_smp_pre_ps": 2040.23395065,
+      "max_d7_dynamic1_ps": {
+        "n": 4,
+        "miss": 0,
+        "worst": 2289.1834273868817
+      },
+      "max_d7_bp7_ps": {
+        "n": 4,
+        "miss": 0,
+        "worst": 1999.580895305264
+      },
+      "vg_minus_vtop": {
+        "frames_gt_0p9_V": [
+          1,
+          3
+        ],
+        "max_V": 1.4236619565314599,
+        "max_D7_motion_flagged_mV": 5.42871909949,
+        "max_D7_motion_others_mV": 6.00606265634
+      },
+      "full7_count": 4,
+      "bp_at_smp_min_V_20ps": 1.796756627718093,
+      "endpoint_codes": [
+        255,
+        0,
+        0,
+        255
+      ],
+      "max_above_ps": 9428.46289089,
+      "max_above198_ps": 5294.02448504,
+      "max_end_mV": 7.75452028643,
+      "max_each_end_mV": 7.99419104723,
+      "max_end_pre_mV": 1.99179782962,
+      "max_held_err_mV": 1.87195647836,
+      "reset_all_ps": {
+        "miss": 0,
+        "worst": 9302.64060544
+      },
+      "track_1mV_ps": {
+        "miss": 2,
+        "worst": 9185.43214012
+      },
+      "track_each_1mV_ps": {
+        "miss": 2,
+        "worst": 10066.1432081
+      },
+      "reset_max_V": {
+        "GS": 1.84301652274,
+        "GD": 1.84288882169,
+        "DS": 2.57148926092,
+        "GB": 3.56626285733,
+        "DB": 3.5111110778,
+        "SB": 3.56626285733
+      }
+    },
+    {
+      "case": "ss",
+      "kind": "stress",
+      "driver": "stock",
+      "delay_ps": 250,
+      "run": {
+        "mode": "mixed",
+        "test": "fft",
+        "driver_tag": "stock",
+        "condition": "ss",
+        "corner": "ss",
+        "mom": "ss",
+        "mim": "tt",
+        "temperature_C": 85,
+        "fs_Hz": 10000000.0,
+        "f_clk_Hz": 100000000.0,
+        "n": 4,
+        "m": 0,
+        "tone_n": 64,
+        "fin_Hz": 0,
+        "warm": 2,
+        "maxstep_ps": 10,
+        "reltol": 0.0001,
+        "b_sha256": "7c85fdc637ab1fa5260730fa2b387b9b77dfd10e9916f7dd3c6d4b0a6b5ab01b",
+        "c_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+        "a_sha256": "e21b794b5c365d64890d0a490d4c6908ece136280e175a8d7cb34f1ccadfcb6a",
+        "driver_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+        "variant_sha256": "fc85cfb7494ddc9dfe487fa727ccee6b85409f9f62767ad934bddaaedbc320dc",
+        "delay_ps": 250,
+        "shift_mode": "both",
+        "engine": "Spectre APS",
+        "kind": "stress",
+        "vectors": null,
+        "widths_um": {
+          "N": [
+            0.6,
+            0.6,
+            0.6,
+            1.0,
+            2.0,
+            4.0,
+            8.0
+          ],
+          "P": [
+            1.5,
+            1.5,
+            1.5,
+            2.0,
+            4.0,
+            8.0,
+            16.0
+          ]
+        },
+        "stimulus_V": [
+          1.79296875,
+          1.79296875,
+          1.79296875,
+          -1.79296875,
+          -1.79296875,
+          1.79296875
+        ],
+        "counts": [
+          0,
+          0,
+          4
+        ],
+        "exit_code": 0,
+        "bsim4": 1223,
+        "elapsed_s": 111.94
+      },
+      "points": 71670,
+      "capture_ok": true,
+      "min_slack_ps": {
+        "value": 3484.171917745669,
+        "frame": 1,
+        "bit": 7
+      },
+      "min_D7_slack_ps": {
+        "value": 3484.171917745669,
+        "frame": 1,
+        "bit": 7
+      },
+      "phase_errors": 0,
+      "bad_words": 0,
+      "held_code_diffs": 0,
+      "faults": 0,
+      "frame_issues": 0,
+      "polarity_diffs": 0,
+      "polarity_diffs_at_eval": 0,
+      "power_uW": {
+        "VD:p": 158.9372148542808,
+        "VR:p": 124.74247862303174,
+        "VA:p": 708.4502502488396
+      },
+      "total_uW": 992.1299437261521,
+      "q1_max_V": 3.32932796688,
+      "min_pre_smp_ps": 2001.81030095,
+      "min_smp_pre_ps": 2040.22522639,
+      "max_d7_dynamic1_ps": {
+        "n": 4,
+        "miss": 0,
+        "worst": 2291.6038988425585
+      },
+      "max_d7_bp7_ps": {
+        "n": 4,
+        "miss": 0,
+        "worst": 2001.9717802322014
+      },
+      "vg_minus_vtop": {
+        "frames_gt_0p9_V": [
+          1,
+          3
+        ],
+        "max_V": 1.4236603623419999,
+        "max_D7_motion_flagged_mV": 5.40882782425,
+        "max_D7_motion_others_mV": 6.00613952468
+      },
+      "full7_count": 4,
+      "bp_at_smp_min_V_20ps": 1.7967569705511843,
+      "endpoint_codes": [
+        255,
+        0,
+        0,
+        255
+      ],
+      "max_above_ps": 9428.38067055,
+      "max_above198_ps": 5294.00307313,
+      "max_end_mV": 7.7534406107,
+      "max_each_end_mV": 7.99514383725,
+      "max_end_pre_mV": 1.99159384445,
+      "max_held_err_mV": 1.87120397397,
+      "reset_all_ps": {
+        "miss": 0,
+        "worst": 9302.50104866
+      },
+      "track_1mV_ps": {
+        "miss": 2,
+        "worst": 9190.29378657
+      },
+      "track_each_1mV_ps": {
+        "miss": 2,
+        "worst": 10066.1021098
+      },
+      "reset_max_V": {
+        "GS": 1.84295751519,
+        "GD": 1.84283848486,
+        "DS": 2.57149699319,
+        "GB": 3.56626214785,
+        "DB": 3.51113610631,
+        "SB": 3.56626214785
+      }
+    },
+    {
+      "case": "ss",
+      "kind": "stress",
+      "driver": "M20",
+      "delay_ps": 0,
+      "run": {
+        "mode": "mixed",
+        "test": "fft",
+        "driver_tag": "M20",
+        "condition": "ss",
+        "corner": "ss",
+        "mom": "ss",
+        "mim": "tt",
+        "temperature_C": 85,
+        "fs_Hz": 10000000.0,
+        "f_clk_Hz": 100000000.0,
+        "n": 4,
+        "m": 0,
+        "tone_n": 64,
+        "fin_Hz": 0,
+        "warm": 2,
+        "maxstep_ps": 10,
+        "reltol": 0.0001,
+        "b_sha256": "7c85fdc637ab1fa5260730fa2b387b9b77dfd10e9916f7dd3c6d4b0a6b5ab01b",
+        "c_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+        "a_sha256": "e21b794b5c365d64890d0a490d4c6908ece136280e175a8d7cb34f1ccadfcb6a",
+        "driver_sha256": "5e1ff6b4b0aef521c009667b0eca0a9dacd78c616072475e2e98272d9b893e94",
+        "variant_sha256": "5e1ff6b4b0aef521c009667b0eca0a9dacd78c616072475e2e98272d9b893e94",
+        "delay_ps": 0,
+        "shift_mode": "direct",
+        "engine": "Spectre APS",
+        "kind": "stress",
+        "vectors": null,
+        "widths_um": {
+          "N": [
+            0.6,
+            0.6,
+            0.6,
+            0.75,
+            1.5,
+            3.0,
+            6.0
+          ],
+          "P": [
+            1.5,
+            1.5,
+            1.5,
+            2.5,
+            5.0,
+            10.0,
+            20.0
+          ]
+        },
+        "stimulus_V": [
+          1.79296875,
+          1.79296875,
+          1.79296875,
+          -1.79296875,
+          -1.79296875,
+          1.79296875
+        ],
+        "counts": [
+          0,
+          0,
+          4
+        ],
+        "exit_code": 0,
+        "bsim4": 1219,
+        "elapsed_s": 135.84
+      },
+      "points": 69668,
+      "capture_ok": true,
+      "min_slack_ps": {
+        "value": 3736.1513586087967,
+        "frame": 1,
+        "bit": 7
+      },
+      "min_D7_slack_ps": {
+        "value": 3736.1513586087967,
+        "frame": 1,
+        "bit": 7
+      },
+      "phase_errors": 0,
+      "bad_words": 0,
+      "held_code_diffs": 0,
+      "faults": 0,
+      "frame_issues": 0,
+      "polarity_diffs": 0,
+      "polarity_diffs_at_eval": 0,
+      "power_uW": {
+        "VD:p": 159.1377028076774,
+        "VR:p": 124.95552439793614,
+        "VA:p": 707.9899511603561
+      },
+      "total_uW": 992.0831783659696,
+      "q1_max_V": 3.3574872453,
+      "min_pre_smp_ps": 2001.84270377,
+      "min_smp_pre_ps": 2040.22681403,
+      "max_d7_dynamic1_ps": {
+        "n": 4,
+        "miss": 0,
+        "worst": 2241.223314572036
+      },
+      "max_d7_bp7_ps": {
+        "n": 4,
+        "miss": 0,
+        "worst": 2202.8587723192136
+      },
+      "vg_minus_vtop": {
+        "frames_gt_0p9_V": [
+          1,
+          3
+        ],
+        "max_V": 1.42380997094026,
+        "max_D7_motion_flagged_mV": 5.4400452031,
+        "max_D7_motion_others_mV": 6.00931887851
+      },
+      "full7_count": 4,
+      "bp_at_smp_min_V_20ps": 1.7979107664924177,
+      "endpoint_codes": [
+        255,
+        0,
+        0,
+        255
+      ],
+      "max_above_ps": 9430.50042199,
+      "max_above198_ps": 5309.69119417,
+      "max_end_mV": 6.52335389628,
+      "max_each_end_mV": 6.74734472842,
+      "max_end_pre_mV": 1.54162195752,
+      "max_held_err_mV": 1.88840342511,
+      "reset_all_ps": {
+        "miss": 0,
+        "worst": 8850.91320453
+      },
+      "track_1mV_ps": {
+        "miss": 2,
+        "worst": 8826.57498366
+      },
+      "track_each_1mV_ps": {
+        "miss": 2,
+        "worst": 10065.2540571
+      },
+      "reset_max_V": {
+        "GS": 1.84301147156,
+        "GD": 1.84289570473,
+        "DS": 2.57146094928,
+        "GB": 3.56626293001,
+        "DB": 3.51201035289,
+        "SB": 3.56626293001
+      }
+    },
+    {
+      "case": "ss",
+      "kind": "stress",
+      "driver": "M20",
+      "delay_ps": 250,
+      "run": {
+        "mode": "mixed",
+        "test": "fft",
+        "driver_tag": "M20",
+        "condition": "ss",
+        "corner": "ss",
+        "mom": "ss",
+        "mim": "tt",
+        "temperature_C": 85,
+        "fs_Hz": 10000000.0,
+        "f_clk_Hz": 100000000.0,
+        "n": 4,
+        "m": 0,
+        "tone_n": 64,
+        "fin_Hz": 0,
+        "warm": 2,
+        "maxstep_ps": 10,
+        "reltol": 0.0001,
+        "b_sha256": "7c85fdc637ab1fa5260730fa2b387b9b77dfd10e9916f7dd3c6d4b0a6b5ab01b",
+        "c_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+        "a_sha256": "e21b794b5c365d64890d0a490d4c6908ece136280e175a8d7cb34f1ccadfcb6a",
+        "driver_sha256": "5e1ff6b4b0aef521c009667b0eca0a9dacd78c616072475e2e98272d9b893e94",
+        "variant_sha256": "e48d1be76e0167b208555c8ae4f6335d982eeffbd4485278bf42770a9e3083f7",
+        "delay_ps": 250,
+        "shift_mode": "both",
+        "engine": "Spectre APS",
+        "kind": "stress",
+        "vectors": null,
+        "widths_um": {
+          "N": [
+            0.6,
+            0.6,
+            0.6,
+            0.75,
+            1.5,
+            3.0,
+            6.0
+          ],
+          "P": [
+            1.5,
+            1.5,
+            1.5,
+            2.5,
+            5.0,
+            10.0,
+            20.0
+          ]
+        },
+        "stimulus_V": [
+          1.79296875,
+          1.79296875,
+          1.79296875,
+          -1.79296875,
+          -1.79296875,
+          1.79296875
+        ],
+        "counts": [
+          0,
+          0,
+          4
+        ],
+        "exit_code": 0,
+        "bsim4": 1223,
+        "elapsed_s": 115.55
+      },
+      "points": 71674,
+      "capture_ok": true,
+      "min_slack_ps": {
+        "value": 3484.210068557295,
+        "frame": 1,
+        "bit": 7
+      },
+      "min_D7_slack_ps": {
+        "value": 3484.210068557295,
+        "frame": 1,
+        "bit": 7
+      },
+      "phase_errors": 0,
+      "bad_words": 0,
+      "held_code_diffs": 0,
+      "faults": 0,
+      "frame_issues": 0,
+      "polarity_diffs": 0,
+      "polarity_diffs_at_eval": 0,
+      "power_uW": {
+        "VD:p": 159.14869427845719,
+        "VR:p": 124.93547889005148,
+        "VA:p": 708.0338332833828
+      },
+      "total_uW": 992.1180064518915,
+      "q1_max_V": 3.35747890127,
+      "min_pre_smp_ps": 2001.8103,
+      "min_smp_pre_ps": 2040.22106578,
+      "max_d7_dynamic1_ps": {
+        "n": 4,
+        "miss": 0,
+        "worst": 2445.271016600153
+      },
+      "max_d7_bp7_ps": {
+        "n": 4,
+        "miss": 0,
+        "worst": 2202.8785517506194
+      },
+      "vg_minus_vtop": {
+        "frames_gt_0p9_V": [
+          1,
+          3
+        ],
+        "max_V": 1.4237886309902699,
+        "max_D7_motion_flagged_mV": 5.42277272438,
+        "max_D7_motion_others_mV": 6.00830307127
+      },
+      "full7_count": 4,
+      "bp_at_smp_min_V_20ps": 1.7979116502084755,
+      "endpoint_codes": [
+        255,
+        0,
+        0,
+        255
+      ],
+      "max_above_ps": 9430.29164767,
+      "max_above198_ps": 5309.72638313,
+      "max_end_mV": 6.52224287962,
+      "max_each_end_mV": 6.74787200408,
+      "max_end_pre_mV": 1.54137258543,
+      "max_held_err_mV": 1.88774452813,
+      "reset_all_ps": {
+        "miss": 0,
+        "worst": 8850.61570728
+      },
+      "track_1mV_ps": {
+        "miss": 2,
+        "worst": 8827.58267878
+      },
+      "track_each_1mV_ps": {
+        "miss": 2,
+        "worst": 10065.2167479
+      },
+      "reset_max_V": {
+        "GS": 1.84297018693,
+        "GD": 1.84285723884,
+        "DS": 2.57149445929,
+        "GB": 3.56626220397,
+        "DB": 3.51200282943,
+        "SB": 3.56626220397
+      }
+    },
+    {
+      "case": "sshi",
+      "kind": "stress",
+      "driver": "stock",
+      "delay_ps": 0,
+      "run": {
+        "mode": "mixed",
+        "test": "fft",
+        "driver_tag": "stock",
+        "condition": "sshi",
+        "corner": "ss",
+        "mom": "ss",
+        "mim": "ss",
+        "temperature_C": 85,
+        "fs_Hz": 10000000.0,
+        "f_clk_Hz": 100000000.0,
+        "n": 4,
+        "m": 0,
+        "tone_n": 64,
+        "fin_Hz": 0,
+        "warm": 2,
+        "maxstep_ps": 10,
+        "reltol": 0.0001,
+        "b_sha256": "7c85fdc637ab1fa5260730fa2b387b9b77dfd10e9916f7dd3c6d4b0a6b5ab01b",
+        "c_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+        "a_sha256": "e21b794b5c365d64890d0a490d4c6908ece136280e175a8d7cb34f1ccadfcb6a",
+        "driver_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+        "variant_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+        "delay_ps": 0,
+        "shift_mode": "direct",
+        "engine": "Spectre APS",
+        "kind": "stress",
+        "vectors": null,
+        "widths_um": {
+          "N": [
+            0.6,
+            0.6,
+            0.6,
+            1.0,
+            2.0,
+            4.0,
+            8.0
+          ],
+          "P": [
+            1.5,
+            1.5,
+            1.5,
+            2.0,
+            4.0,
+            8.0,
+            16.0
+          ]
+        },
+        "stimulus_V": [
+          1.79296875,
+          1.79296875,
+          1.79296875,
+          -1.79296875,
+          -1.79296875,
+          1.79296875
+        ],
+        "counts": [
+          0,
+          0,
+          4
+        ],
+        "exit_code": 0,
+        "bsim4": 1219,
+        "elapsed_s": 166.93
+      },
+      "points": 69648,
+      "capture_ok": true,
+      "min_slack_ps": {
+        "value": 3736.2181821197155,
+        "frame": 1,
+        "bit": 7
+      },
+      "min_D7_slack_ps": {
+        "value": 3736.2181821197155,
+        "frame": 1,
+        "bit": 7
+      },
+      "phase_errors": 0,
+      "bad_words": 0,
+      "held_code_diffs": 0,
+      "faults": 0,
+      "frame_issues": 0,
+      "polarity_diffs": 0,
+      "polarity_diffs_at_eval": 0,
+      "power_uW": {
+        "VD:p": 158.92818244830468,
+        "VR:p": 142.7369610529334,
+        "VA:p": 710.0321019809898
+      },
+      "total_uW": 1011.6972454822278,
+      "q1_max_V": 3.33713451612,
+      "min_pre_smp_ps": 2001.86639816,
+      "min_smp_pre_ps": 2040.23505272,
+      "max_d7_dynamic1_ps": {
+        "n": 4,
+        "miss": 0,
+        "worst": 2560.120490635077
+      },
+      "max_d7_bp7_ps": {
+        "n": 4,
+        "miss": 0,
+        "worst": 2233.025946304849
+      },
+      "vg_minus_vtop": {
+        "frames_gt_0p9_V": [
+          1,
+          3
+        ],
+        "max_V": 1.44013643281206,
+        "max_D7_motion_flagged_mV": 4.69279308051,
+        "max_D7_motion_others_mV": 5.23793057526
+      },
+      "full7_count": 4,
+      "bp_at_smp_min_V_20ps": 1.7920474951517045,
+      "endpoint_codes": [
+        255,
+        0,
+        0,
+        255
+      ],
+      "max_above_ps": 9427.89582259,
+      "max_above198_ps": 5967.2509566,
+      "max_end_mV": 18.6262169013,
+      "max_each_end_mV": 18.8626473747,
+      "max_end_pre_mV": 5.66501693435,
+      "max_held_err_mV": 5.3466187852,
+      "reset_all_ps": {
+        "miss": 2,
+        "worst": 7718.78217366
+      },
+      "track_1mV_ps": {
+        "miss": 4,
+        "worst": null
+      },
+      "track_each_1mV_ps": {
+        "miss": 4,
+        "worst": null
+      },
+      "reset_max_V": {
+        "GS": 1.84301324944,
+        "GD": 1.84289509319,
+        "DS": 2.58346583864,
+        "GB": 3.57050811539,
+        "DB": 3.52354979668,
+        "SB": 3.57050811539
+      }
+    },
+    {
+      "case": "sshi",
+      "kind": "stress",
+      "driver": "stock",
+      "delay_ps": 250,
+      "run": {
+        "mode": "mixed",
+        "test": "fft",
+        "driver_tag": "stock",
+        "condition": "sshi",
+        "corner": "ss",
+        "mom": "ss",
+        "mim": "ss",
+        "temperature_C": 85,
+        "fs_Hz": 10000000.0,
+        "f_clk_Hz": 100000000.0,
+        "n": 4,
+        "m": 0,
+        "tone_n": 64,
+        "fin_Hz": 0,
+        "warm": 2,
+        "maxstep_ps": 10,
+        "reltol": 0.0001,
+        "b_sha256": "7c85fdc637ab1fa5260730fa2b387b9b77dfd10e9916f7dd3c6d4b0a6b5ab01b",
+        "c_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+        "a_sha256": "e21b794b5c365d64890d0a490d4c6908ece136280e175a8d7cb34f1ccadfcb6a",
+        "driver_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+        "variant_sha256": "fc85cfb7494ddc9dfe487fa727ccee6b85409f9f62767ad934bddaaedbc320dc",
+        "delay_ps": 250,
+        "shift_mode": "both",
+        "engine": "Spectre APS",
+        "kind": "stress",
+        "vectors": null,
+        "widths_um": {
+          "N": [
+            0.6,
+            0.6,
+            0.6,
+            1.0,
+            2.0,
+            4.0,
+            8.0
+          ],
+          "P": [
+            1.5,
+            1.5,
+            1.5,
+            2.0,
+            4.0,
+            8.0,
+            16.0
+          ]
+        },
+        "stimulus_V": [
+          1.79296875,
+          1.79296875,
+          1.79296875,
+          -1.79296875,
+          -1.79296875,
+          1.79296875
+        ],
+        "counts": [
+          0,
+          0,
+          4
+        ],
+        "exit_code": 0,
+        "bsim4": 1223,
+        "elapsed_s": 175.06
+      },
+      "points": 71684,
+      "capture_ok": true,
+      "min_slack_ps": {
+        "value": 3484.2889264118276,
+        "frame": 1,
+        "bit": 7
+      },
+      "min_D7_slack_ps": {
+        "value": 3484.2889264118276,
+        "frame": 1,
+        "bit": 7
+      },
+      "phase_errors": 0,
+      "bad_words": 0,
+      "held_code_diffs": 0,
+      "faults": 0,
+      "frame_issues": 0,
+      "polarity_diffs": 0,
+      "polarity_diffs_at_eval": 0,
+      "power_uW": {
+        "VD:p": 158.93355754035133,
+        "VR:p": 142.72679412111395,
+        "VA:p": 710.2722003503585
+      },
+      "total_uW": 1011.9325520118238,
+      "q1_max_V": 3.33713920469,
+      "min_pre_smp_ps": 2001.83248107,
+      "min_smp_pre_ps": 2040.22643341,
+      "max_d7_dynamic1_ps": {
+        "n": 4,
+        "miss": 0,
+        "worst": 2564.087186227174
+      },
+      "max_d7_bp7_ps": {
+        "n": 4,
+        "miss": 0,
+        "worst": 2235.262014850545
+      },
+      "vg_minus_vtop": {
+        "frames_gt_0p9_V": [
+          1,
+          3
+        ],
+        "max_V": 1.44015128898116,
+        "max_D7_motion_flagged_mV": 4.66882990288,
+        "max_D7_motion_others_mV": 5.2389498464
+      },
+      "full7_count": 4,
+      "bp_at_smp_min_V_20ps": 1.7920458941973851,
+      "endpoint_codes": [
+        255,
+        0,
+        0,
+        255
+      ],
+      "max_above_ps": 9428.0776948,
+      "max_above198_ps": 5967.30127315,
+      "max_end_mV": 18.6235389668,
+      "max_each_end_mV": 18.861961076,
+      "max_end_pre_mV": 5.66479869502,
+      "max_held_err_mV": 5.34633922667,
+      "reset_all_ps": {
+        "miss": 2,
+        "worst": 7718.27838896
+      },
+      "track_1mV_ps": {
+        "miss": 4,
+        "worst": null
+      },
+      "track_each_1mV_ps": {
+        "miss": 4,
+        "worst": null
+      },
+      "reset_max_V": {
+        "GS": 1.84296949153,
+        "GD": 1.84285765283,
+        "DS": 2.58345087645,
+        "GB": 3.57050805462,
+        "DB": 3.52355545427,
+        "SB": 3.57050805462
+      }
+    },
+    {
+      "case": "sshi",
+      "kind": "stress",
+      "driver": "M20",
+      "delay_ps": 0,
+      "run": {
+        "mode": "mixed",
+        "test": "fft",
+        "driver_tag": "M20",
+        "condition": "sshi",
+        "corner": "ss",
+        "mom": "ss",
+        "mim": "ss",
+        "temperature_C": 85,
+        "fs_Hz": 10000000.0,
+        "f_clk_Hz": 100000000.0,
+        "n": 4,
+        "m": 0,
+        "tone_n": 64,
+        "fin_Hz": 0,
+        "warm": 2,
+        "maxstep_ps": 10,
+        "reltol": 0.0001,
+        "b_sha256": "7c85fdc637ab1fa5260730fa2b387b9b77dfd10e9916f7dd3c6d4b0a6b5ab01b",
+        "c_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+        "a_sha256": "e21b794b5c365d64890d0a490d4c6908ece136280e175a8d7cb34f1ccadfcb6a",
+        "driver_sha256": "5e1ff6b4b0aef521c009667b0eca0a9dacd78c616072475e2e98272d9b893e94",
+        "variant_sha256": "5e1ff6b4b0aef521c009667b0eca0a9dacd78c616072475e2e98272d9b893e94",
+        "delay_ps": 0,
+        "shift_mode": "direct",
+        "engine": "Spectre APS",
+        "kind": "stress",
+        "vectors": null,
+        "widths_um": {
+          "N": [
+            0.6,
+            0.6,
+            0.6,
+            0.75,
+            1.5,
+            3.0,
+            6.0
+          ],
+          "P": [
+            1.5,
+            1.5,
+            1.5,
+            2.5,
+            5.0,
+            10.0,
+            20.0
+          ]
+        },
+        "stimulus_V": [
+          1.79296875,
+          1.79296875,
+          1.79296875,
+          -1.79296875,
+          -1.79296875,
+          1.79296875
+        ],
+        "counts": [
+          0,
+          0,
+          4
+        ],
+        "exit_code": 0,
+        "bsim4": 1219,
+        "elapsed_s": 159.56
+      },
+      "points": 69653,
+      "capture_ok": true,
+      "min_slack_ps": {
+        "value": 3736.2529902369715,
+        "frame": 1,
+        "bit": 7
+      },
+      "min_D7_slack_ps": {
+        "value": 3736.2529902369715,
+        "frame": 1,
+        "bit": 7
+      },
+      "phase_errors": 0,
+      "bad_words": 0,
+      "held_code_diffs": 0,
+      "faults": 0,
+      "frame_issues": 0,
+      "polarity_diffs": 0,
+      "polarity_diffs_at_eval": 0,
+      "power_uW": {
+        "VD:p": 159.13978233862002,
+        "VR:p": 142.96976716217924,
+        "VA:p": 709.8560392697597
+      },
+      "total_uW": 1011.965588770559,
+      "q1_max_V": 3.36555495307,
+      "min_pre_smp_ps": 2001.86540662,
+      "min_smp_pre_ps": 2040.23018402,
+      "max_d7_dynamic1_ps": {
+        "n": 4,
+        "miss": 0,
+        "worst": 2314.7496569983937
+      },
+      "max_d7_bp7_ps": {
+        "n": 4,
+        "miss": 0,
+        "worst": 2459.650780440883
+      },
+      "vg_minus_vtop": {
+        "frames_gt_0p9_V": [
+          1,
+          3
+        ],
+        "max_V": 1.44025408938075,
+        "max_D7_motion_flagged_mV": 4.69632165001,
+        "max_D7_motion_others_mV": 5.23955682449
+      },
+      "full7_count": 4,
+      "bp_at_smp_min_V_20ps": 1.794528324542736,
+      "endpoint_codes": [
+        255,
+        0,
+        0,
+        255
+      ],
+      "max_above_ps": 9429.82267526,
+      "max_above198_ps": 5983.82787997,
+      "max_end_mV": 16.4897099101,
+      "max_each_end_mV": 16.7108570299,
+      "max_end_pre_mV": 4.66772472814,
+      "max_held_err_mV": 3.95695782829,
+      "reset_all_ps": {
+        "miss": 0,
+        "worst": 10071.5303719
+      },
+      "track_1mV_ps": {
+        "miss": 2,
+        "worst": 10069.058452
+      },
+      "track_each_1mV_ps": {
+        "miss": 2,
+        "worst": 10065.3121063
+      },
+      "reset_max_V": {
+        "GS": 1.84301575255,
+        "GD": 1.84289834665,
+        "DS": 2.58342264508,
+        "GB": 3.57050813521,
+        "DB": 3.5244299243,
+        "SB": 3.57050813521
+      }
+    },
+    {
+      "case": "sshi",
+      "kind": "stress",
+      "driver": "M20",
+      "delay_ps": 250,
+      "run": {
+        "mode": "mixed",
+        "test": "fft",
+        "driver_tag": "M20",
+        "condition": "sshi",
+        "corner": "ss",
+        "mom": "ss",
+        "mim": "ss",
+        "temperature_C": 85,
+        "fs_Hz": 10000000.0,
+        "f_clk_Hz": 100000000.0,
+        "n": 4,
+        "m": 0,
+        "tone_n": 64,
+        "fin_Hz": 0,
+        "warm": 2,
+        "maxstep_ps": 10,
+        "reltol": 0.0001,
+        "b_sha256": "7c85fdc637ab1fa5260730fa2b387b9b77dfd10e9916f7dd3c6d4b0a6b5ab01b",
+        "c_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+        "a_sha256": "e21b794b5c365d64890d0a490d4c6908ece136280e175a8d7cb34f1ccadfcb6a",
+        "driver_sha256": "5e1ff6b4b0aef521c009667b0eca0a9dacd78c616072475e2e98272d9b893e94",
+        "variant_sha256": "e48d1be76e0167b208555c8ae4f6335d982eeffbd4485278bf42770a9e3083f7",
+        "delay_ps": 250,
+        "shift_mode": "both",
+        "engine": "Spectre APS",
+        "kind": "stress",
+        "vectors": null,
+        "widths_um": {
+          "N": [
+            0.6,
+            0.6,
+            0.6,
+            0.75,
+            1.5,
+            3.0,
+            6.0
+          ],
+          "P": [
+            1.5,
+            1.5,
+            1.5,
+            2.5,
+            5.0,
+            10.0,
+            20.0
+          ]
+        },
+        "stimulus_V": [
+          1.79296875,
+          1.79296875,
+          1.79296875,
+          -1.79296875,
+          -1.79296875,
+          1.79296875
+        ],
+        "counts": [
+          0,
+          0,
+          4
+        ],
+        "exit_code": 0,
+        "bsim4": 1223,
+        "elapsed_s": 173.43
+      },
+      "points": 71657,
+      "capture_ok": true,
+      "min_slack_ps": {
+        "value": 3484.3273119394435,
+        "frame": 1,
+        "bit": 7
+      },
+      "min_D7_slack_ps": {
+        "value": 3484.3273119394435,
+        "frame": 1,
+        "bit": 7
+      },
+      "phase_errors": 0,
+      "bad_words": 0,
+      "held_code_diffs": 0,
+      "faults": 0,
+      "frame_issues": 0,
+      "polarity_diffs": 0,
+      "polarity_diffs_at_eval": 0,
+      "power_uW": {
+        "VD:p": 159.1461093848751,
+        "VR:p": 142.9506111937175,
+        "VA:p": 709.8894480845353
+      },
+      "total_uW": 1011.9861686631278,
+      "q1_max_V": 3.36557457318,
+      "min_pre_smp_ps": 2001.83247227,
+      "min_smp_pre_ps": 2040.21964219,
+      "max_d7_dynamic1_ps": {
+        "n": 4,
+        "miss": 0,
+        "worst": 2486.503499413592
+      },
+      "max_d7_bp7_ps": {
+        "n": 4,
+        "miss": 0,
+        "worst": 2459.4037269806627
+      },
+      "vg_minus_vtop": {
+        "frames_gt_0p9_V": [
+          1,
+          3
+        ],
+        "max_V": 1.4401645428088101,
+        "max_D7_motion_flagged_mV": 4.67307642736,
+        "max_D7_motion_others_mV": 5.23936064938
+      },
+      "full7_count": 4,
+      "bp_at_smp_min_V_20ps": 1.7945286043915634,
+      "endpoint_codes": [
+        255,
+        0,
+        0,
+        255
+      ],
+      "max_above_ps": 9429.5652574,
+      "max_above198_ps": 5983.79555151,
+      "max_end_mV": 16.487897825,
+      "max_each_end_mV": 16.710987737,
+      "max_end_pre_mV": 4.66770864896,
+      "max_held_err_mV": 3.95790472027,
+      "reset_all_ps": {
+        "miss": 0,
+        "worst": 10071.4963488
+      },
+      "track_1mV_ps": {
+        "miss": 2,
+        "worst": 10068.7424441
+      },
+      "track_each_1mV_ps": {
+        "miss": 3,
+        "worst": 10064.6907466
+      },
+      "reset_max_V": {
+        "GS": 1.84295916638,
+        "GD": 1.84284884969,
+        "DS": 2.58346325891,
+        "GB": 3.57050844941,
+        "DB": 3.52441956567,
+        "SB": 3.57050844941
+      }
+    }
+  ],
+  "eval_shift": [
+    {
+      "case": "tt",
+      "kind": "fft",
+      "driver": "stock",
+      "rise_ps": {
+        "min": 249.88503345490003,
+        "median": 250.00923198584996,
+        "max": 250.1738845215,
+        "worst_abs_error": 0.173884521500014
+      },
+      "fall_ps": {
+        "min": 249.91543968970018,
+        "median": 250.13182633845008,
+        "max": 250.30602342869952,
+        "worst_abs_error": 0.30602342869951826
+      }
+    },
+    {
+      "case": "tt",
+      "kind": "fft",
+      "driver": "M20",
+      "rise_ps": {
+        "min": 249.8707866522,
+        "median": 250.00422184565,
+        "max": 250.14449902540002,
+        "worst_abs_error": 0.14449902540002313
+      },
+      "fall_ps": {
+        "min": 249.9173357103,
+        "median": 250.12939645479992,
+        "max": 250.30896057000064,
+        "worst_abs_error": 0.3089605700006359
+      }
+    },
+    {
+      "case": "ss",
+      "kind": "fft",
+      "driver": "stock",
+      "rise_ps": {
+        "min": 250.15060194530002,
+        "median": 250.25090418535,
+        "max": 250.4539315016,
+        "worst_abs_error": 0.4539315016000103
+      },
+      "fall_ps": {
+        "min": 249.98050672820045,
+        "median": 250.14912181050022,
+        "max": 250.2921681073003,
+        "worst_abs_error": 0.29216810730031284
+      }
+    },
+    {
+      "case": "ss",
+      "kind": "fft",
+      "driver": "M20",
+      "rise_ps": {
+        "min": 250.14882041010003,
+        "median": 250.25288729835,
+        "max": 250.452990628,
+        "worst_abs_error": 0.4529906280000091
+      },
+      "fall_ps": {
+        "min": 249.98155089769898,
+        "median": 250.14950132160084,
+        "max": 250.2939833361006,
+        "worst_abs_error": 0.29398333610060945
+      }
+    },
+    {
+      "case": "ss",
+      "kind": "stress",
+      "driver": "stock",
+      "rise_ps": {
+        "min": 250.0202173174,
+        "median": 250.03032062299997,
+        "max": 250.08343204930003,
+        "worst_abs_error": 0.08343204930002912
+      },
+      "fall_ps": {
+        "min": 249.9782421211994,
+        "median": 250.01743821369973,
+        "max": 250.02490175210005,
+        "worst_abs_error": 0.024901752100049634
+      }
+    },
+    {
+      "case": "ss",
+      "kind": "stress",
+      "driver": "M20",
+      "rise_ps": {
+        "min": 250.0098981356,
+        "median": 250.02906792545002,
+        "max": 250.07778000870002,
+        "worst_abs_error": 0.07778000870001733
+      },
+      "fall_ps": {
+        "min": 249.97819627050012,
+        "median": 250.01813766319947,
+        "max": 250.02584688229945,
+        "worst_abs_error": 0.025846882299447316
+      }
+    },
+    {
+      "case": "sshi",
+      "kind": "stress",
+      "driver": "stock",
+      "rise_ps": {
+        "min": 250.0156048262,
+        "median": 250.03114099389995,
+        "max": 250.081776601,
+        "worst_abs_error": 0.08177660100000139
+      },
+      "fall_ps": {
+        "min": 249.97772363449894,
+        "median": 250.01892750370007,
+        "max": 250.02692570779982,
+        "worst_abs_error": 0.026925707799819065
+      }
+    },
+    {
+      "case": "sshi",
+      "kind": "stress",
+      "driver": "M20",
+      "rise_ps": {
+        "min": 250.01367522709998,
+        "median": 250.03137059944999,
+        "max": 250.07745697129997,
+        "worst_abs_error": 0.07745697129996643
+      },
+      "fall_ps": {
+        "min": 249.9690718662996,
+        "median": 250.01760980889958,
+        "max": 250.03417331159926,
+        "worst_abs_error": 0.03417331159926107
+      }
+    }
+  ],
+  "coverage": {
+    "runs": 16,
+    "errors": 0,
+    "warnings": 0,
+    "beats": 4352,
+    "frames": 544,
+    "word_errors": 0,
+    "phase_errors": 0
+  },
+  "precision_check": {
+    "run": {
+      "mode": "mixed",
+      "test": "fft",
+      "driver_tag": "stock",
+      "condition": "ss",
+      "corner": "ss",
+      "mom": "ss",
+      "mim": "tt",
+      "temperature_C": 85,
+      "fs_Hz": 10000000.0,
+      "f_clk_Hz": 100000000.0,
+      "n": 7,
+      "m": 29,
+      "tone_n": 64,
+      "fin_Hz": 4531250.0,
+      "warm": 2,
+      "maxstep_ps": 10,
+      "reltol": 0.0001,
+      "b_sha256": "7c85fdc637ab1fa5260730fa2b387b9b77dfd10e9916f7dd3c6d4b0a6b5ab01b",
+      "c_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+      "a_sha256": "e21b794b5c365d64890d0a490d4c6908ece136280e175a8d7cb34f1ccadfcb6a",
+      "driver_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+      "variant_sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51",
+      "delay_ps": 0,
+      "shift_mode": "direct",
+      "engine": "Spectre APS",
+      "kind": "probe",
+      "vectors": null,
+      "widths_um": {
+        "N": [
+          0.6,
+          0.6,
+          0.6,
+          1.0,
+          2.0,
+          4.0,
+          8.0
+        ],
+        "P": [
+          1.5,
+          1.5,
+          1.5,
+          2.0,
+          4.0,
+          8.0,
+          16.0
+        ]
+      },
+      "stimulus_V": null,
+      "counts": [
+        0,
+        0,
+        5
+      ],
+      "exit_code": 0,
+      "bsim4": 1219,
+      "elapsed_s": 262.4
+    },
+    "timing_ok": true,
+    "points": 105111,
+    "sr_differences": 0,
+    "word_differences": 0,
+    "max_D7_pre_delta_mV": 0.1863233599999603,
+    "max_gate_cross_delta_ps": 72.71389430000141
+  },
+  "method": {
+    "stimulus": "1.8 V supplies, 99% FS differential, VCM 0.9 V, 29/64 bin for FFT",
+    "phase": "0 ps uses original NOR; +250 ps shifts both inputs of an equal NOR. Unloaded shadow on a separate rail maintains SMP gate fanout.",
+    "power": "AVDD + DVDD + VREF only; excludes PRE/CLK, ideal delay, inputs and shadow supply",
+    "stress": "SS MOS and MOM at 85 C, ss = tt_mim, sshi = ss_mim, original MIM geometry",
+    "sign": "SR at clock rise vs top-plate sign 300 ps before clock fall. Not a digital error count.",
+    "hold": "D7 pre at 19.7 ns. Some bootstrap gates are still high. Not a guaranteed open switch.",
+    "analog": "fit removes offset, gain and phase for residual only; all FFT calculations use measured values",
+    "harmonics": "dBc; null for zero amplitude. Offline ideal quantizer and fine rerun excluded from main results."
+  }
+}
