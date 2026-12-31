@@ -1,35 +1,23 @@
-# 8-bit 10 MS/s SAR ADC 三人分工方案与子模块指标确定细则
+# 8 位 10 MS/s SAR ADC 团队接口与交付
 
-> **适用项目**：TSMC 180nm CMOS，8-bit 10 MS/s 全差分单调开关 SAR ADC（保底 5 MS/s，全定制前仿 + 版图 + PEX 后仿）  
-> **参考蓝图**：[SAR_ADC_Design_Report.md](SAR_ADC_Design_Report.md) · [sar_adc_8b_template.scs](../netlist/sar_adc_8b_template.scs)  
-> **设计方法学**：Top-Down（行为级反推指标 $\rightarrow$ Verilog-A 逐级混合替换 $\rightarrow$ 全晶体管前仿 $\rightarrow$ 局部优先 PEX $\rightarrow$ 全芯片后仿签核）
+**2027-01-01 更新**　本次以三方晶体管级前仿和课程报告为终点。提交前核对 [实验报告](SAR_ADC_Course_PreSim.pdf)、[网表版本](../netlist/top/baseline.json) 与 [复算说明](../netlist/top/README.md)。保留已有物理设计资料，全芯片版图、DRC/LVS、PEX 和后仿列为扩展工作。
 
----
+## 一、当前分工
 
-## 一、 三人角色分工、建议基础与工作量评估
+| 角色 | 交付内容 | 主要复核项 |
+|---|---|---|
+| A | R06P4W12 与双侧 128 单位 MIM | 采样误差、满码复位与开启端间电压 |
+| B | H2b 和 NAND SR、W2 OA、整机前仿收尾 | 确认最终绑定，复核[六帧](assets/role_c/ABC_TIMING_HANDOVER.md)、三工艺角频谱与静态线性度 |
+| C | 同步 SAR、两组原驱动、时序交接与课程报告 | 已复核归档，暂停重复仿真，按 B 的最终结果汇总报告 |
+| 全组 | 核对专业、学号、姓名与实验分工 | 将署名补在递交副本中，公开版留空 |
 
-本方案按**“模拟前端 / 模拟判决+顶层 / 数字控制”**切分为三个接口极少、可高度并行的角色（暂以角色 A / B / C 编号，由三位同学根据兴趣与基础自由认领）。为了防止单一模块工作量失衡，已将**顶层测试平台、顶层版图拼装、报告总装**三项公共任务均衡分摊到三位成员名下，确保总工作量基本保持 **1 : 1 : 1**。
+## 二、整机连接
 
-| 角色 | 方向属性 | 核心负责模块 | 公共统筹职责 | 建议背景/基础 | 工作量占比拆分 |
-| :--- | :---: | :--- | :--- | :--- | :--- |
-| **角色 A** | **偏模拟 + 版图细致型** | 1. 栅压自举采样开关（2 路）<br>2. 8-bit 差分单调 CDAC 电容阵列（$2 \times 128 C_u$） | 搭建 Cadence **Verilog-A 顶层闭环**与相干采样 Testbench（衔接 `eval_cadence_csv.py`） | 熟悉 RC 建立、信号线性度（FFT/SFDR），画阵列版图有耐心 | 原理图与前仿 30%<br>电容阵列版图 45%<br>顶层闭环搭建 25% |
-| **角色 B** | **偏模拟核心 + 系统集成型** | 1. Strong-ARM 动态比较器<br>2. 后端 NAND2 SR 锁存器 | 牵头 **顶层 Floorplan 规划、顶层版图拼装、模数隔离（Guard Ring）与全芯片 PEX 签核** | 对 MOS 管瞬态开关、失调/热噪声/回踢感兴趣，具备整体把控意识 | 比较器电路与深仿 35%<br>比较器对称版图 25%<br>顶层拼装与 PEX 40% |
-| **角色 C** | **偏数字逻辑 + 时序型** | 1. 4 个标准数字单元（`INV/NAND2/NOR2/DFF`）<br>2. 8-bit 同步 SAR 控制逻辑<br>3. CDAC 底极板分级反相器驱动链 | 负责 **四阶段性能对比数据汇总** 与 **最终课程报告 / 答辩 PPT 总装** | 熟悉数字电路（数电/触发器/建立保持时间），无需复杂模拟偏置基础 | 数字逻辑与时序前仿 40%<br>标准行版图排布 35%<br>数据整理与报告总装 25% |
-
-> **选岗小贴士**：
-> * 对模拟电路零基础但**数电/逻辑/写代码**比较顺手的同学 $\rightarrow$ 优先认领 **角色 C**；
-> * 想重点体验**模拟核心器件仿真 + 芯片顶层集成**的同学 $\rightarrow$ 优先认领 **角色 B**；
-> * 喜欢**信号频谱/线性度（通信背景友好）+ 规则阵列版图**的同学 $\rightarrow$ 优先认领 **角色 A**。
-
----
-
-## 二、 全队统一“接口宪法”（Day 1 强制冻结）
-
-为保证第 2 周“逐级混合替换”和第 3 周“顶层版图拼装”无缝对接，三位成员**必须严格遵守**以下端口命名、电源域与极性约定（与加固版网表 [sar_adc_8b_template.scs](../netlist/sar_adc_8b_template.scs) 100% 一致）：
+以 [顶层封装](../netlist/top/sar_adc_8b.scs) 的实例连接为准。外部端口顺序为 `vip vin pre clk rst d7 d6 d5 d4 d3 d2 d1 d0 avdd agnd dvdd dgnd vref vss_dac`。B 的实际端口顺序为 `agnd avdd eval outn outp vin vip`。早期 [架构模板](../netlist/sar_adc_8b_template.scs) 和理想模型保留作对照。
 
 ### 2.1 电源与地命名规范
 * 模拟域：`avdd`（$1.8\text{ V}$）、`agnd`（$0\text{ V}$），供电给自举开关、比较器；
-* 基准域：`vref`（$1.8\text{ V}$）、`vss_dac`（$0\text{ V}$），供电给 CDAC 底极板反相器驱动（顶层测试时与 `avdd/agnd` 短接，版图内独立星型走线）；
+* 基准域：`vref`（$1.8\text{ V}$）、`vss_dac`（$0\text{ V}$），供电给 CDAC 底极板反相器驱动与固定底板，测试台分别计量三支路功耗；
 * 数字域：`dvdd`（$1.8\text{ V}$）、`dgnd`（$0\text{ V}$），供电给 SAR 控制逻辑。
 
 ### 2.2 跨模块信号接口表
@@ -40,17 +28,19 @@
 | `vtop_p`, `vtop_n` | A $\rightarrow$ B | 模拟电压（敏感高阻节点） | CDAC 顶极板，接比较器差分正/负输入 |
 | `clk` | 外部 $\rightarrow$ C | $100\text{ MHz}$ 方波（$0/1.8\text{ V}$） | 主时钟（周期 $10\text{ ns}$，50% 占空比） |
 | `rst` | 外部 $\rightarrow$ C | 高电平有效（Active High） | 异步复位，仅在仿真初始释放一次 |
-| `smp` | C $\rightarrow$ A | 高电平采样（`q0, q1` 拍为 `1`） | 持续 $20\text{ ns}$；`1 → 0` 下降沿为精确采样时刻 |
-| `eval` | C $\rightarrow$ B | `eval = (~smp) & (~clk)` | `eval=0` 复位预充（$5\text{ ns}$）；`eval=1` 比较判决（$5\text{ ns}$） |
+| `smp` | C $\rightarrow$ A | 高电平采样（`q0, q1` 拍为 `1`） | 由 C 的 `Xtrack` 驱动，标称 20 ns。下降沿发出关断指令，实际关断有传播延迟 |
+| `eval` | C $\rightarrow$ B | `eval = (~smp) & (~clk)` | 直连 H2b。`q2` 至 `q9` 在 `clk` 低相判决，上升沿捕获。D0 直采 `outp` |
 | `outp`, `outn` | B $\rightarrow$ C | 互补数字电平（$0/1.8\text{ V}$） | `vtop_p > vtop_n` 时 `outp=1, outn=0`；SR 锁存保持至下一拍 |
-| `sp[6:0]`, `sn[6:0]` | C $\rightarrow$ A（底极板驱动） | **`0` $\rightarrow$ 底极板接 `vref`**<br>**`1` $\rightarrow$ 底极板切至 `vss`** | `sp6/sn6` 控制 $64C$，…，`sp0/sn0` 控制 $1C$；在 `q1` 拍统一清零 |
-| `d[7:0]` | C $\rightarrow$ 外部 | $0/1.8\text{ V}$ 并行输出 | `q9 → q0` 上升沿统一更新并保持整帧（$100\text{ ns}$） |
+| `sp[6:0]`, `sn[6:0]` | C 内部 | `0` 选 `vref`，`1` 选 `vss_dac` | `q1` 与复位信号取或后统一清零 |
+| `bpp[6:0]`, `bpn[6:0]` | C → A | 实际底板电压 | 从 64C 至 1C，另有一单位固定接 `vref` |
+| `pre` | 外部 → A | 0 / 1.8 V | 周期 100 ns，延迟 17 ns，双沿 500 ps，脉宽 75.5 ns |
+| `d[7:0]` | C $\rightarrow$ 外部 | $0/1.8\text{ V}$ 并行输出 | `q9 → q0` 上升沿统一更新，标称保持 100 ns，归档在帧内 99% 处读码 |
 
 ---
 
-## 三、 子模块指标确定细则（由行为级仿真定量反推）
+## 三、指标预算
 
-根据前阶段 Python 行为级仿真与非理想容差扫描结果（见 [行为级指标](../sim/outputs/metrics_summary.json)），系统总预算目标为：**采样率 $10\text{ MS/s}$（保底 $5\text{ MS/s}$）、前仿 $\text{ENOB} \ge 7.6\text{ bit}$（$\text{SNDR} \ge 47.5\text{ dB}$）、后仿 $\text{ENOB} \ge 7.2\text{ bit}$、总功耗 $< 1.2\text{ mW}$**。现将总预算定量分解到三个子模块，作为各成员的**验收签核标准**：
+运行 `python netlist/top/run.py --check` 复算三组记录。当前目标为 10 MS/s，ENOB ≥ 7.6 bit、SNDR ≥ 47.5 dB、SFDR ≥ 55 dB、三支路功耗 < 1.2 mW、FoM < 0.6 pJ/step。静态区间筛查列明单调可重复假设。下列原始预算用于回顾方案取舍，20 fF 仅是早期行为基准，当前整机采用实际 MIM 模型。
 
 ### 3.1 角色 A：自举采样开关 + 8-bit 差分 CDAC 指标细则
 
@@ -87,7 +77,9 @@
 
 ---
 
-## 四、 4 周并行推进与四道签核卡点（Gates）
+## 四、早期四周计划存档
+
+以下是最初规划，当前递交范围与实际分工见本文开头。
 
 | 周期 | 角色 A（前端 + CDAC） | 角色 B（比较器 + 顶层） | 角色 C（数字 + 报告） | 阶段签核卡点（Gate） |
 | :--- | :--- | :--- | :--- | :--- |

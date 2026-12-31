@@ -1,0 +1,65 @@
+// Course pre-layout baseline. TT 27 C, 256/117. Stage with run.py.
+simulator lang=spectre
+
+
+include "models/cor_std_mos.scs" section=tt
+include "models/cr018gpii_v1d0.scs" section=stat_noise
+include "models/cor_fmom.scs" section=tt_fmom
+include "models/cor_3v.scs" section=tt_3v
+include "models/cor_mim.scs" section=tt_mim
+include "a.scs"
+include "h2b.scs"
+include "role_c_export.scs"
+
+parameters fs=10000000 cu=3.56e-14 nfft=256 mfft=117 warm=2 tempC=27 stepmax=60p
+parameters vfs=1.8 vcm=0.9 f_clk=10*fs ts=1/fs tclk=1/f_clk
+parameters fin=fs*mfft/nfft amp=0.99*vfs/2 edge=100p tstop=(nfft+warm)*ts
+
+Vpre (pre agnd) vsource type=pulse val0=0 val1=vfs delay=17n rise=500p fall=500p width=75.5n period=ts
+VA (avdd 0) vsource dc=vfs
+VD (dvdd 0) vsource dc=vfs
+VR (vref 0) vsource dc=vfs
+VAG (agnd 0) vsource dc=0
+VDG (dgnd 0) vsource dc=0
+VRG (vss_dac 0) vsource dc=0
+Vclock (clk dgnd) vsource type=pulse val0=0 val1=vfs delay=(tclk-edge)/2 rise=edge fall=edge width=tclk/2-edge period=tclk
+Vreset (rst dgnd) vsource type=pwl wave=[0 vfs (0.2*tclk-edge/2) vfs (0.2*tclk+edge/2) 0]
+
+// BEGIN STIMULUS
+VIP (vip agnd) vsource type=sine dc=vcm sinedc=vcm ampl=amp freq=fin sinephase=0
+VIN (vin agnd) vsource type=sine dc=vcm sinedc=vcm ampl=amp freq=fin sinephase=180
+// END STIMULUS
+
+Xswp (vip vtop_p pre smp avdd agnd) bootstrap_sw_a
+Xswn (vin vtop_n pre smp avdd agnd) bootstrap_sw_a
+Vprobe (eval eval_in) vsource dc=0
+Xcmp (agnd avdd eval_in outn outp vtop_n vtop_p) strong_arm_comp_buf
+Xsar (clk rst outp outn smp eval sp6 sp5 sp4 sp3 sp2 sp1 sp0 sn6 sn5 sn4 sn3 sn2 sn1 sn0 d7 d6 d5 d4 d3 d2 d1 d0 dvdd dgnd) sar_logic_8b_sync
+Xdrvp (sp6 sp5 sp4 sp3 sp2 sp1 sp0 bpp6 bpp5 bpp4 bpp3 bpp2 bpp1 bpp0 vref vss_dac) cdac_drv_7b
+Xdrvn (sn6 sn5 sn4 sn3 sn2 sn1 sn0 bpn6 bpn5 bpn4 bpn3 bpn2 bpn1 bpn0 vref vss_dac) cdac_drv_7b
+
+Xarray (vtop_p vtop_n bpp6 bpp5 bpp4 bpp3 bpp2 bpp1 bpp0 bpn6 bpn5 bpn4 bpn3 bpn2 bpn1 bpn0 vref) cdac_array_diff
+
+// One 1 fF probe per held output.
+Cd7 (d7 dgnd) capacitor c=1f
+Cd6 (d6 dgnd) capacitor c=1f
+Cd5 (d5 dgnd) capacitor c=1f
+Cd4 (d4 dgnd) capacitor c=1f
+Cd3 (d3 dgnd) capacitor c=1f
+Cd2 (d2 dgnd) capacitor c=1f
+Cd1 (d1 dgnd) capacitor c=1f
+Cd0 (d0 dgnd) capacitor c=1f
+
+opts options temp=tempC tnom=27 reltol=0.0005 vabstol=1u iabstol=1p gmin=1e-15 gmindc=1e-15 dc_pivot_check=yes
+tran tran stop=tstop maxstep=stepmax method=gear2only errpreset=moderate
+saveOptions options save=selected currents=selected
+save clk rst vip vin vtop_p vtop_n smp eval outp outn VD:p VR:p VA:p
+save sp6 sp5 sp4 sp3 sp2 sp1 sp0 sn6 sn5 sn4 sn3 sn2 sn1 sn0
+save bpp6 bpp5 bpp4 bpp3 bpp2 bpp1 bpp0 bpn6 bpn5 bpn4 bpn3 bpn2 bpn1 bpn0
+save d7 d6 d5 d4 d3 d2 d1 d0
+
+save Xsar.cdac_rst Xsar.q0 Xsar.q1 Xsar.q2 Xsar.q3 Xsar.q4 Xsar.q5 Xsar.q6 Xsar.q7 Xsar.q8 Xsar.q9
+
+save Vprobe:p Xcmp.raw_p Xcmp.raw_n
+
+save pre Vpre:p Xswp.VG Xswn.VG

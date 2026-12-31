@@ -4,6 +4,8 @@
 *.va text eol=lf
 *.py text eol=lf
 cds.lib.template text eol=lf
+cadence/lib_comp_b/.oalib text eol=lf
+cadence/lib_comp_b/**/master.tag text eol=lf
 
 # Cadence OpenAccess 数据库与报告素材：不做文本 diff，不尝试自动合并
 *.oa binary

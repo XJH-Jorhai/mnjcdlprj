@@ -1,0 +1,73 @@
+// A: schematic-level subcircuits; include matching TSMC model deck in parent.
+// bootstrap_sw_a pin order: vin vout pre smp VDD agnd
+// CDAC pin order per declaration; all bottom plates external.
+simulator lang=spectre
+subckt bootstrap_sw_a vin vout pre smp VDD agnd
+    M_PUMP_B (VDD PUMP_A PUMP_B agnd) nch l=180n w=2u m=1 nf=1 sd=540n \
+        ad=9.6e-13 as=9.6e-13 pd=4.96u ps=4.96u nrd=0.135 nrs=0.135 \
+        sa=480n sb=480n sca=0 scb=0 scc=0
+    M_PUMP_A (VDD PUMP_B PUMP_A agnd) nch l=180n w=2u m=1 nf=1 sd=540n \
+        ad=9.6e-13 as=9.6e-13 pd=4.96u ps=4.96u nrd=0.135 nrs=0.135 \
+        sa=480n sb=480n sca=0 scb=0 scc=0
+    M_INV_N (pre_b pre agnd agnd) nch l=180n w=2u m=1 nf=1 sd=540n ad=9.6e-13 \
+        as=9.6e-13 pd=4.96u ps=4.96u nrd=0.135 nrs=0.135 sa=480n sb=480n \
+        sca=0 scb=0 scc=0
+    M_PROT_N (X_P VG CB_BOT agnd) nch l=180n w=0.6u m=1 nf=1 sd=540n ad=2.88e-13 \
+        as=2.88e-13 pd=2.16u ps=2.16u nrd=0.45 nrs=0.45 sa=480n sb=480n \
+        sca=0 scb=0 scc=0
+    M_DRV_N (X_P smp CB_BOT agnd) nch l=180n w=2u m=1 nf=1 sd=540n ad=9.6e-13 \
+        as=9.6e-13 pd=4.96u ps=4.96u nrd=0.135 nrs=0.135 sa=480n sb=480n \
+        sca=0 scb=0 scc=0
+    M_RST_L (X_RST pre agnd agnd) nch l=180.0n w=4u m=1 nf=1 sd=540.0n \
+        ad=1.92e-12 as=1.92e-12 pd=8.96u ps=8.96u nrd=0.0675 nrs=0.0675 \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    MAIN_NMOS (vin VG vout agnd) nch l=180.0n w=6u m=1 nf=1 sd=540.0n \
+        ad=2.88e-12 as=2.88e-12 pd=12.96u ps=12.96u nrd=0.045 nrs=0.045 \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    M_PRE (CB_BOT pre agnd agnd) nch l=180.0n w=4u m=1 nf=1 sd=540.0n \
+        ad=1.92e-12 as=1.92e-12 pd=8.96u ps=8.96u nrd=0.0675 nrs=0.0675 \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    M_CHG (VDD PUMP_A CB_TOP agnd) nch l=180.0n w=4u m=1 nf=1 sd=540.0n \
+        ad=1.92e-12 as=1.92e-12 pd=8.96u ps=8.96u nrd=0.0675 nrs=0.0675 \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    M_FB (vin VG CB_BOT agnd) nch l=180.0n w=4u m=1 nf=1 sd=540.0n \
+        ad=1.92e-12 as=1.92e-12 pd=8.96u ps=8.96u nrd=0.0675 nrs=0.0675 \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    C_PUMP_B (PUMP_B pre_b) mimcap_2p0_sin lt=12.0u wt=12.0u mf=1 \
+        mismatchflag=1
+    C_PUMP_A (PUMP_A pre) mimcap_2p0_sin lt=12.0u wt=12.0u mf=1 \
+        mismatchflag=1
+    Cboot (CB_TOP CB_BOT) mimcap_2p0_sin lt=22.0u wt=22.0u mf=1 \
+        mismatchflag=1
+    M_INV_P (pre_b pre VDD VDD) pch l=180.0n w=4u m=1 nf=1 sd=540.0n \
+        ad=1.92e-12 as=1.92e-12 pd=8.96u ps=8.96u nrd=0.0675 nrs=0.0675 \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    M_DRV_P (X_P smp VDD VDD) pch l=180n w=4u m=1 nf=1 sd=540n ad=1.92e-12 \
+        as=1.92e-12 pd=8.96u ps=8.96u nrd=0.0675 nrs=0.0675 sa=480n sb=480n \
+        sca=0 scb=0 scc=0
+    M_PASS_P (VG X_P CB_TOP CB_TOP) pch l=180.0n w=8u m=1 nf=1 sd=540.0n \
+        ad=3.84e-12 as=3.84e-12 pd=16.96u ps=16.96u nrd=0.03375 \
+        nrs=0.03375 sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+    M_RST_H (VG VDD X_RST agnd) nch3 l=360.0n w=4u m=1 nf=1 sd=540.0n \
+        ad=1.92e-12 as=1.92e-12 pd=8.96u ps=8.96u nrd=0.0675 nrs=0.0675 \
+        sa=480.0n sb=480.0n sca=0 scb=0 scc=0
+ends bootstrap_sw_a
+
+subckt cdac_array_diff vtop_p vtop_n bpp6 bpp5 bpp4 bpp3 bpp2 bpp1 bpp0 bpn6 bpn5 bpn4 bpn3 bpn2 bpn1 bpn0 vref
+Cp0 (vtop_p bpp0) mimcap_2p0_sin lt=4u wt=4u mf=1 mismatchflag=1
+Cp1 (vtop_p bpp1) mimcap_2p0_sin lt=4u wt=4u mf=2 mismatchflag=1
+Cp2 (vtop_p bpp2) mimcap_2p0_sin lt=4u wt=4u mf=4 mismatchflag=1
+Cp3 (vtop_p bpp3) mimcap_2p0_sin lt=4u wt=4u mf=8 mismatchflag=1
+Cp4 (vtop_p bpp4) mimcap_2p0_sin lt=4u wt=4u mf=16 mismatchflag=1
+Cp5 (vtop_p bpp5) mimcap_2p0_sin lt=4u wt=4u mf=32 mismatchflag=1
+Cp6 (vtop_p bpp6) mimcap_2p0_sin lt=4u wt=4u mf=64 mismatchflag=1
+CpD (vtop_p vref) mimcap_2p0_sin lt=4u wt=4u mf=1 mismatchflag=1
+Cn0 (vtop_n bpn0) mimcap_2p0_sin lt=4u wt=4u mf=1 mismatchflag=1
+Cn1 (vtop_n bpn1) mimcap_2p0_sin lt=4u wt=4u mf=2 mismatchflag=1
+Cn2 (vtop_n bpn2) mimcap_2p0_sin lt=4u wt=4u mf=4 mismatchflag=1
+Cn3 (vtop_n bpn3) mimcap_2p0_sin lt=4u wt=4u mf=8 mismatchflag=1
+Cn4 (vtop_n bpn4) mimcap_2p0_sin lt=4u wt=4u mf=16 mismatchflag=1
+Cn5 (vtop_n bpn5) mimcap_2p0_sin lt=4u wt=4u mf=32 mismatchflag=1
+Cn6 (vtop_n bpn6) mimcap_2p0_sin lt=4u wt=4u mf=64 mismatchflag=1
+CnD (vtop_n vref) mimcap_2p0_sin lt=4u wt=4u mf=1 mismatchflag=1
+ends cdac_array_diff

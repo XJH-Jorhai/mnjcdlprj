@@ -1,8 +1,10 @@
-# 中山大学《混合信号集成电路》实验报告模板
+# 8 位 10 MS/s 全差分 SAR ADC 课程实验报告
 
-编辑 `main.tex`。文件开头可填写院系、学号、专业、实验人和实验题目。蓝色文字是原模板的填写提示，红色数字是表格示例。将工艺、位数、采样率和实验结果换成自己的数据。
+[可审阅 PDF](../docs/SAR_ADC_Course_PreSim.pdf) · [LaTeX 源码](main.tex) · [三方网表及复核](../netlist/top/README.md)
 
-原理图或仿真图放在 `assets/` 中，按图环境内的注释插入。图、表、公式会连续编号，正文可用 `\ref{fig:comparator}`、`\ref{tab:beta}` 和 `\eqref{eq:input-resistance}` 引用。页面、页首和字号在 `sysu-report.sty` 中设置。
+本次递交范围为前仿。整机动态表采用 B 的 TT、SS 长记录和 FF 短记录，另列 C 的同频三角对照。码宽为离散阶梯区间估计。图 2、5 引用 C 的联合验证，图 3、4 可从仓库根目录运行 `python netlist/top/plot_course.py` 重建。复核数据用 `python netlist/top/run.py --check`。
+
+公开副本留空学号、专业、实验人和分工表的身份栏。提交课程前在本地副本填写并核对署名。学校的原模板仍可从本目录的 Git 历史取回。
 
 ## 在 GitHub 编译
 

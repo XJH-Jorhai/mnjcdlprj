@@ -110,6 +110,8 @@
   function kind(master) {
     if (/^(nmos|nch|n18|nfet)/i.test(master) || /nmos/i.test(master)) return 'N';
     if (/^(pmos|pch|p18|pfet)/i.test(master) || /pmos/i.test(master)) return 'P';
+    if (master === 'vsource') return 'V';
+    if (master === 'cfmom') return 'M';
     if (/^cap/i.test(master) || /mimcap/i.test(master)) return 'C';
     if (/^res/i.test(master)) return 'R';
     return null;
@@ -159,7 +161,7 @@
     return res;
   }
 
-  var PRIM_PINS = { N: 4, P: 4, C: 2, R: 2 };
+  var PRIM_PINS = { N: 4, P: 4, C: 2, R: 2, M: 3, V: 2 };
   var PIN_NAMES = { N: ['D', 'G', 'S', 'B'], P: ['D', 'G', 'S', 'B'], C: ['+', '−'], R: ['+', '−'] };
 
   function analyse(nl) {
@@ -199,7 +201,8 @@
       S[n].inst.forEach(function (it) {
         var k = kind(it.master);
         if (S[it.master]) { var c = flat(it.master, stack.concat(n)); r.N += c.N; r.P += c.P; r.C += c.C; r.R += c.R; }
-        else if (k) r[k]++;
+        else if (k === 'M') r.C++;
+        else if (k && k !== 'V') r[k]++;
       });
       return (memo[n] = r);
     }
@@ -309,13 +312,13 @@
     var tiles = [
       ['子电路', NL.order.length, '个'],
       ['顶层展开 MOS', top ? top.flat.N + top.flat.P : '—', top ? 'N ' + top.flat.N + ' · P ' + top.flat.P : ''],
-      ['电容', top ? top.flat.C : '—', cdacC ? '单边 CDAC ' + fmtCap(cdacC) : ''],
+      ['电容实例（含 MOM）', top ? top.flat.C : '—', cdacC ? '单边 CDAC ' + fmtCap(cdacC) : ''],
       ['例化语句', c.inst, '处']
     ];
     var ok1 = !c.pin.length, ok2 = !c.undef.length, ok3 = !c.single.length && !c.unused.length, ok4 = !jp.bad.length;
     return '' +
       '<div class="section-head"><div><h2><span class="num">NET</span>全晶体管级 Spectre 网表</h2>' +
-      '<p>由 <a href="' + esc(base() + path) + '" target="_blank" rel="noopener"><code>' + esc(path) + '</code></a> 实时解析（行为级仿真任务的同步交付物）。点击任意节点名可高亮其在本子电路中的全部连接。</p></div>' +
+      '<p>由 <a href="' + esc(base() + path) + '" target="_blank" rel="noopener"><code>' + esc(path) + '</code></a> 及前仿清单中的三方网表实时解析。点击任意节点名可高亮其在本子电路中的全部连接。</p></div>' +
       '<a class="btn-ghost" href="' + esc(repo() + '/blob/' + (D.project.defaultBranch || 'main') + '/' + path) + '" target="_blank" rel="noopener">' + icon('ext') + '在 GitHub 查看源文件</a></div>' +
       '<div class="nl-tiles">' + tiles.map(function (t) {
         return '<div class="card nl-tile"><div class="label">' + esc(t[0]) + '</div><div class="value tnum">' + esc(t[1]) + '</div><div class="foot">' + esc(t[2]) + '</div></div>';
@@ -323,7 +326,7 @@
       '<div class="grid-2 nl-top">' +
       '<div class="card card-pad"><h3>一致性检查</h3><ul class="nl-checks">' +
       checkRow(ok1, '全部 ' + c.inst + ' 处例化的端口 / 端子数与定义一致', '端口数不一致 ' + c.pin.length + ' 处', c.pin) +
-      checkRow(ok2, '所有例化主体均已定义（子电路或 MOS / 电容原语）', '有 ' + c.undef.length + ' 处例化的主体未定义', c.undef) +
+      checkRow(ok2, '所有例化主体均已定义（子电路、MOS、电容或探针）', '有 ' + c.undef.length + ' 处例化的主体未定义', c.undef) +
       checkRow(ok3, '无单连接内部节点，无未使用端口', '可能悬空：单连接节点 ' + c.single.length + ' 个，未用端口 ' + c.unused.length + ' 个', c.single.concat(c.unused), true) +
       checkRow(ok4, '看板记录的 ' + jp.n + ' 条子电路端口顺序与网表一致', '看板记录的端口顺序与网表不符 ' + jp.bad.length + ' 处（请更新 project_status.json）', jp.bad, true) +
       (NL.errors.length ? checkRow(false, '', '有 ' + NL.errors.length + ' 行未能解析', NL.errors, true) : '') +
@@ -331,7 +334,7 @@
       '<div class="card card-pad"><h3>文件说明</h3>' +
       (NL.header.length ? '<p class="nl-notes">' + esc(NL.header.join('\n')) + '</p>' : '') +
       (globals ? '<p class="small muted" style="margin:10px 0 0">全局参数：' + globals + '</p>' : '') +
-      '<p class="small muted" style="margin:6px 0 0">MOS 端子顺序为 D G S B；尺寸为网表中的初始值，需按实际 PDK 器件核对。</p>' +
+      '<p class="small muted" style="margin:6px 0 0">MOS 端子依次为 D G S B。电容按实例计数，MIM 并联数见 mf。三端 MOM 与零伏探针列于其他器件。</p>' +
       '</div></div>';
   }
 
@@ -341,7 +344,7 @@
     var mos = s.inst.filter(function (it) { var k = kind(it.master); return k === 'N' || k === 'P'; });
     var caps = s.inst.filter(function (it) { var k = kind(it.master); return k === 'C' || k === 'R'; });
     var subs = s.inst.filter(function (it) { return NL.subckts[it.master]; });
-    var other = s.inst.filter(function (it) { return !NL.subckts[it.master] && !kind(it.master); });
+    var other = s.inst.filter(function (it) { return !NL.subckts[it.master] && !['N', 'P', 'C', 'R'].includes(kind(it.master)); });
 
     function valCell(expr, fmtFn) {
       if (expr == null) return '<span class="na">—</span>';
@@ -390,15 +393,17 @@
     }).join('，') : '<span class="muted">顶层（无上层例化）</span>';
 
     var params = Object.keys(s.params).map(function (k) { return '<code>' + esc(k) + '=' + esc(s.params[k]) + '</code>'; }).join(' ');
-    var src = NL.lines.slice(s.start - 1, s.end).map(function (l, i) {
-      return '<span class="ln">' + (s.start + i) + '</span>' + highlight(l);
-    }).join('\n');
     var f = s.flat;
+    var file = NL.files.filter(function (item) { return item.start <= s.start; }).pop();
+    var first = s.start - file.start + 1, last = s.end - file.start + 1;
+    var src = NL.lines.slice(s.start - 1, s.end).map(function (l, i) {
+      return '<span class="ln">' + (first + i) + '</span>' + highlight(l);
+    }).join('\n');
 
     return '<section class="card nl-sub" id="' + anchor(n) + '" data-sub="' + esc(n) + '">' +
       '<div class="nl-sub-head"><div class="nl-sub-title"><h3 class="mono">' + esc(n) + '</h3>' + roleChip(n) +
       '<span class="badge">' + (f.N + f.P) + ' MOS' + (f.C ? ' · ' + f.C + ' C' : '') + '（展开）</span></div>' +
-      '<a class="btn-ghost" href="' + esc(blobLines(path, s.start, s.end)) + '" target="_blank" rel="noopener">' + icon('ext') + 'L' + s.start + '–' + s.end + '</a></div>' +
+      '<a class="btn-ghost" href="' + esc(blobLines(file.path, first, last)) + '" target="_blank" rel="noopener">' + icon('ext') + 'L' + first + '–' + last + '</a></div>' +
       '<div class="nl-sub-body">' +
       '<div class="nl-ports"><span class="k">端口顺序</span><span class="ports">(' + s.ports.map(function (p, i) {
         return '<span class="port"><sup>' + (i + 1) + '</sup>' + net(p) + '</span>';
@@ -408,7 +413,7 @@
       (s.notes.length ? '<div class="nl-notes-box">' + icon('info') + '<p class="nl-notes">' + esc(s.notes.join('\n')) + '</p></div>' : '') +
       '<p class="nl-net-info small muted" aria-live="polite"></p>' +
       mosTable + capTable + subTable + otherTable +
-      '<details class="nl-src"><summary>网表源码（第 ' + s.start + '–' + s.end + ' 行）</summary><pre class="code">' + src + '</pre></details>' +
+      '<details class="nl-src"><summary>网表源码（' + esc(file.path) + ' 第 ' + first + '–' + last + ' 行）</summary><pre class="code">' + src + '</pre></details>' +
       '</div></section>';
   }
 
@@ -474,11 +479,30 @@
       var rl = $('#repo-link');
       if (repo()) rl.href = repo(); else rl.style.display = 'none';
       var path = D.project.netlist || 'netlist/sar_adc_8b_template.scs';
-      return fetch(base() + path, { cache: 'no-cache' }).then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status + ' · ' + path);
+      async function readFile(name) {
+        var r = await fetch(base() + name, { cache: 'no-cache' });
+        if (!r.ok) throw new Error('HTTP ' + r.status + ' · ' + name);
         return r.text();
-      }).then(function (text) {
-        NL = parseNetlist(text);
+      }
+      async function readDesign() {
+        var paths = [path];
+        if (D.project.netlistManifest) {
+          var manifest = JSON.parse(await readFile(D.project.netlistManifest));
+          Object.values(manifest.files).forEach(function (f) { paths.push(f.path); });
+        }
+        var texts = await Promise.all(paths.map(readFile));
+        var line = 1;
+        var files = texts.map(function (s, i) {
+          var file = { path: paths[i], start: line };
+          line += s.split(/\r?\n/).length;
+          return file;
+        });
+        var nl = parseNetlist(texts.join('\n'));
+        nl.files = files;
+        return nl;
+      }
+      return readDesign().then(function (nl) {
+        NL = nl;
         computeOwners();
         renderTree();
         $('#nl-app').innerHTML = renderSummary(path) + NL.display.map(function (n) { return renderSub(n, path); }).join('');

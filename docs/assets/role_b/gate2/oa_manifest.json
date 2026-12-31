@@ -1,0 +1,106 @@
+{
+  "source": "SAR_ADC_Gate2_B_H2b_20261231.tar.gz",
+  "archive_sha256": "db920e571e626816fad3220337d4d6eb8d4023e18d3f435d09906db4a02153c6",
+  "checked_entries": 10,
+  "oa_archive_sha256": "676ef0b0eeb5c2002b0ad0971f026bbb2ca9c8e031d9d697c7291679e80df97c",
+  "raw_netlist_sha256": "3cce586e1ea62079a395e322387ee0effef538d394cd3879d25529161d7d886d",
+  "closed_loop_netlist_sha256": "7c85fdc637ab1fa5260730fa2b387b9b77dfd10e9916f7dd3c6d4b0a6b5ab01b",
+  "normalized_subckt_instance_counts": {
+    "h2b_inv": 2,
+    "strong_arm_core_p": 14,
+    "h2b_nand2": 4,
+    "sr_latch_nand_buf": 4,
+    "strong_arm_comp_buf": 2
+  },
+  "original_files": 128,
+  "skipped_identical": [
+    "README.md"
+  ],
+  "excluded": {
+    "ade": 69,
+    "thumbnails": 14
+  },
+  "library": "cadence/lib_comp_b",
+  "views": {
+    "sr_latch_nand_buf": [
+      "schematic",
+      "symbol"
+    ],
+    "sr_latch_nor": [
+      "schematic",
+      "symbol"
+    ],
+    "strong_arm_comp": [
+      "schematic",
+      "symbol"
+    ],
+    "strong_arm_comp_buf": [
+      "schematic",
+      "symbol"
+    ],
+    "strong_arm_core_p": [
+      "schematic",
+      "symbol"
+    ],
+    "tb_inv": [
+      "schematic"
+    ],
+    "tb_strong_arm_comp": [
+      "schematic"
+    ],
+    "tb_strong_arm_comp_buf": [
+      "schematic"
+    ],
+    "tb_strong_arm_core_p": [
+      "schematic"
+    ]
+  },
+  "files": 44,
+  "bytes": 473400,
+  "sha256": {
+    ".oalib": "9ae8698baea34c96e95141b199f468c7eda08308ecdd54bbaae93c3a1ca31b2e",
+    "data.dm": "f8768f72b90e6e989b575f99e0511aeb8090bf23fbf1d3a322cfa8976d9fbb18",
+    "sr_latch_nand_buf/data.dm": "7a47284dff771a9065aa644a2668cbe5a019161a04f9344e1d84a4ed4f18cee6",
+    "sr_latch_nand_buf/schematic/data.dm": "dee09ea15c29f68d03cb4f8847c9568f3bf8b8342c446cab0f764b4db884a960",
+    "sr_latch_nand_buf/schematic/master.tag": "754d948d84456304dc9c92190e19089b4156a194ac7f002aad93b7d91a110099",
+    "sr_latch_nand_buf/schematic/sch.oa": "386ff10d6cca15e585d2b7ba72d25364c8a7db11e72638d1b77751441d1f2cca",
+    "sr_latch_nand_buf/symbol/master.tag": "14f73fc67b1fd48a1d040157c35b5361471e38eaed0e71114fdc831cf4150da7",
+    "sr_latch_nand_buf/symbol/symbol.oa": "1ea4183e6f157126875b216d0af9a68cafa457a7f44be9f239c564def49ab8bd",
+    "sr_latch_nor/data.dm": "a9f070071e888c88c893a09ea43944fbb4f4efc97f8b24ed0e7a4f64ff1a07a0",
+    "sr_latch_nor/schematic/data.dm": "60784bb35a5eaeb9f08346b4f6627b2e482c0bcc38ec0fbc2019df7bbeb335bc",
+    "sr_latch_nor/schematic/master.tag": "754d948d84456304dc9c92190e19089b4156a194ac7f002aad93b7d91a110099",
+    "sr_latch_nor/schematic/sch.oa": "949e5feb807f288cb4575391a5ac683eb955f3837185cf3eb7bf84ecb6f7cbc2",
+    "sr_latch_nor/symbol/master.tag": "14f73fc67b1fd48a1d040157c35b5361471e38eaed0e71114fdc831cf4150da7",
+    "sr_latch_nor/symbol/symbol.oa": "36abbecfa7f653e18660d9ce0783a6e9b08530a3371ae12399d6cdddc1037fcf",
+    "strong_arm_comp/data.dm": "436bfcac045ad402ed16b8092e51c18e7ca6310bd6743b2977874fbc57fc459d",
+    "strong_arm_comp/schematic/data.dm": "0c663d45ac808ed5194ad67d284ade00021a54890bbe3364fe6fb1398536a920",
+    "strong_arm_comp/schematic/master.tag": "754d948d84456304dc9c92190e19089b4156a194ac7f002aad93b7d91a110099",
+    "strong_arm_comp/schematic/sch.oa": "d00d9e5529786b5cf888d92447f75358658d39f8d1206266a187cc12166457a2",
+    "strong_arm_comp/symbol/master.tag": "14f73fc67b1fd48a1d040157c35b5361471e38eaed0e71114fdc831cf4150da7",
+    "strong_arm_comp/symbol/symbol.oa": "0579bba535ecf1d86d34fd4f1a5781234c261003c9a637417553c79befb7c9cf",
+    "strong_arm_comp_buf/data.dm": "436bfcac045ad402ed16b8092e51c18e7ca6310bd6743b2977874fbc57fc459d",
+    "strong_arm_comp_buf/schematic/data.dm": "943b3198f7fddddaa15d2e6dfa235925058f2a6660743762914591e8243d9166",
+    "strong_arm_comp_buf/schematic/master.tag": "754d948d84456304dc9c92190e19089b4156a194ac7f002aad93b7d91a110099",
+    "strong_arm_comp_buf/schematic/sch.oa": "f2c448bc89134bdb4cdaf9973fe2f5aca6ff811a6c195ad9c0d12524aa7c74d9",
+    "strong_arm_comp_buf/symbol/master.tag": "14f73fc67b1fd48a1d040157c35b5361471e38eaed0e71114fdc831cf4150da7",
+    "strong_arm_comp_buf/symbol/symbol.oa": "89b6b4d82548147804d585e27b1f7acbb6c620604875719a5132db5af5ec08ce",
+    "strong_arm_core_p/data.dm": "aa83a5b0be4543ac0aa7053e317cc289369ed6ba6de73119d635435dbccf332d",
+    "strong_arm_core_p/schematic/data.dm": "54f963224e0af2a74f65bfcc0f8953f2748a5b2a3466e4accfcf57b060c371fb",
+    "strong_arm_core_p/schematic/master.tag": "754d948d84456304dc9c92190e19089b4156a194ac7f002aad93b7d91a110099",
+    "strong_arm_core_p/schematic/sch.oa": "2c3ded82e47459210ba734694d66b11768856d6431f228fb737b93d71e9a48d6",
+    "strong_arm_core_p/symbol/master.tag": "14f73fc67b1fd48a1d040157c35b5361471e38eaed0e71114fdc831cf4150da7",
+    "strong_arm_core_p/symbol/symbol.oa": "e6ccf88b0aba307987cbd142be15d471bb560a560d8129be302dbf938ca39de4",
+    "tb_inv/schematic/data.dm": "a841305e6c3ea1d8bd4a08168580cab32034a6b0d7328c60a127c1f143a17c7b",
+    "tb_inv/schematic/master.tag": "754d948d84456304dc9c92190e19089b4156a194ac7f002aad93b7d91a110099",
+    "tb_inv/schematic/sch.oa": "82f9f2d0c90f348b3925b8ede7ea3c10da72ad28540c30ab83d828f4dafe3f18",
+    "tb_strong_arm_comp/schematic/data.dm": "c255a536d3250c9ac92aa57f6e2944b09cf5645fbf9e9bbe32c9cbc58422b22f",
+    "tb_strong_arm_comp/schematic/master.tag": "754d948d84456304dc9c92190e19089b4156a194ac7f002aad93b7d91a110099",
+    "tb_strong_arm_comp/schematic/sch.oa": "aaa5ae46244d77b9d1a7a579a3f1bd8d8a6886c21c015222e7daf57d56d90218",
+    "tb_strong_arm_comp_buf/schematic/data.dm": "171765daf8baea9cb90097f31ac37410144b6e9a8b2fd30d5c91e949e4c94e62",
+    "tb_strong_arm_comp_buf/schematic/master.tag": "754d948d84456304dc9c92190e19089b4156a194ac7f002aad93b7d91a110099",
+    "tb_strong_arm_comp_buf/schematic/sch.oa": "d15761bab0c44150d89890b770e17bb849a9e0b54d45e71bb47501dc4b2decfb",
+    "tb_strong_arm_core_p/schematic/data.dm": "280b6bca85f72ed2dea3f10dfc55b4f13f0d99d68e932841cebaf3b1b74df66d",
+    "tb_strong_arm_core_p/schematic/master.tag": "754d948d84456304dc9c92190e19089b4156a194ac7f002aad93b7d91a110099",
+    "tb_strong_arm_core_p/schematic/sch.oa": "8728637353564aeb72a0491398da66a4460d4ed60c86bac54418e55b441251a8"
+  }
+}

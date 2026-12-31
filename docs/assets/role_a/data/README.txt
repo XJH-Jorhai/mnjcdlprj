@@ -1,0 +1,1 @@
+Third conversion: actual time = time_ns + 200 ns for all test waveforms. FFT times are absolute. CAP load and original baseline FFT are reused measurements. Reset slew sensitivity is ideal PWL, not the C driver. 32/44um Cboot variants are screening only, not qualified or exported.

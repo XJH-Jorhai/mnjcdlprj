@@ -32,7 +32,7 @@ site/
 
 ## 网表浏览器
 
-`netlist.html` 打开时读取 `project.netlist`（默认 `netlist/sar_adc_8b_template.scs`）并实时解析，网表文件本身就是唯一来源：
+`netlist.html` 从 `project.netlist` 加载 `netlist/top/sar_adc_8b.scs`，按 `project.netlistManifest` 读取三方实际输入。`check_status.py` 复核 SHA-256、包含顺序及端口，离线复算另用 `python netlist/top/run.py --check`。
 
 - 自顶向下的层级树，每个子电路的展开 MOS 管数；
 - 每个子电路的端口顺序、默认参数、网表中的设计注释、MOS 管 D/G/S/B 与 W/L/m 表、电容表、子电路例化的端口映射，参数表达式（如 `64*cu_sar`）自动求值；
@@ -74,13 +74,13 @@ python3 site/check_status.py
 | 想做的事 | 改 JSON 的哪里 |
 | --- | --- |
 | 更新当前周次 / 阶段徽章 | `project.currentWeek`、`project.currentStage`、`project.lastUpdated` |
-| 填入前仿 / 后仿结果 | `stages[id=presim / postsim]` 的 `sndr`、`sfdr`、`enob`、`dnl`、`inl`、`power_uW`，并把 `status` 改为 `"running"` 或 `"done"`。达标与否会自动高亮；`fom_pJ` 留 `null` 时由功耗和 ENOB 自动计算 |
+| 填入前仿结果 | `stages[id=presim]` 的 `sndr`、`sfdr`、`enob`、`dnl`、`inl`、`power_uW`，并把 `status` 改为 `"running"` 或 `"done"`。达标与否会自动高亮；`fom_pJ` 留 `null` 时由功耗和 ENOB 自动计算 |
 | 带误差的数值 | 写成 `{ "value": 7.98, "pm": 0.01 }` |
-| 模块进度 | `modules[].status`：`pending` 待启动 → `presim` 前仿中 → `presim_pass` 前仿通过 → `lvs_pass` 版图LVS通过 → `pex_signoff` PEX签核（另有 `blocked` 受阻） |
+| 模块进度 | `modules[].status` 的 `pending`、`presim`、`integrated` 分别表示待启动、前仿中和已接入整机。课程看板仅显示这三个步骤。 |
 | 子模块验收指标实测 | `modules[].specs[]`：填 `measured`（如 `"3.2 ns"`），`status` 改为 `pass` / `fail` / `running` |
 | 认领角色 | `modules[].owner` |
 | 勾选任务 | `gates[].tasks.role_x[].done` 改为 `true` |
-| 签核 Gate | `gates[].status` 改为 `"signed"`，填 `signedDate`；正在进行的那道 Gate 用 `"active"` |
+| 课程进度 | `gates[].status` 取 `done` 或 `active`。课程阶段完成与正式物理签核分开标注。 |
 | 记录新决策 | 在 `decisions` 中追加 `{ id, date, category, title, context, decision, consequence, roles, refs }`；页面按日期倒序显示 |
 | 截图上墙 | 图片放进 `docs/assets/role_x/`，在 `gallery` 对应条目填 `image`（相对仓库根目录的路径），不填就显示占位卡 |
 | 新增文档 / 文献 | 在 `resources` 追加：仓库内文件写 `path`，外链写 `url`，论文可加 `doi`。若该 Markdown 已列入 `documents`，卡片会自动改为“在线阅读” |
@@ -93,11 +93,11 @@ python3 site/check_status.py
 | 顶层字段 | 用途 |
 | --- | --- |
 | `project` | 标题、工艺、周次、仓库地址。`assetBase` 是看板到仓库根目录的相对路径，默认 `../`。`metricsSummary` 指向行为级指标 JSON，用于一致性校验和交互曲线。`fs_Hz` 用于计算 FoM。`keySpecs` 是顶部参数条 |
-| `metrics` | 四阶段对比表的行：`key`、`label`、`unit`、`digits`、`target {op, value}`；`targetByStage` 可按阶段覆盖目标（如后仿 ENOB ≥ 7.2） |
-| `stages` | 四阶段列。`status` 取 `done` / `running` / `pending`，`short` 是图表上的短标签 |
+| `metrics` | 阶段对比表的行：`key`、`label`、`unit`、`digits`、`target {op, value}`；`targetByStage` 可按阶段覆盖目标（如后仿 ENOB ≥ 7.2） |
+| `stages` | 阶段列。`status` 取 `done` / `running` / `pending`，`short` 是图表上的短标签 |
 | `interfaces`、`powerDomains` | 接口宪法表与电源域 |
 | `modules` | `role_a` / `role_b` / `role_c` / `top`。框图位置固定在 `app.js` 的 `BLOCKS` 中，内容来自这里 |
-| `gates` | 4 周 Gate，`tasks` 按角色 id 分组 |
+| `gates` | 课程阶段，`tasks` 按角色 id 分组 |
 | `decisions` | 工程决策日志（ADR） |
 | `galleryTabs`、`gallery` | 图库分组与条目 |
 | `resources` | 文档与文献入口 |

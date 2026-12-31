@@ -15,10 +15,11 @@
     running: { label: '进行中', cls: 'warn', icon: 'clock' },
     pending: { label: '待测试', cls: '', icon: 'circle' }
   };
-  var MODULE_FLOW = ['pending', 'presim', 'presim_pass', 'lvs_pass', 'pex_signoff'];
+  var MODULE_FLOW = ['pending', 'presim', 'integrated'];
   var MODULE_STATUS = {
     pending: { label: '待启动', cls: '', icon: 'circle' },
     presim: { label: '前仿中', cls: 'warn', icon: 'clock' },
+    integrated: { label: '已联调', cls: 'good', icon: 'check' },
     presim_pass: { label: '前仿通过', cls: 'good', icon: 'check' },
     lvs_pass: { label: '版图LVS通过', cls: 'good', icon: 'check' },
     pex_signoff: { label: 'PEX签核', cls: 'good', icon: 'shield' },
@@ -33,6 +34,7 @@
   var GATE_STATUS = {
     pending: { label: '未开始', cls: '', icon: 'circle' },
     active: { label: '进行中', cls: 'warn', icon: 'clock' },
+    done: { label: '已完成', cls: 'good', icon: 'check' },
     signed: { label: '已签核', cls: 'good', icon: 'check' }
   };
   var ROLE_VAR = {
@@ -149,7 +151,7 @@
     var p = D.project;
     var week = p.currentWeek || 1, weeks = p.totalWeeks || 4;
     var gates = D.gates || [];
-    var signed = gates.filter(function (g) { return g.status === 'signed'; }).length;
+    var signed = gates.filter(function (g) { return g.status === 'signed' || g.status === 'done'; }).length;
     var active = gates.filter(function (g) { return g.status === 'active'; })[0];
 
     var latest = null;
@@ -158,7 +160,7 @@
       if (isNum(e)) latest = { stage: s, v: e, pm: pmOf(s.enob) };
     });
     var roleMods = (D.modules || []).filter(function (m) { return m.id !== 'top'; });
-    var passIdx = MODULE_FLOW.indexOf('presim_pass');
+    var passIdx = MODULE_FLOW.indexOf('integrated');
     var modPassed = roleMods.filter(function (m) { return MODULE_FLOW.indexOf(m.status) >= passIdx; }).length;
     var decs = sortedDecisions();
 
@@ -198,8 +200,8 @@
       '</div>' +
       '<div class="hero-tiles">' +
       tile('最新 ENOB', latest ? fmt(latest.v, 2) : '—', 'bit', latest ? latest.stage.label : '暂无数据') +
-      tile('Gate 签核', signed, '/ ' + gates.length, active ? '当前：' + shortGate(active) : '') +
-      tile('子模块前仿通过', modPassed, '/ ' + roleMods.length, '角色 A · B · C') +
+      tile('已完成阶段', signed, '/ ' + gates.length, active ? '当前：' + shortGate(active) : '') +
+      tile('已接入整机前仿', modPassed, '/ ' + roleMods.length, '角色 A · B · C') +
       tile('工程决策', decs.length, '条', decs[0] ? '最近：' + decs[0].id : '') +
       '</div></div></div></section>';
   }
@@ -210,7 +212,7 @@
   function shortGate(g) { return (g.title || g.id || '').replace(/^Gate\s*\d+\s*[·:：-]\s*/, ''); }
 
   /* =====================================================================
-     模块 1：四阶段指标演进
+     模块 1：行为级与前仿指标
      ===================================================================== */
   function renderOverview() {
     var stages = D.stages || [], metrics = D.metrics || [];
@@ -252,7 +254,7 @@
 
     return '' +
       '<section id="overview"><div class="wrap">' +
-      sectionHead('01', '四阶段指标演进', 'Top-Down 验证链：理想行为级 → 非理想行为级 → 全晶体管前仿 → 全芯片后仿；数值出炉后自动对照设计目标高亮。') +
+      sectionHead('01', '行为级与前仿指标', '整机动态指标取 TT 27 °C 长记录。静态非线性采用分段阶梯区间上界，详见报告。') +
       '<div class="stage-flow">' + flow + '</div>' +
       '<div class="metrics-layout">' +
       '<div class="card"><div class="table-scroll"><table class="metrics"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
@@ -262,7 +264,7 @@
       (notes ? '<div class="legend-line">' + notes + '</div>' : '') +
       '<div class="sync-line" id="sync-line">' + icon('clock') + '<span>正在比对 metrics_summary.json …</span></div>' +
       '</div>' +
-      '<div class="card chart-card"><p class="chart-title">ENOB 演进</p><p class="chart-sub">各阶段 ENOB 与前仿 / 后仿签核线</p>' +
+      '<div class="card chart-card"><p class="chart-title">ENOB 演进</p><p class="chart-sub">各阶段 ENOB 与前仿目标</p>' +
       '<div id="enob-chart"></div></div>' +
       '</div></div></section>';
   }
@@ -391,12 +393,13 @@
     role_c: { x: 355, y: 286, w: 290, h: 120 }
   };
   var WIRES = [
+    { sig: 'pre', d: 'M4,101 H148', lx: 78, ly: 101, text: 'pre' },
     { sig: 'vip, vin', d: 'M4,141 H148', lx: 78, ly: 141, text: 'vip / vin' },
     { sig: 'vtop_p, vtop_n', d: 'M410,141 H588', lx: 500, ly: 141, text: 'vtop_p / vtop_n' },
     { sig: 'outp, outn', d: 'M800,206 V346 H647', lx: 800, ly: 276, text: 'outp / outn' },
     { sig: 'eval', d: 'M620,286 V208', lx: 620, ly: 246, text: 'eval' },
     { sig: 'smp', d: 'M385,286 V208', lx: 385, ly: 246, text: 'smp' },
-    { sig: 'sp[6:0], sn[6:0]', d: 'M355,336 H250 V208', lx: 250, ly: 270, text: 'sp / sn[6:0]' },
+    { sig: 'bpp[6:0], bpn[6:0]', d: 'M355,336 H250 V208', lx: 250, ly: 270, text: 'bpp / bpn[6:0]' },
     { sig: 'clk', d: 'M4,366 H353', lx: 120, ly: 366, text: 'clk' },
     { sig: 'rst', d: 'M4,392 H353', lx: 200, ly: 392, text: 'rst' },
     { sig: 'd[7:0]', d: 'M645,380 H996', lx: 880, ly: 380, text: 'd[7:0]' }
@@ -405,11 +408,11 @@
   function renderArchitecture() {
     return '' +
       '<section id="architecture"><div class="wrap">' +
-      sectionHead('02', '系统架构与“接口宪法”', '点击框图中的模块查看负责人、独占库、分支、冻结端口与验收指标；悬停连线查看信号极性与时序。') +
+      sectionHead('02', '系统架构与接口', '点击模块查看工程目录、端口和指标。悬停连线可查看信号极性与时序。') +
       '<div class="card diagram-card"><div class="diagram-hint">' + icon('pointer', 'width="15" height="15"') + '点击模块或顶层外框查看详情；悬停连线查看极性，点击连线定位到接口表</div>' + diagramSvg() + '</div>' +
       '<div class="card detail-card" id="module-detail" aria-live="polite"></div>' +
       '<div class="card iface-card">' +
-      '<div class="iface-tools"><div><h3>跨模块信号接口表</h3><span class="small muted">Day 1 强制冻结 · 与加固版网表 100% 一致' +
+      '<div class="iface-tools"><div><h3>跨模块信号接口表</h3><span class="small muted">ABC 前仿基线 · 真实器件端口及外部激励' +
       (docHref('docs/TEAM_PLAN_AND_SPEC.md') ? ' · <a href="' + esc(docHref('docs/TEAM_PLAN_AND_SPEC.md')) + '">查看完整接口契约 →</a>' : '') + '</span></div>' +
       '<label class="search">' + icon('search') + '<span class="sr-only">筛选信号</span><input id="iface-search" type="search" placeholder="筛选信号 / 极性 / 时序…"></label></div>' +
       '<div class="table-scroll"><table class="plain iface"><thead><tr><th>信号</th><th>方向</th><th>电平与有效极性</th><th>时序与功能</th></tr></thead><tbody id="iface-body"></tbody></table></div>' +
@@ -449,7 +452,7 @@
       '<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">' +
       '<path class="arrowhead" d="M0,1 L10,5 L0,9 z"/></marker></defs>';
     // 顶层外框（lib_top）
-    s += '<g class="block top-frame" data-mod="top" tabindex="0" role="button" aria-label="顶层集成 lib_top" style="--rc:' + roleColor('top') + '">' +
+    s += '<g class="block top-frame" data-mod="top" tabindex="0" role="button" aria-label="顶层集成 sar_adc_8b" style="--rc:' + roleColor('top') + '">' +
       '<rect class="frame-hit" x="20" y="36" width="960" height="400" rx="14"/>' +
       '<rect class="frame" x="20" y="36" width="960" height="400" rx="14"/>' +
       '<text class="frame-label" x="22" y="24">' + esc(top ? (top.nameEn + ' · ' + top.lib.replace(/^cadence\//, '')) : 'Top Integration · lib_top') + '</text>' +
@@ -534,7 +537,7 @@
       (m.summary ? '<p class="small muted" style="margin:8px 0 0">' + rich(m.summary) + '</p>' : '') +
       '<dl class="kv">' +
       '<dt>负责人</dt><dd>' + (m.owner ? esc(m.owner) : '<span class="na">待认领</span>') + '</dd>' +
-      '<dt>独占库</dt><dd><a class="mono" href="' + esc(tree(m.lib)) + '" target="_blank" rel="noopener">' + esc(m.lib) + '</a></dd>' +
+      '<dt>工程目录</dt><dd><a class="mono" href="' + esc(tree(m.lib)) + '" target="_blank" rel="noopener">' + esc(m.lib) + '</a></dd>' +
       '<dt>Git 分支</dt><dd>' + (bUrl ? '<a class="mono" href="' + esc(bUrl) + '" target="_blank" rel="noopener">' + esc(m.branch) + '</a>' : '<span class="mono">' + esc(m.branch) + '</span>') + '</dd>' +
       (m.assetsDir ? '<dt>证据归档</dt><dd><a class="mono" href="' + esc(tree(m.assetsDir.replace(/\/$/, ''))) + '" target="_blank" rel="noopener">' + esc(m.assetsDir) + '</a></dd>' : '') +
       '</dl></div>' +
@@ -552,7 +555,7 @@
       '</div></div>' +
       '<div class="detail-right detail-body">' +
       '<h4>冻结端口与极性</h4>' + ports +
-      '<h4><span>硬性验收指标</span><span class="badge ' + (specs.length && passed === specs.length ? 'good' : '') + '">' + passed + ' / ' + specs.length + ' 达标</span></h4>' + specTable +
+      '<h4><span>前仿检查项</span><span class="badge ' + (specs.length && passed === specs.length ? 'good' : '') + '">' + passed + ' / ' + specs.length + ' 达标</span></h4>' + specTable +
       '</div></div>';
   }
 
@@ -724,9 +727,9 @@
     }
     return '<h3 class="subhead">交互式数据 <span class="badge info">' + icon('check') + 'metrics_summary.json</span></h3>' +
       '<div class="grid-2">' +
-      card('ch-mismatch', '电容失配 → ENOB', '30 die 蒙特卡洛：线为均值，阴影为 ±1σ，浅点为单 die；竖线为版图匹配规格 σcu ≤ 1%') +
+      card('ch-mismatch', '电容失配 → ENOB', '30 die 蒙特卡洛：线为均值，阴影为 ±1σ，浅点为单 die；竖线为设计参考值 σcu ≤ 1%') +
       card('ch-noise', '比较器噪声 → ENOB', '输入参考热噪声扫描；竖线为比较器规格 < 2.5 mVrms') +
-      card('ch-parasitic', '顶极板寄生 → 满摆幅衰减', 'Cp/Ctot 扫描；竖线为后仿规格 < 10%') +
+      card('ch-parasitic', '顶极板寄生 → 满摆幅衰减', 'Cp/Ctot 扫描；竖线为设计参考值 < 10%') +
       card('ch-static', '1% 失配下 DNL / INL', '131072 点斜坡，逐码静态误差') +
       '</div>';
   }
@@ -940,7 +943,7 @@
     }).join('') + '</div>';
     return '' +
       '<section id="progress"><div class="wrap">' +
-      sectionHead('04', '4 周 Gate 里程碑与工程决策', '按角色筛选任务清单与相关决策；勾选进度在 JSON 中把任务的 `done` 改为 `true` 即可。', filters) +
+      sectionHead('04', '课程进度与工程决策', '本次递交范围为晶体管级前仿和课程报告。版图和后仿保留为扩展工作。', filters) +
       '<div class="gates" id="gates"></div>' +
       '<div class="adr-tools"><div><h3>工程决策与避坑日志（ADR）</h3><span class="small muted">按时间倒序 · 全队已达成共识的关键技术决策</span></div>' +
       '<label class="search">' + icon('search') + '<span class="sr-only">搜索决策</span><input id="adr-search" type="search" placeholder="搜索决策…"></label></div>' +
@@ -1065,7 +1068,7 @@
     var docCount = (D.documents || []).length;
     var docCenter = docCount ? '<a class="btn-ghost" href="docs.html">打开文档中心（' + docCount + ' 篇在线阅读）→</a>' : '';
     return '<section id="resources"><div class="wrap">' +
-      sectionHead('05', '核心文档与文献', '设计报告、接口契约、网表蓝图与核心参考论文一键直达；Markdown 文档可在站内文档中心直接阅读（公式、表格、插图完整渲染）。', docCenter) + html + '</div></section>';
+      sectionHead('05', '核心文档与文献', '课程实验报告、ABC 联调版本与历史仿真记录。', docCenter) + html + '</div></section>';
   }
 
   function renderFooter() {
