@@ -7,6 +7,7 @@
 有错误时退出码为 1（GitHub Pages 工作流会因此拒绝部署），警告只提示不阻断。
 仅使用 Python 标准库。
 """
+import hashlib
 import json
 import re
 import subprocess
@@ -17,9 +18,9 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "site" / "data" / "project_status.json"
 
 STAGE_STATUS = {"done", "running", "pending"}
-MODULE_STATUS = {"pending", "presim", "presim_pass", "lvs_pass", "pex_signoff", "blocked"}
+MODULE_STATUS = {"pending", "presim", "integrated", "presim_pass", "lvs_pass", "pex_signoff", "blocked"}
 SPEC_STATUS = {"pending", "running", "pass", "fail"}
-GATE_STATUS = {"pending", "active", "signed"}
+GATE_STATUS = {"pending", "active", "done", "signed"}
 RESOURCE_KINDS = {"pdf", "md", "netlist", "data", "code", "paper", "link"}
 
 errors, warnings = [], []
@@ -141,10 +142,29 @@ def main():
         check_path(netlist, "project.netlist")
         if (ROOT / netlist).exists():
             ports = {}
-            for line in (ROOT / netlist).read_text(encoding="utf-8").splitlines():
-                m = re.match(r"\s*subckt\s+(\w+)\s*\(([^)]*)\)", line.split("//")[0])
-                if m:
-                    ports[m.group(1)] = m.group(2).split()
+            sources = [(ROOT / netlist).read_text(encoding="utf-8")]
+            manifest = project.get("netlistManifest")
+            if manifest:
+                check_path(manifest, "project.netlistManifest")
+                if (ROOT / manifest).is_file():
+                    files = json.loads((ROOT / manifest).read_text(encoding="utf-8"))["files"]
+                    if re.findall(r'^include "([^"]+)"', sources[0], re.M) != list(files):
+                        err("顶层子电路引用与前仿清单不一致")
+                    for name, source in files.items():
+                        check_path(source["path"], name)
+                        path = ROOT / source["path"]
+                        if path.is_file():
+                            raw = path.read_bytes().replace(b"\r\n", b"\n")
+                            if hashlib.sha256(raw).hexdigest() != source["sha256"]:
+                                err(f"{name} 与前仿清单 SHA-256 不一致")
+                            sources.append(raw.decode("utf-8"))
+            for text in sources:
+                for line in text.splitlines():
+                    m = re.match(r"\s*subckt\s+(\w+)\s+\(?([^)]*)\)?", line.split("//")[0])
+                    if m:
+                        if m.group(1) in ports:
+                            err(f"子电路重复定义 {m.group(1)}")
+                        ports[m.group(1)] = m.group(2).split()
             for m in data.get("modules", []):
                 for entry in m.get("subckts", []):
                     for part in entry.split("·"):

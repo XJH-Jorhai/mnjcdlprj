@@ -4,458 +4,549 @@
     "name": "8-bit 10 MS/s Differential Monotonic SAR ADC",
     "title": "TSMC 180nm 8-bit 10 MS/s 全差分单调开关 SAR ADC",
     "process": "TSMC 180nm CMOS (1.8 V)",
-    "course": "混合信号集成电路课程设计 · 全定制前仿 + 版图 + PEX 后仿",
-    "currentWeek": 1,
-    "totalWeeks": 4,
-    "currentStage": "B+C 三角混合前仿数字捕获通过，TT / FF 独立回踢待优化，待接真实 A。C 版图 0.037848 mm²，预检通过，待 Calibre 签核及 W1 严格时序复验。",
-    "lastUpdated": "2026-12-28",
+    "course": "混合信号集成电路课程设计 · 晶体管级前仿与实验报告",
+    "currentWeek": 2,
+    "totalWeeks": 2,
+    "currentStage": "ABC 顶层前仿完成，576 帧数字捕获一致。课程报告待核对署名和递交。",
+    "lastUpdated": "2027-01-01",
     "repoUrl": "https://github.com/XJH-Jorhai/mnjcdlprj",
     "defaultBranch": "main",
     "assetBase": "../",
     "metricsSummary": "sim/outputs/metrics_summary.json",
-    "reportPdf": "docs/SAR_ADC_Design_Report_v1.pdf",
-    "netlist": "netlist/sar_adc_8b_template.scs",
+    "reportPdf": "docs/SAR_ADC_Course_PreSim.pdf",
+    "netlist": "netlist/top/sar_adc_8b.scs",
     "fs_Hz": 10000000,
     "keySpecs": [
-      { "label": "分辨率", "value": "8 bit" },
-      { "label": "采样率", "value": "10 MS/s（保底 5 MS/s）" },
-      { "label": "主时钟", "value": "100 MHz" },
-      { "label": "电源 / 基准", "value": "1.8 V" },
-      { "label": "差分满摆幅", "value": "3.6 Vpp" },
-      { "label": "1 LSB", "value": "14.06 mV" },
-      { "label": "单位电容 Cu", "value": "20 fF（行为基准）" },
-      { "label": "单边总电容", "value": "基准 2.56 pF，摸底 4.557 / 5.231 pF" }
-    ]
+      {"label": "分辨率", "value": "8 bit"},
+      {"label": "采样率", "value": "10 MS/s"},
+      {"label": "主时钟", "value": "100 MHz"},
+      {"label": "电源 / 基准", "value": "1.8 V"},
+      {"label": "差分满摆幅", "value": "3.6 Vpp"},
+      {"label": "1 LSB", "value": "14.06 mV"},
+      {"label": "单位电容 Cu", "value": "35.59 fF（典型 MIM，TT）"},
+      {"label": "单边总电容", "value": "4.56 pF（典型） / 5.23 pF（高容）"}
+    ],
+    "netlistManifest": "netlist/top/baseline.json"
   },
-
   "metrics": [
-    { "key": "sndr", "label": "SNDR", "unit": "dB", "digits": 2, "target": { "op": ">=", "value": 47.5 } },
-    { "key": "sfdr", "label": "SFDR", "unit": "dB", "digits": 2, "target": { "op": ">=", "value": 55 } },
-    { "key": "enob", "label": "ENOB", "unit": "bit", "digits": 2, "target": { "op": ">=", "value": 7.6 }, "targetByStage": { "postsim": 7.2 }, "targetText": "≥ 7.6（前仿）/ ≥ 7.2（后仿）" },
-    { "key": "dnl", "label": "Max |DNL|", "unit": "LSB", "digits": 4, "target": { "op": "<", "value": 0.5 } },
-    { "key": "inl", "label": "Max |INL|", "unit": "LSB", "digits": 4, "target": { "op": "<", "value": 1 } },
-    { "key": "power_uW", "label": "平均功耗", "unit": "μW", "digits": 1, "target": { "op": "<", "value": 1200 } },
-    { "key": "fom_pJ", "label": "Walden FoM", "unit": "pJ/step", "digits": 3, "target": { "op": "<", "value": 0.6 }, "auto": "walden", "note": "未填写时由 平均功耗 / (fs · 2^ENOB) 自动计算" }
+    {"key": "sndr", "label": "SNDR", "unit": "dB", "digits": 2, "target": {"op": ">=", "value": 47.5}},
+    {"key": "sfdr", "label": "SFDR", "unit": "dB", "digits": 2, "target": {"op": ">=", "value": 55}},
+    {"key": "enob", "label": "ENOB", "unit": "bit", "digits": 2, "target": {"op": ">=", "value": 7.6}, "targetText": "≥ 7.6"},
+    {"key": "dnl", "label": "Max |DNL|", "unit": "LSB", "digits": 4, "target": {"op": "<", "value": 0.5}},
+    {"key": "inl", "label": "Max |INL|", "unit": "LSB", "digits": 4, "target": {"op": "<", "value": 1}},
+    {"key": "power_uW", "label": "平均功耗", "unit": "μW", "digits": 1, "target": {"op": "<", "value": 1200}},
+    {
+      "key": "fom_pJ",
+      "label": "Walden FoM",
+      "unit": "pJ/step",
+      "digits": 3,
+      "target": {"op": "<", "value": 0.6},
+      "auto": "walden",
+      "note": "未填写时由 平均功耗 / (fs · 2^ENOB) 自动计算"
+    }
   ],
-
   "stages": [
     {
-      "id": "ideal", "short": "理想行为", "label": "理想行为级", "sub": "Python · N=1024 相干采样", "status": "done",
-      "sndr": 49.99, "sfdr": 64.01, "enob": 8.01, "dnl": 0.0, "inl": 0.0, "power_uW": null, "fom_pJ": null,
+      "id": "ideal",
+      "short": "理想行为",
+      "label": "理想行为级",
+      "sub": "Python · N=1024 相干采样",
+      "status": "done",
+      "sndr": 49.99,
+      "sfdr": 64.01,
+      "enob": 8.01,
+      "dnl": 0.0,
+      "inl": 0.0,
+      "power_uW": null,
+      "fom_pJ": null,
       "note": "理想 8-bit 量化器，SNR 50.00 dB / THD 75.97 dB"
     },
     {
-      "id": "nonideal", "short": "非理想", "label": "非理想行为级", "sub": "σcu = 1% · 30 次蒙特卡洛", "status": "done",
-      "sndr": null, "sfdr": null, "enob": { "value": 7.98, "pm": 0.01 }, "dnl": 0.0605, "inl": 0.0879, "power_uW": null, "fom_pJ": null,
+      "id": "nonideal",
+      "short": "非理想",
+      "label": "非理想行为级",
+      "sub": "σcu = 1% · 30 次蒙特卡洛",
+      "status": "done",
+      "sndr": null,
+      "sfdr": null,
+      "enob": {"value": 7.98, "pm": 0.01},
+      "dnl": 0.0605,
+      "inl": 0.0879,
+      "power_uW": null,
+      "fom_pJ": null,
       "note": "131072 点斜坡静态测试，无缺码"
     },
     {
-      "id": "presim", "short": "前仿", "label": "全晶体管前仿", "sub": "Spectre Pre-Sim · TT/SS/FF", "status": "pending",
-      "sndr": null, "sfdr": null, "enob": null, "dnl": null, "inl": null, "power_uW": null, "fom_pJ": null,
-      "note": ""
-    },
-    {
-      "id": "postsim", "short": "后仿", "label": "全芯片后仿", "sub": "Calibre PEX · C+CC", "status": "pending",
-      "sndr": null, "sfdr": null, "enob": null, "dnl": null, "inl": null, "power_uW": null, "fom_pJ": null,
-      "note": ""
+      "id": "presim",
+      "short": "前仿",
+      "label": "全晶体管前仿",
+      "sub": "TT 27 °C · 256 点 · 4.5703125 MHz",
+      "status": "done",
+      "sndr": 50.08415580438199,
+      "sfdr": 62.16814154252831,
+      "enob": 8.027268406043522,
+      "dnl": null,
+      "inl": null,
+      "power_uW": 419.9247840010577,
+      "fom_pJ": null,
+      "note": "TT 动态值取 B 的 256 点记录。三角分段阶梯的 |DNL| / |INL| 条件上界为 0.434 / 0.431 LSB，未作密集码密度测试。",
+      "fs_Hz": 10000000
     }
   ],
-
   "powerDomains": [
-    { "domain": "模拟域", "nets": "avdd (1.8 V) / agnd", "users": "自举开关、比较器" },
-    { "domain": "基准域", "nets": "vref (1.8 V) / vss_dac", "users": "CDAC 底极板反相器驱动（顶层测试与 avdd/agnd 短接，版图独立星型走线）" },
-    { "domain": "数字域", "nets": "dvdd (1.8 V) / dgnd", "users": "SAR 控制逻辑" }
+    {"domain": "模拟域", "nets": "avdd (1.8 V) / agnd", "users": "自举开关、比较器"},
+    {"domain": "基准域", "nets": "vref (1.8 V) / vss_dac", "users": "两组底板驱动和固定底板，独立电源计量"},
+    {"domain": "数字域", "nets": "dvdd (1.8 V) / dgnd", "users": "SAR 控制逻辑"}
   ],
-
   "interfaces": [
-    { "signal": "vip, vin", "from": "外部", "to": "A", "level": "0 ~ 1.8 V，Vcm = 0.9 V", "timing": "差分模拟输入，满摆幅 3.6 Vpp" },
-    { "signal": "vtop_p, vtop_n", "from": "A", "to": "B", "level": "模拟电压（敏感高阻节点）", "timing": "CDAC 顶极板，接比较器差分正 / 负输入" },
-    { "signal": "clk", "from": "外部", "to": "C", "level": "100 MHz 方波（0 / 1.8 V）", "timing": "主时钟，周期 10 ns，50% 占空比" },
-    { "signal": "rst", "from": "外部", "to": "C", "level": "高电平有效", "timing": "异步复位，仅在仿真初始释放一次" },
-    { "signal": "smp", "from": "C", "to": "A", "level": "高电平采样（q0、q1 拍为 1）", "timing": "持续 20 ns；1 → 0 下降沿为精确采样时刻" },
-    { "signal": "eval", "from": "C", "to": "B", "level": "eval = (~smp) & (~clk)", "timing": "eval=0 复位预充（5 ns）；eval=1 比较判决（5 ns）" },
-    { "signal": "outp, outn", "from": "B", "to": "C", "level": "互补数字电平（0 / 1.8 V）", "timing": "vtop_p > vtop_n 时 outp=1、outn=0；SR 锁存保持至下一拍" },
-    { "signal": "sp[6:0], sn[6:0]", "from": "C", "to": "A", "level": "0 → 底极板接 vref；1 → 底极板切至 vss", "timing": "sp6/sn6 控制 64C … sp0/sn0 控制 1C；cdac_rst = q1 | rst 在 q1 拍统一清零" },
-    { "signal": "d[7:0]", "from": "C", "to": "外部", "level": "0 / 1.8 V 并行输出", "timing": "q9 → q0 上升沿统一更新并保持整帧（100 ns）" }
+    {"signal": "vip, vin", "from": "外部", "to": "A", "level": "0 ~ 1.8 V，Vcm = 0.9 V", "timing": "差分模拟输入，满摆幅 3.6 Vpp"},
+    {"signal": "vtop_p, vtop_n", "from": "A", "to": "B", "level": "模拟电压（敏感高阻节点）", "timing": "CDAC 顶极板，接比较器差分正 / 负输入"},
+    {"signal": "clk", "from": "外部", "to": "C", "level": "100 MHz 方波（0 / 1.8 V）", "timing": "主时钟，周期 10 ns，50% 占空比"},
+    {"signal": "rst", "from": "外部", "to": "C", "level": "高电平有效", "timing": "异步复位，仅在仿真初始释放一次"},
+    {"signal": "smp", "from": "C", "to": "A", "level": "高电平采样（q0、q1 拍为 1）", "timing": "持续 20 ns；1 → 0 下降沿为精确采样时刻"},
+    {"signal": "eval", "from": "C", "to": "B", "level": "eval = (~smp) & (~clk)", "timing": "eval=0 复位预充（5 ns）；eval=1 比较判决（5 ns）"},
+    {"signal": "outp, outn", "from": "B", "to": "C", "level": "互补数字电平（0 / 1.8 V）", "timing": "vtop_p > vtop_n 时 outp=1、outn=0；SR 锁存保持至下一拍"},
+    {
+      "signal": "sp[6:0], sn[6:0]",
+      "from": "C",
+      "to": "C",
+      "level": "C 内部控制。0 接 vref，1 接 vss_dac",
+      "timing": "sp6/sn6 控制 64C … sp0/sn0 控制 1C；cdac_rst = q1 | rst 在 q1 拍统一清零"
+    },
+    {"signal": "d[7:0]", "from": "C", "to": "外部", "level": "0 / 1.8 V 并行输出", "timing": "q9 → q0 上升沿统一更新并保持整帧（100 ns）"},
+    {"signal": "pre", "level": "0 / 1.8 V", "timing": "外部预充，周期 100 ns，延迟 17 ns，脉宽 75.5 ns", "to": "A", "from": "外部"},
+    {"signal": "bpp[6:0], bpn[6:0]", "level": "vref / vss_dac", "timing": "每侧 64、32、16、8、4、2、1 单位 MIM 的底板", "to": "A", "from": "C"}
   ],
-
   "modules": [
     {
-      "id": "role_a", "role": "角色 A", "short": "A",
+      "id": "role_a",
+      "role": "角色 A",
+      "short": "A",
       "name": "自举开关 + 8-bit CDAC",
       "nameEn": "Bootstrapped Switch + CDAC",
-      "owner": "",
-      "lib": "cadence/lib_fe_a", "branch": "feat/role-a-fe", "assetsDir": "docs/assets/role_a",
-      "status": "pending",
-      "summary": "两路栅压自举采样开关与 2 × 128Cu 差分单调 CDAC；第 1–2 周兼任 Verilog-A 顶层闭环与相干采样 testbench。",
-      "subckts": [
-        "bootstrapped_sw (vi vo smp vdd vss)",
-        "cdac_8b_single (top s6 s5 s4 s3 s2 s1 s0 vref vss)"
-      ],
+      "owner": "角色 A",
+      "lib": "cadence/lib_fe_a",
+      "branch": "main",
+      "assetsDir": "docs/assets/role_a",
+      "status": "integrated",
+      "summary": "R06P4W12 独立网表，双侧 128 单位 MIM。开关保护管、上拉管、主开关宽度为 0.6 / 4 / 12 µm。",
+      "subckts": ["bootstrap_sw_a (vin vout pre smp VDD agnd)", "cdac_array_diff (vtop_p vtop_n bpp6 bpp5 bpp4 bpp3 bpp2 bpp1 bpp0 bpn6 bpn5 bpn4 bpn3 bpn2 bpn1 bpn0 vref)"],
       "ports": [
-        { "name": "vip, vin", "dir": "in", "desc": "差分模拟输入，0 ~ 1.8 V，Vcm = 0.9 V" },
-        { "name": "smp", "dir": "in", "desc": "高电平采样（来自 C），1 → 0 下降沿为采样时刻" },
-        { "name": "sp[6:0], sn[6:0]", "dir": "in", "desc": "0 → 底极板接 vref；1 → 底极板切至 vss（sp6 控制 64C）" },
-        { "name": "vtop_p, vtop_n", "dir": "out", "desc": "CDAC 顶极板，送比较器差分输入（高阻敏感节点）" },
-        { "name": "vref, vss_dac", "dir": "supply", "desc": "基准域，供底极板反相器驱动" },
-        { "name": "avdd, agnd", "dir": "supply", "desc": "模拟域，供自举开关" }
+        {"name": "vip, vin", "dir": "in", "desc": "差分模拟输入，0 ~ 1.8 V，Vcm = 0.9 V"},
+        {"name": "pre", "dir": "in", "desc": "测试台提供的预充信号"},
+        {"name": "smp", "dir": "in", "desc": "高电平采样（来自 C），1 → 0 下降沿为采样时刻"},
+        {"name": "bpp[6:0], bpn[6:0]", "dir": "in", "desc": "来自 C 的实际底板电压"},
+        {"name": "vtop_p, vtop_n", "dir": "out", "desc": "CDAC 顶极板，送比较器差分输入（高阻敏感节点）"},
+        {"name": "vref", "dir": "supply", "desc": "每侧固定一个单位接参考"},
+        {"name": "avdd, agnd", "dir": "supply", "desc": "模拟域，供自举开关"}
       ],
       "specs": [
-        { "item": "自举开关 SFDR", "target": "≥ 65 dB", "method": "2.56 pF 负载、fin ≈ 4.53 MHz 满摆幅 FFT", "status": "pending", "measured": null },
-        { "item": "跟踪相 VGS 恒定度", "target": "1.65 ~ 1.80 V", "method": "全输入范围扫描，防止 Ron 调制产生 HD3", "status": "pending", "measured": null },
-        { "item": "器件端间最大耐压", "target": "≤ 1.85 V", "method": "检查 Mlink 的 VSG 与 MT3 N-well 电位", "status": "pending", "measured": null },
-        { "item": "采样建立时间常数 τ", "target": "< 1.0 ns", "method": "q1 有效建立窗 10 ns（总采样窗 20 ns）内 N ≥ 10，要求 Ron < 390 Ω", "status": "pending", "measured": null },
-        { "item": "单位电容 / 总电容", "target": "Cu ≈ 20 fF · Ctot = 2.56 pF", "method": "MIM 最小尺寸与 kT/C 下限核算", "status": "pending", "measured": null },
-        { "item": "单位电容匹配 σcu", "target": "≤ 1%", "method": "共质心 + Dummy 阵列；行为级 MC 对应 ENOB 7.98 bit", "status": "pending", "measured": null },
-        { "item": "顶极板寄生比例 Cp/Ctot", "target": "< 10%（后仿）", "method": "PEX 提取；10% 寄生对应 9.1% 满摆幅衰减", "status": "pending", "measured": null }
+        {"item": "MIM 模型电容", "target": "每侧 128 Cu", "method": "电荷斜坡与网表核对", "status": "pass", "measured": "TT 35.592 fF，SS 高容角 40.861 fF。"},
+        {"item": "四帧满码复位", "target": "SMP 下降前七路均 > 1.793 V", "method": "SS 高容角，零参考串阻", "status": "pass", "measured": "最慢 6.848 ns，单端跟踪 1 mV 最小余量约 162 ps。"},
+        {"item": "器件应力", "target": "需工艺脉冲允许值", "method": "满码复位和自举开启分别检查", "status": "pending", "measured": "VTOP 3.113 V，开启时 |VGS| 2.583 V。未签核寿命。"}
       ]
     },
     {
-      "id": "role_b", "role": "角色 B", "short": "B",
+      "id": "role_b",
+      "role": "角色 B",
+      "short": "B",
       "name": "Strong-ARM 比较器 + SR 锁存器",
       "nameEn": "Strong-ARM Comparator + SR Latch",
-      "owner": "",
-      "lib": "cadence/lib_comp_b", "branch": "feat/role-b-comp", "assetsDir": "docs/assets/role_b",
-      "status": "pending",
-      "summary": "全动态 Strong-ARM 比较器与 NAND2 SR 锁存器；第 3–4 周牵头顶层 Floorplan、版图拼装、Guard Ring 与全芯片 PEX 签核。",
+      "owner": "角色 B",
+      "lib": "cadence/lib_comp_b",
+      "branch": "main",
+      "assetsDir": "docs/assets/role_b",
+      "status": "integrated",
+      "summary": "H2b 动态比较器、3.5 µm MOM 交叉补偿与 NAND 型 SR。W2 已补齐 SR 原理图和符号，闭环使用已核对的前缀版网表。",
       "subckts": [
-        "strong_arm_comp (vip vin eval outp outn vdd vss)"
+        "strong_arm_comp_buf (agnd avdd eval outn outp vin vip)",
+        "strong_arm_core_p (agnd avdd eval raw_n raw_p vin vip)",
+        "sr_latch_nand_buf (agnd avdd outn outp raw_n raw_p)"
       ],
       "ports": [
-        { "name": "vtop_p, vtop_n", "dir": "in", "desc": "比较器差分输入（来自 A 的 CDAC 顶极板）" },
-        { "name": "eval", "dir": "in", "desc": "eval = (~smp) & (~clk)；0 预充复位，1 再生判决" },
-        { "name": "outp, outn", "dir": "out", "desc": "vtop_p > vtop_n 时 outp=1、outn=0；SR 锁存保持至下一拍" },
-        { "name": "avdd, agnd", "dir": "supply", "desc": "模拟域" }
+        {"name": "vtop_p, vtop_n", "dir": "in", "desc": "比较器差分输入（来自 A 的 CDAC 顶极板）"},
+        {"name": "eval", "dir": "in", "desc": "eval = (~smp) & (~clk)；0 预充复位，1 再生判决"},
+        {"name": "outp, outn", "dir": "out", "desc": "vtop_p > vtop_n 时 outp=1、outn=0；SR 锁存保持至下一拍"},
+        {"name": "avdd, agnd", "dir": "supply", "desc": "模拟域"}
       ],
       "specs": [
-        { "item": "常规共模判决延时（Vcm = 0.9 V）", "target": "< 1.0 ns", "method": "ΔVin = ±2 mV，测 eval↑ 到 outp/outn 翻转", "status": "pending", "measured": null },
-        { "item": "全 8 拍共模判决延时（SS 角）", "target": "< 2.5 ns", "method": "扫描 7 mV ~ 0.9 V 全 8 拍共模，重点核查高共模 0.9 V + SS 延时", "status": "pending", "measured": null },
-        { "item": "输入参考热噪声 σnoise", "target": "< 2.5 mVrms", "method": "行为级：≤ 3 mVrms 时 ENOB ≥ 7.68 bit", "status": "pending", "measured": null },
-        { "item": "静态失调（MC 3σ）", "target": "< 15 mV（≈ 1 LSB）", "method": "在相同失配样本下测全 8 拍跨共模失调及其变化，区分固定偏移和码相关误差", "status": "pending", "measured": null },
-        { "item": "差模回踢噪声 Kickback", "target": "< 1 mV", "method": "输入接 2.56 pF 模型，观测 eval 跳变时差模扰动", "status": "pending", "measured": null },
-        { "item": "平均动态功耗", "target": "< 250 μW", "method": "100 MHz、每帧 8 拍有效判决瞬态平均", "status": "pending", "measured": null }
+        {"item": "闭环锁存输出", "target": "0 个 SR 重组错字", "method": "TT / SS 256 点，FF 64 点", "status": "pass", "measured": "576 帧重组一致。低共模和决策边界仍有模拟敏感性。"},
+        {"item": "小差分判决", "target": "区分确定性和统计结果", "method": "SS 码 182 的末拍", "status": "pending", "measured": "判决前差分约 −28 μV。未验证整机失配和噪声良率。"}
       ]
     },
     {
-      "id": "role_c", "role": "角色 C", "short": "C",
+      "id": "role_c",
+      "role": "角色 C",
+      "short": "C",
       "name": "同步 SAR 逻辑 + 驱动 + 报告",
       "nameEn": "8-bit Sync SAR Logic + Drivers",
-      "owner": "",
-      "lib": "cadence/lib_logic_c", "branch": "feat/role-c-logic", "assetsDir": "docs/assets/role_c",
-      "status": "presim",
-      "summary": "INV / NAND2 / NOR2 / DFF 等高标准单元、10 拍同步 SAR 控制逻辑与双侧底极板分级反相器驱动链（W1 PARTIAL，功能、建立、功耗通过，T2 严格交点脉宽与总线保持窗待复验；W2 1,166 管混合闭环通过；W3 8/8 原生版图 KLayout 预检通过、待 Calibre 签核）；负责四阶段数据汇总与最终报告 / 答辩 PPT。",
+      "owner": "角色 C",
+      "lib": "cadence/lib_logic_c",
+      "branch": "main",
+      "assetsDir": "docs/assets/role_c",
+      "status": "integrated",
+      "summary": "10 拍同步 SAR 和两组 7 路驱动，最高位 8/16 µm。保留原 eval 时序。早期 B+C 混合测试和等高版图见历史资料。",
       "subckts": [
-        "sar_logic_8b_sync (clk rst outp outn smp eval sp6..sp0 sn6..sn0 d7..d0 dvdd dgnd)",
-        "cdac_drv_7b (s6..s0 bp6..bp0 vref vss_dac)",
-        "inv · nand2 · nor2 · tg · dff_rst · dff_en"
+        "sar_logic_8b_sync (clk rst outp outn smp eval sp6 sp5 sp4 sp3 sp2 sp1 sp0 sn6 sn5 sn4 sn3 sn2 sn1 sn0 d7 d6 d5 d4 d3 d2 d1 d0 dvdd dgnd)",
+        "cdac_drv_7b (s6 s5 s4 s3 s2 s1 s0 bp6 bp5 bp4 bp3 bp2 bp1 bp0 vref vss_dac)"
       ],
       "ports": [
-        { "name": "clk", "dir": "in", "desc": "100 MHz 主时钟，周期 10 ns" },
-        { "name": "rst", "dir": "in", "desc": "高电平有效异步复位" },
-        { "name": "outp, outn", "dir": "in", "desc": "比较器判决结果（来自 B）" },
-        { "name": "smp", "dir": "out", "desc": "q0、q1 拍为 1（20 ns 采样窗），寄存输出防毛刺" },
-        { "name": "eval", "dir": "out", "desc": "eval = (~smp) & (~clk)" },
-        { "name": "sp[6:0], sn[6:0]", "dir": "out", "desc": "正判决置 sp、负判决置 sn；cdac_rst = q1 | rst 清零" },
-        { "name": "d[7:0]", "dir": "out", "desc": "q9 → q0 上升沿统一更新，标称保持一帧，严格交点保持窗待复验" },
-        { "name": "dvdd, dgnd", "dir": "supply", "desc": "数字域" }
+        {"name": "clk", "dir": "in", "desc": "100 MHz 主时钟，周期 10 ns"},
+        {"name": "rst", "dir": "in", "desc": "高电平有效异步复位"},
+        {"name": "outp, outn", "dir": "in", "desc": "比较器判决结果（来自 B）"},
+        {"name": "smp", "dir": "out", "desc": "q0、q1 拍为 1（20 ns 采样窗），寄存输出防毛刺"},
+        {"name": "eval", "dir": "out", "desc": "eval = (~smp) & (~clk)"},
+        {"name": "d[7:0]", "dir": "out", "desc": "q9 → q0 上升沿统一更新，标称保持一帧，严格交点保持窗待复验"},
+        {"name": "dvdd, dgnd", "dir": "supply", "desc": "数字域"},
+        {"name": "bpp[6:0], bpn[6:0]", "dir": "out", "desc": "两侧反相驱动器输出"},
+        {"name": "vref, vss_dac", "dir": "supply", "desc": "独立底板参考域"}
       ],
       "specs": [
-        { "item": "H2b + SAR 接口捕获", "target": "0 错拍、0 数字捕获错误", "method": "1.8 V，三角 10 MS/s，真实 B+C 与理想 A，N=64、M=29、Cu=35.60 fF", "status": "pass", "measured": "1,536 拍全部正确，最小裕量 3.451 ns。TT / FF 独立回踢超标，另行跟进。" },
-        { "item": "码中心与数字捕获验证", "target": "0 ~ 255 全码正确", "method": "cdac_rst = q1 | rst，逐拍核对判决与锁存。W1 严格时序另行复验", "status": "pass", "measured": "20 fF 基准的 256 个码中心全部命中，混合闭环 ENOB 8.1189 bit，数字与驱动 241.4 μW" },
-        { "item": "时序总延时（SS 角，85 °C）", "target": "tck2q + tdrv < 1.5 ns", "method": "为 CDAC 建立留出 > 3.5 ns（半周期 5 ns）", "status": "pass", "measured": "0.737 ns（dff_rst 0.214 ns，余量 0.763 ns）" },
-        { "item": "64C 底极板建立时间", "target": "< 3.0 ns（误差 < 0.5 LSB）", "method": "W1 顶板接地、1.28 pF 单测，底板从 1.8 V 切至 0 V", "status": "pass", "measured": "1.524 ns（< 7 mV，SS 85°C，余量 1.476 ns）" },
-        { "item": "数字 + 驱动总动态功耗", "target": "< 800 μW", "method": "100 MHz 瞬态平均功耗", "status": "pass", "measured": "TT 249.2 μW / FF 259.7 μW（逻辑 66% + 驱动 34%）" },
-        { "item": "版图规范", "target": "等高标准单元 + Guard Ring", "method": "共享 dvdd/dgnd 轨，外围双层保护环", "status": "running", "measured": "8/8 原生版图，双驱动实例合计 0.037848 mm² / 1,166 管（KLayout 0 违例/LVS MATCH，待 Calibre 签核）" }
+        {"item": "真实 ABC 逐拍捕获", "target": "无时序异常", "method": "按各角接收建立预算扣减", "status": "pass", "measured": "4,608 拍均满足，SS 最小余量 3.423 ns。"},
+        {"item": "底板驱动选择", "target": "七路及时恢复", "method": "SS 高容角满码和翻转", "status": "pass", "measured": "M20 快 0.463 ns，跟踪余量近似不变，保留原驱动。"}
       ]
     },
     {
-      "id": "top", "role": "公共", "short": "TOP",
-      "name": "顶层集成与 PEX 签核",
-      "nameEn": "Top Integration & PEX",
-      "owner": "第 1–2 周 角色 A · 第 3–4 周 角色 B",
-      "lib": "cadence/lib_top", "branch": "main（Gate 2 交接）", "assetsDir": "docs/assets/role_b",
-      "status": "pending",
-      "summary": "sar_adc_8b_top、tb_top、Verilog-A 与 config 视图；Gate 2 由 A 提交合并后交 B 继续 floorplan、顶层版图拼装与后仿 config。",
-      "subckts": [
-        "sar_adc_8b_top (vip vin clk rst d7 d6 d5 d4 d3 d2 d1 d0 vdd vref vss)"
-      ],
+      "id": "top",
+      "role": "公共",
+      "short": "TOP",
+      "name": "整机前仿与实验报告",
+      "nameEn": "ADC pre-layout simulation",
+      "owner": "A / B / C",
+      "lib": "netlist/top",
+      "branch": "main",
+      "assetsDir": "docs/assets/role_b",
+      "status": "integrated",
+      "summary": "R06P4W12 + H2b + 原驱动与直接 eval。课程交付止于前仿和报告。",
+      "subckts": ["sar_adc_8b (vip vin pre clk rst d7 d6 d5 d4 d3 d2 d1 d0 avdd agnd dvdd dgnd vref vss_dac)"],
       "ports": [
-        { "name": "vip, vin", "dir": "in", "desc": "差分模拟输入" },
-        { "name": "clk, rst", "dir": "in", "desc": "主时钟与高有效复位" },
-        { "name": "d[7:0]", "dir": "out", "desc": "并行数字输出" },
-        { "name": "vdd, vref, vss", "dir": "supply", "desc": "顶层测试时短接，版图内按三电源域独立走线" }
+        {"name": "vip, vin", "dir": "in", "desc": "差分模拟输入"},
+        {"name": "pre", "dir": "in", "desc": "外部预充"},
+        {"name": "clk, rst", "dir": "in", "desc": "主时钟与高有效复位"},
+        {"name": "d[7:0]", "dir": "out", "desc": "并行数字输出"},
+        {"name": "avdd, agnd, dvdd, dgnd, vref, vss_dac", "dir": "supply", "desc": "模拟、数字、参考分别计量"}
       ],
       "specs": [
-        { "item": "前仿 ENOB", "target": "≥ 7.6 bit（SNDR ≥ 47.5 dB）", "method": "64/128 点相干 FFT，TT/SS/FF 工艺角", "status": "pending", "measured": null },
-        { "item": "后仿 ENOB", "target": "≥ 7.2 bit", "method": "全芯片 PEX：先纯 C 验功能，再 C+CC 测精度", "status": "pending", "measured": null },
-        { "item": "总功耗", "target": "< 1.2 mW", "method": "10 MS/s 瞬态平均（Walden FoM < 0.6 pJ/step）", "status": "pending", "measured": null },
-        { "item": "物理验证", "target": "Calibre DRC = 0 · LVS = Correct", "method": "顶层拼装后整体验证", "status": "pending", "measured": null }
+        {
+          "item": "整机动态指标",
+          "target": "ENOB ≥ 7.6，SNDR ≥ 47.5 dB，SFDR ≥ 55 dB",
+          "method": "TT / SS 256 点，FF 64 点",
+          "status": "pass",
+          "measured": "三组最低值分别为 8.027 bit、50.08 dB、59.06 dB。"
+        },
+        {"item": "三支路功耗", "target": "< 1200 μW", "method": "1.8 V，10 MS/s", "status": "pass", "measured": "最大 436.70 μW，未计外部激励与参考源电路。"},
+        {"item": "静态区间筛查", "target": "|DNL| < 0.5、|INL| < 1 LSB", "method": "每角 544 个电平，假设单调、可重复", "status": "pass", "measured": "覆盖 256 码，最坏上界 0.434 / 0.431 LSB。"}
       ]
     }
   ],
-
   "gates": [
     {
-      "id": "gate1", "week": 1, "days": "Day 1–7", "title": "Gate 1 · 行为与子模块前仿",
-      "criteria": "Verilog-A 顶层理想 ENOB ≈ 7.9 ~ 8.0 bit；三子模块各自前仿全部达标",
-      "status": "active", "signedDate": null, "tag": null,
-      "tasks": {
-        "role_a": [
-          { "text": "Day 1–2 搭好极简 Verilog-A 顶层闭环（comp / sar_logic / sw 理想模型）", "done": false },
-          { "text": "自举开关原理图 + 线性度前仿（SFDR、VGS 恒定度、耐压）", "done": false },
-          { "text": "8-bit 差分 CDAC 原理图 + 建立前仿", "done": false }
-        ],
-        "role_b": [
-          { "text": "Strong-ARM + SR 锁存器原理图", "done": false },
-          { "text": "覆盖 7 mV ~ 0.9 V 全 8 拍，重点核查 0.9 V + SS 延时与跨共模失调", "done": false },
-          { "text": "热噪声、回踢与 MC 失调仿真", "done": false }
-        ],
-        "role_c": [
-          { "text": "INV / NAND2 / NOR2 / DFF 四个标准单元原理图（16 OA 视图 0 Error）", "done": true },
-          { "text": "10 拍同步 SAR 逻辑与底极板驱动链原理图", "done": true },
-          { "text": "W1 拍序功能、SS 85°C 接地负载建立（1.524 ns）与 TT 100 MHz 功耗（249.2 μW）通过", "done": true },
-          { "text": "W1 T2 严格交点检查未通过，待接入 A/B 后按接收端建立与保持时间复验", "done": false }
-        ]
-      }
+      "id": "gate1",
+      "week": 1,
+      "days": "",
+      "title": "Gate 1 · 模块接入",
+      "criteria": "三个角色的电路网表可共同例化，接口与参考方向已核实。",
+      "status": "done",
+      "signedDate": null,
+      "tag": "",
+      "tasks": {"role_a": [{"text": "实际 MIM 阵列和优化开关接入", "done": true}], "role_b": [{"text": "交付 H2b 网表及 W2 OA 库", "done": true}], "role_c": [{"text": "验证时序、捕获与双侧驱动", "done": true}]}
     },
     {
-      "id": "gate2", "week": 2, "days": "Day 8–14", "title": "Gate 2 · 混合替换与前仿冻结",
-      "criteria": "全晶体管前仿 ENOB ≥ 7.5 ~ 7.6 bit；冻结原理图，不再大改拓扑",
-      "status": "pending", "signedDate": null, "tag": "v1-pre-sim",
+      "id": "gate2",
+      "week": 2,
+      "days": "",
+      "title": "Gate 2 · 整机前仿与报告",
+      "criteria": "按统一网表复核前仿。报告列明性能、测试边界和风险，补齐署名后递交。",
+      "status": "active",
+      "signedDate": null,
+      "tag": "",
       "tasks": {
-        "role_a": [
-          { "text": "按 B → A → C 顺序逐级替换进顶层跑混合仿真", "done": false },
-          { "text": "全合体 64/128 点 FFT 与 TT/SS/FF 工艺角", "done": false }
-        ],
-        "role_b": [
-          { "text": "协助混合替换 Debug（低共模与回踢）", "done": false },
-          { "text": "Day 14 牵头敲定顶层 Floorplan 与出线层", "done": false }
-        ],
-        "role_c": [
-          { "text": "接入顶层完成全晶体管联调", "done": false },
-          { "text": "用 eval_cadence_csv.py 导出前仿频谱与功耗数据", "done": false }
-        ]
-      }
-    },
-    {
-      "id": "gate3", "week": 3, "days": "Day 15–21", "title": "Gate 3 · 顶层 DRC/LVS 与局部 PEX",
-      "criteria": "顶层 Calibre DRC = 0、LVS = Correct；CDAC 与比较器局部后仿无明显掉点",
-      "status": "pending", "signedDate": null, "tag": "v2-layout-lvs",
-      "tasks": {
-        "role_a": [
-          { "text": "CDAC 共质心 / 对称 MIM 阵列 + 外围 Dummy 环", "done": false },
-          { "text": "自举开关版图，过 DRC/LVS", "done": false },
-          { "text": "优先提 C+CC 局部后仿", "done": false }
-        ],
-        "role_b": [
-          { "text": "比较器严格镜像对称版图，过 DRC/LVS", "done": false },
-          { "text": "优先提 C+CC 局部后仿", "done": false },
-          { "text": "Day 20–21 牵头顶层拼装与 Guard Ring", "done": false }
-        ],
-        "role_c": [
-          { "text": "6 个等高标准单元版图（15.60 μm 行高，KLayout 6/6 LVS MATCH）", "done": true },
-          { "text": "拼出 SAR 逻辑（228×147.6 μm）与驱动（46×45.6 μm）+ 双层 Guard Ring，待 Calibre 授权签核", "done": true },
-          { "text": "配合顶层拼装", "done": false }
-        ]
-      }
-    },
-    {
-      "id": "gate4", "week": 4, "days": "Day 22–28", "title": "Gate 4 · 全芯片后仿交付",
-      "criteria": "全芯片后仿 ENOB ≥ 7.2 bit，完成完整 Top-Down 闭环交付",
-      "status": "pending", "signedDate": null, "tag": null,
-      "tasks": {
-        "role_a": [
-          { "text": "协助分析后仿寄生衰减（掉点优先修 CDAC 顶极板走线）", "done": false }
-        ],
-        "role_b": [
-          { "text": "全芯片 PEX：先纯 C 验功能，再 C+CC 测精度", "done": false },
-          { "text": "最终后仿 FFT 与功耗", "done": false }
-        ],
-        "role_c": [
-          { "text": "汇总四阶段对比表（理想 → 非理想 → 前仿 → 后仿）", "done": false },
-          { "text": "定稿最终报告与答辩 PPT", "done": false }
-        ]
+        "role_a": [{"text": "复核满码复位与开关端间电压", "done": true}],
+        "role_b": [{"text": "长记录和斜坡前仿交接", "done": true}],
+        "role_c": [{"text": "复算频谱、静态区间及逐拍时序", "done": true}, {"text": "生成课程报告 PDF", "done": true}, {"text": "全组核对姓名、学号和专业，递交课程报告", "done": false}]
       }
     }
   ],
-
   "decisions": [
     {
-      "id": "ADR-001", "date": "2026-12-08", "category": "架构",
+      "id": "ADR-001",
+      "date": "2026-12-08",
+      "category": "架构",
       "title": "架构定型：8-bit 顶极板采样 + 单调开关（Liu 2010）",
       "context": "需要在 10 MS/s、1.8 V 下以最小电容与最简驱动实现 8-bit 精度，同时降低切换功耗。",
       "decision": "采用顶极板采样 + 单调电容切换策略，单边电容减半至 128 Cu（Cu = 20 fF，Ctot = 2.56 pF），底极板直接用反相器驱动。",
       "consequence": "理想共模从 D7 的 0.9 V 逐拍减半，到 D0 约 7.03 mV。须覆盖全 8 拍，重点核查高共模 0.9 V + SS 延时和跨共模失调。",
       "roles": ["role_a", "role_b", "role_c"],
-      "refs": [{ "label": "设计报告", "path": "docs/SAR_ADC_Design_Report.md" }]
+      "refs": [{"label": "设计报告", "path": "docs/SAR_ADC_Design_Report.md"}]
     },
     {
-      "id": "ADR-002", "date": "2026-12-08", "category": "可靠性",
+      "id": "ADR-002",
+      "date": "2026-12-08",
+      "category": "可靠性",
       "title": "自举开关耐压加固：Mselect 源端改接 low_plate + 并联 Mtrack_link",
       "context": "原拓扑在 0 ~ 1.8 V 全摆幅输入下，Mlink 的 VSG 可能超过 1.8 V 核器件栅氧耐压。",
       "decision": "在 bootstrapped_sw 中将 Mselect 源端改接 low_plate，并并联 Mtrack_link，使 link_ctl 在 vg 抬升后始终跟随 low_plate (= vi)。",
       "consequence": "全输入范围内 Mlink 的 VSG ≤ 1.8 V；MT3 的隔离 N-well 接 boost（局部最高电位）。前仿需复核启动、体效应与所有端间应力。",
       "roles": ["role_a"],
-      "refs": [{ "label": "网表 bootstrapped_sw", "path": "netlist/sar_adc_8b_template.scs" }]
+      "refs": [{"label": "网表 bootstrapped_sw", "path": "netlist/sar_adc_8b_template.scs"}]
     },
     {
-      "id": "ADR-003", "date": "2026-12-08", "category": "时序",
+      "id": "ADR-003",
+      "date": "2026-12-08",
+      "category": "时序",
       "title": "末拍锁存防冒险：cdac_rst = q1 | rst",
       "context": "若在 smp 期间清零 CDAC 控制寄存器，q9 → q0 上升沿锁存输出字 d[7:0] 时存在保持时间竞争。",
       "decision": "SAR 逻辑新增 cdac_rst = q1 | rst，在第 2 个采样拍（q1）清零 CDAC 控制寄存器 XP/XN。",
       "consequence": "将底极板复位与 q9 → q0 锁存错开一拍。10 MS/s 下 q1 标称窗口为 10 ns，需扣除复位链延时并复验接收端保持时间。",
       "roles": ["role_c"],
-      "refs": [{ "label": "网表 sar_logic_8b_sync", "path": "netlist/sar_adc_8b_template.scs" }]
+      "refs": [{"label": "网表 sar_logic_8b_sync", "path": "netlist/sar_adc_8b_template.scs"}]
     },
     {
-      "id": "ADR-004", "date": "2026-12-08", "category": "协作",
+      "id": "ADR-004",
+      "date": "2026-12-08",
+      "category": "协作",
       "title": "仓库防冲突隔离：拆分 4 个独立 Cadence Library",
       "context": "三人并行编辑同一 Cadence 库会产生 .oa 冲突与 .cdslck 锁残留，且 PDK 受授权限制不能入库。",
       "decision": "Cadence 拆分为 lib_fe_a / lib_comp_b / lib_logic_c / lib_top 四个独立库，各自独占写入；.gitignore 严格屏蔽本地 TSMC 180nm PDK 与 *.cdslck 锁文件。",
       "consequence": "跨模块只通过 symbol 实例化；lib_top 在 Gate 2 由 A 交接给 B。",
       "roles": ["role_a", "role_b", "role_c"],
-      "refs": [{ "label": "README · 分工与交接", "path": "README.md" }]
+      "refs": [{"label": "README · 分工与交接", "path": "README.md"}]
     },
     {
-      "id": "ADR-005", "date": "2026-12-08", "category": "规格",
+      "id": "ADR-005",
+      "date": "2026-12-08",
+      "category": "规格",
       "title": "采样率升级：1 MS/s → 10 MS/s（保底 5 MS/s）",
       "context": "三人组队 4 周下 1 MS/s 余量过大，且高速下才能真正体现自举开关与高速动态比较器的工程价值。",
       "decision": "不增加电容数量（仍为单边 128 Cu），将主时钟提升至 100 MHz（10 MS/s），收紧各模块延时与建立时间预算，并保留 5 MS/s 作为后仿兜底退路。",
       "consequence": "自举开关 τ < 1.0 ns，比较器全 8 拍共模 SS 角延时 < 2.5 ns，64C 底极板建立 < 3.0 ns，总功耗目标调整为 < 1.2 mW（FoM < 0.6 pJ/step）。",
       "roles": ["role_a", "role_b", "role_c"],
-      "refs": [{ "label": "分工与指标细则", "path": "docs/TEAM_PLAN_AND_SPEC.md" }]
+      "refs": [{"label": "分工与指标细则", "path": "docs/TEAM_PLAN_AND_SPEC.md"}]
     },
     {
-      "id": "ADR-006", "date": "2026-12-16", "category": "联调审查",
+      "id": "ADR-006",
+      "date": "2026-12-16",
+      "category": "联调审查",
       "title": "联调前 P0 约束：MIM 最小单元 (~35.6 fF)、全 8 拍共模 (→ 7.03 mV) 与固定输入寄生 (~1%)",
       "context": "角色 B 架构审查与本地工艺库核验发现：mimcap_2p0_sin 4×4 μm 典型值约 35.6 fF；单调切换末拍共模降至 7.03 mV；固定 99% 满量程输入下 2% 顶板寄生即导致 ENOB 跌至 7.337 bit。",
       "decision": "保留单调切换、10 拍逻辑与独立双侧驱动边界；暂缓冻结 20 fF、比较器拓扑与整机时序。A 优先确认本地合法 MIM 单元并收紧采样/寄生预算；B 优先评估 PMOS 输入比较器并覆盖全部 8 拍共模与 SR 匹配；C 待新 Cu 确定后复测真实浮顶板驱动与接收端时序容差。",
       "consequence": "避免 NMOS 比较器低共模失效、MIM 不可实现及寄生削顶三大流片/联调级风险，按 A+C、B+C 并行混合仿真后再冻结 Gate 2。",
       "roles": ["role_a", "role_b", "role_c"],
-      "refs": [{ "label": "联调前审查报告", "path": "docs/reviews/2026-12-16/SAR_ADC_联调审查.md" }]
+      "refs": [{"label": "联调前审查报告", "path": "docs/reviews/2026-12-16/SAR_ADC_联调审查.md"}]
+    },
+    {
+      "id": "ADR-007",
+      "date": "2027-01-01",
+      "category": "交付范围",
+      "title": "统一晶体管级前仿基线，以实验报告结课",
+      "context": "B 补齐 W2 OA 和长记录，实际闭环输入与 C 的联合验证一致。",
+      "decision": "固定 R06P4W12、H2b、原驱动和直接 eval。以课程报告作为本次交付终点。",
+      "consequence": "保留 C 的版图资料作扩展。版图、物理签核和后仿不作为递交前置条件。",
+      "roles": ["role_a", "role_b", "role_c"],
+      "refs": [{"label": "版本与复算", "path": "netlist/top/README.md"}]
     }
   ],
-
   "galleryTabs": [
-    { "id": "behavioral", "label": "行为级仿真", "desc": "Python 行为模型（sim/run_behavioral_sim.py）输出，可一键复现。" },
-    { "id": "presim", "label": "晶体管级前仿", "desc": "Spectre 前仿关键波形与频谱，按模块归档到 docs/assets/role_x/。" },
-    { "id": "layout", "label": "版图与物理验证", "desc": "定制版图与 Calibre DRC / LVS 结果。" },
-    { "id": "postsim", "label": "全芯片后仿", "desc": "PEX 后仿频谱与寄生退化分析。" }
+    {"id": "behavioral", "label": "行为级仿真", "desc": "Python 行为模型（sim/run_behavioral_sim.py）输出，可一键复现。"},
+    {"id": "presim", "label": "晶体管级前仿", "desc": "Spectre 前仿关键波形与频谱，按模块归档到 docs/assets/role_x/。"},
+    {"id": "layout", "label": "版图探索（扩展）", "desc": "保留已有 C 版图及独立预检，不代表正式签核。"}
   ],
-
   "gallery": [
+    {"tab": "presim", "title": "三角静态线性度区间", "role": "top", "image": "docs/assets/role_c/ac_followup/linearity.png", "caption": "非均匀阶梯估计边界。"},
+    {"tab": "presim", "title": "开关应力与集中复位", "role": "role_a", "image": "docs/assets/role_c/ac_followup/reset.png", "caption": "SS 高容角满码，比较两版驱动。"},
+    {"tab": "presim", "title": "逐位捕获余量与符号差异", "role": "role_b", "image": "docs/assets/role_b/gate2/capture.png", "caption": "保持符号差异和数字错拍分开统计。"},
+    {"tab": "presim", "title": "TT 和 SS 整机频谱", "role": "top", "image": "docs/assets/role_b/gate2/spectrum.png", "caption": "256 点相干采样，4.5703125 MHz。"},
     {
-      "tab": "behavioral", "title": "10 拍单调逼近收敛波形", "role": "behavioral",
+      "tab": "behavioral",
+      "title": "10 拍单调逼近收敛波形",
+      "role": "behavioral",
       "image": "sim/outputs/fig1_sar_convergence.png",
       "caption": "差分输入 +0.9 V（vip = 1.35 V、vin = 0.45 V）经 8 次单调判决收敛到码 192（11000000b），顶极板电压只降不升。"
     },
     {
-      "tab": "behavioral", "title": "相干采样理想 FFT（N = 1024 / 128）", "role": "behavioral",
+      "tab": "behavioral",
+      "title": "相干采样理想 FFT（N = 1024 / 128）",
+      "role": "behavioral",
       "image": "sim/outputs/fig2_ideal_fft.png",
       "caption": "N = 1024 时 SNDR 49.99 dB、SFDR 64.01 dB、ENOB 8.01 bit；N = 128（Cadence 前仿常用点数）ENOB 8.12 bit，给出前仿 FFT 的参考基线。"
     },
     {
-      "tab": "behavioral", "title": "三合一非理想容差扫描", "role": "behavioral",
+      "tab": "behavioral",
+      "title": "三合一非理想容差扫描",
+      "role": "behavioral",
       "image": "sim/outputs/fig3_nonideality_sweep.png",
       "caption": "电容失配 σcu ≤ 1% 时 ENOB 仅降 0.03 bit；比较器噪声 3 mVrms 时降至 7.68 bit；顶极板寄生 10% 造成 9.1% 满摆幅衰减 —— 由此反推子模块指标。"
     },
     {
-      "tab": "behavioral", "title": "1% 失配下 DNL / INL", "role": "behavioral",
+      "tab": "behavioral",
+      "title": "1% 失配下 DNL / INL",
+      "role": "behavioral",
       "image": "sim/outputs/fig4_dnl_inl.png",
       "caption": "131072 点斜坡测试：Max |DNL| = 0.0605 LSB、Max |INL| = 0.0879 LSB，无缺码；最大误差出现在 MSB 跳变（码 127/128）附近。"
     },
-
-    { "tab": "presim", "title": "自举开关 SFDR 与 VGS 恒定度", "role": "role_a", "image": null,
-      "caption": "目标：2.56 pF 负载、fin ≈ 4.53 MHz 满摆幅输入 SFDR ≥ 65 dB，VGS 保持 1.65 ~ 1.80 V。",
-      "expected": "docs/assets/role_a/bootstrap_sfdr.png" },
-    { "tab": "presim", "title": "比较器全共模延时 / MC 失调", "role": "role_b", "image": null,
-      "caption": "覆盖 7 mV ~ 0.9 V 全 8 拍，重点核查 0.9 V + SS 延时 < 2.5 ns、跨共模失调及 MC 3σ < 15 mV、回踢 < 1 mV。",
-      "expected": "docs/assets/role_b/comp_delay_lowcm_ss.png" },
-    { "tab": "presim", "title": "SAR 10 拍同步时序与输出锁存（SS 85°C）", "role": "role_c", "image": "docs/assets/role_c/sar_timing_ss.png",
+    {
+      "tab": "presim",
+      "title": "SAR 10 拍同步时序与输出锁存（SS 85°C）",
+      "role": "role_c",
+      "image": "docs/assets/role_c/sar_timing_ss.png",
       "caption": "W1 SS 85°C / 100 MHz 下连续三帧 [192, 85, 170] 锁存正确。smp 19.965 ns、eval 5.012 ns、总线稳定窗 99.970 ns，严格交点检查未通过，待接收端复验。",
-      "expected": "docs/assets/role_c/sar_timing_ss.png" },
-    { "tab": "presim", "title": "64C 底极板驱动下降沿建立（SS 85°C）", "role": "role_c", "image": "docs/assets/role_c/cdac_64c_settling_ss.png",
+      "expected": "docs/assets/role_c/sar_timing_ss.png"
+    },
+    {
+      "tab": "presim",
+      "title": "64C 底极板驱动下降沿建立（SS 85°C）",
+      "role": "role_c",
+      "image": "docs/assets/role_c/cdac_64c_settling_ss.png",
       "caption": "W1 SS 85°C、顶板接地、1.28 pF 单测。clk→bp6 50% 延时 0.737 ns（< 1.5 ns），进入 7 mV（0.5 LSB）建立时间 1.524 ns（< 3.0 ns，余量 1.476 ns）。",
-      "expected": "docs/assets/role_c/cdac_64c_settling_ss.png" },
-    { "tab": "presim", "title": "T1 纯理想 Verilog-A 顶层闭环 FFT（N = 64）", "role": "top", "image": "docs/assets/role_c/va_ideal_closedloop_fft.png",
+      "expected": "docs/assets/role_c/cdac_64c_settling_ss.png"
+    },
+    {
+      "tab": "presim",
+      "title": "T1 纯理想 Verilog-A 顶层闭环 FFT（N = 64）",
+      "role": "top",
+      "image": "docs/assets/role_c/va_ideal_closedloop_fft.png",
       "caption": "10 MS/s（N=64, M=19, fin=2.96875 MHz）Spectre 实测 SNDR 50.636 dB、SFDR 56.489 dB、ENOB 8.1189 bit（短窗统计涨落）。4 个模块按套件说明映射到共享模板，512 次判决无错拍。",
-      "expected": "docs/assets/role_c/va_ideal_closedloop_fft.png" },
-    { "tab": "presim", "title": "T2 Role C 真实晶体管混合闭环 FFT（1,166 MOS）", "role": "role_c", "image": "docs/assets/role_c/mixed_role_c_closedloop_fft.png",
+      "expected": "docs/assets/role_c/va_ideal_closedloop_fft.png"
+    },
+    {
+      "tab": "presim",
+      "title": "T2 Role C 真实晶体管混合闭环 FFT（1,166 MOS）",
+      "role": "role_c",
+      "image": "docs/assets/role_c/mixed_role_c_closedloop_fft.png",
       "caption": "TT 27°C、1.8 V 下，真实 SAR 逻辑与双侧驱动接入理想前端，64/64 码字与理想闭环一致（ENOB 8.1189 bit）。正弦输入下数字与驱动平均功耗 241.4 μW，另测 256 个码中心无缺码。",
-      "expected": "docs/assets/role_c/mixed_role_c_closedloop_fft.png" },
-    { "tab": "presim", "title": "新 MIM 负载（40.87 fF）浮顶板建立与 q1 集中复位", "role": "role_c", "image": "docs/assets/role_c/cdac_new_cu_settling_ss.png",
+      "expected": "docs/assets/role_c/mixed_role_c_closedloop_fft.png"
+    },
+    {
+      "tab": "presim",
+      "title": "新 MIM 负载（40.87 fF）浮顶板建立与 q1 集中复位",
+      "role": "role_c",
+      "image": "docs/assets/role_c/cdac_new_cu_settling_ss.png",
       "caption": "SS 85°C / 40.87 fF（单侧 5.231 pF）实测：D7 浮顶板 <1 mV 2.556 ns（裕量 2.444 ns），q1 七路同时复位+重跟踪 <1 mV 5.757 ns（裕量 4.243 ns），现有驱动无需放大；另提示 TT 下 q1 顶板峰值 2.178 V 供 A/B 联调核查。",
-      "expected": "docs/assets/role_c/cdac_new_cu_settling_ss.png" },
-    { "tab": "presim", "title": "近奈奎斯特混合闭环 FFT（Cu=35.6 fF, M=29）", "role": "role_c", "image": "docs/assets/role_c/mixed_role_c_nyquist_fft.png",
+      "expected": "docs/assets/role_c/cdac_new_cu_settling_ss.png"
+    },
+    {
+      "tab": "presim",
+      "title": "近奈奎斯特混合闭环 FFT（Cu=35.6 fF, M=29）",
+      "role": "role_c",
+      "image": "docs/assets/role_c/mixed_role_c_nyquist_fft.png",
       "caption": "10 MS/s、fin=4.53125 MHz、TT 27°C：真实 1,166 管 Role C 混合闭环实测 ENOB 8.0193 bit、SNDR 50.036 dB、SFDR 58.540 dB，0 捕获/拍序错误，数字+双侧驱动总功耗 275.5 μW。",
-      "expected": "docs/assets/role_c/mixed_role_c_nyquist_fft.png" },
-    { "tab": "presim", "title": "真实 H2b + SAR 三角联调", "role": "role_c", "image": "docs/assets/role_c/bc_timing_fft.png",
+      "expected": "docs/assets/role_c/mixed_role_c_nyquist_fft.png"
+    },
+    {
+      "tab": "presim",
+      "title": "真实 H2b + SAR 三角联调",
+      "role": "role_c",
+      "image": "docs/assets/role_c/bc_timing_fft.png",
       "caption": "10 MS/s、4.53125 MHz、理想采样开关与浮顶板阵列。TT / SS / FF 的 ENOB 分别为 7.896 / 8.005 / 7.960 bit。1,536 拍数字捕获无误，实测三电源合计 394.2 至 406.8 μW。",
-      "expected": "docs/assets/role_c/bc_timing_fft.png" },
-    { "tab": "presim", "title": "B+C 浮顶板极性变化与隔离对照", "role": "role_c", "image": "docs/assets/role_c/bc_d2_interaction.png",
+      "expected": "docs/assets/role_c/bc_timing_fft.png"
+    },
+    {
+      "tab": "presim",
+      "title": "B+C 浮顶板极性变化与隔离对照",
+      "role": "role_c",
+      "image": "docs/assets/role_c/bc_d2_interaction.png",
       "caption": "TT 第 4 帧 D2 顶板瞬时过零，需复核底板驱动与比较器输入耦合。另测 2.56 pF 独立回踢，FF 峰值 1.131 mV、TT 峰值 1.007 mV，超出 1 mV 目标。",
-      "expected": "docs/assets/role_c/bc_d2_interaction.png" },
-    { "tab": "presim", "title": "H2b 独立回踢与真实 C 负载", "role": "role_c", "image": "docs/assets/role_c/bc_kickback.png",
+      "expected": "docs/assets/role_c/bc_d2_interaction.png"
+    },
+    {
+      "tab": "presim",
+      "title": "H2b 独立回踢与真实 C 负载",
+      "role": "role_c",
+      "image": "docs/assets/role_c/bc_kickback.png",
       "caption": "每侧 2.56 pF、最大步长 10 ps。FF / TT / SS 超过 1 mV 的拍数分别为 144 / 11 / 0，各测 144 拍。另测 SS 共模 0.9 V、低阻 ±2 mV 的 D7 延时 1.144 ns，待复核。",
-      "expected": "docs/assets/role_c/bc_kickback.png" },
-    { "tab": "presim", "title": "顶层全晶体管前仿 FFT", "role": "top", "image": null,
-      "caption": "目标：64/128 点相干 FFT ENOB ≥ 7.6 bit（SNDR ≥ 47.5 dB），TT/SS/FF 三角。",
-      "expected": "docs/assets/role_a/top_presim_fft.png" },
-
-    { "tab": "layout", "title": "6 个等高标准数字单元版图（15.60 μm）", "role": "role_c", "image": "docs/assets/role_c/stdcells_layout.png",
+      "expected": "docs/assets/role_c/bc_kickback.png"
+    },
+    {
+      "tab": "layout",
+      "title": "6 个等高标准数字单元版图（15.60 μm）",
+      "role": "role_c",
+      "image": "docs/assets/role_c/stdcells_layout.png",
       "caption": "inv/nand2/nor2/tg/dff_rst/dff_en 统一行高 15.60 μm，M1 共享电源轨，36/36 无缝拼接组合通过，KLayout 6/6 LVS MATCH。",
-      "expected": "docs/assets/role_c/stdcells_layout.png" },
-    { "tab": "layout", "title": "8-bit 同步 SAR 控制逻辑版图（228 × 147.6 μm）", "role": "role_c", "image": "docs/assets/role_c/sar_logic_layout.png",
+      "expected": "docs/assets/role_c/stdcells_layout.png"
+    },
+    {
+      "tab": "layout",
+      "title": "8-bit 同步 SAR 控制逻辑版图（228 × 147.6 μm）",
+      "role": "role_c",
+      "image": "docs/assets/role_c/sar_logic_layout.png",
       "caption": "8 行 38 实例（1,138 管）+ M5 电源主干 + 闭合双层保护环；左模拟口右数字口，KLayout 100 项几何/11 阶段天线 0 违例、LVS MATCH（待 Calibre 正式签核）。",
-      "expected": "docs/assets/role_c/sar_logic_layout.png" },
-    { "tab": "layout", "title": "7 路 CDAC 底极板驱动版图（46 × 45.6 μm）", "role": "role_c", "image": "docs/assets/role_c/cdac_drv_layout.png",
+      "expected": "docs/assets/role_c/sar_logic_layout.png"
+    },
+    {
+      "tab": "layout",
+      "title": "7 路 CDAC 底极板驱动版图（46 × 45.6 μm）",
+      "role": "role_c",
+      "image": "docs/assets/role_c/cdac_drv_layout.png",
       "caption": "独立 vref/vss_dac 宽 M5 电源轨与闭合保护环。s6..s0 在右侧，bp6..bp0 在左侧，两列分别按 4.80 μm 等距排列，同位 bp 引脚高出 1.00 μm。KLayout 预检 0 违例，14 管 LVS MATCH。",
-      "expected": "docs/assets/role_c/cdac_drv_layout.png" },
-    { "tab": "layout", "title": "CDAC 共质心 + Dummy 阵列", "role": "role_a", "image": null,
-      "caption": "共质心 / 对称 MIM 阵列，外围 Dummy 环降低边缘失配与顶极板寄生。",
-      "expected": "docs/assets/role_a/cdac_layout.png" },
-    { "tab": "layout", "title": "比较器镜像对称版图", "role": "role_b", "image": null,
-      "caption": "输入对与交叉耦合对严格镜像，降低系统失调。",
-      "expected": "docs/assets/role_b/comp_layout.png" },
-    { "tab": "layout", "title": "顶层 Floorplan", "role": "role_b", "image": null,
-      "caption": "模拟 / 基准 / 数字三电源域划分、Guard Ring 隔离与出线层规划。",
-      "expected": "docs/assets/role_b/top_floorplan.png" },
-    { "tab": "layout", "title": "Calibre DRC / LVS 绿灯", "role": "role_b", "image": null,
-      "caption": "顶层 DRC = 0、LVS = Correct 截图。",
-      "expected": "docs/assets/role_b/top_drc_lvs.png" },
-
-    { "tab": "postsim", "title": "前仿 vs 后仿 FFT 频谱对比", "role": "role_b", "image": null,
-      "caption": "目标：全芯片后仿 ENOB ≥ 7.2 bit。",
-      "expected": "docs/assets/role_b/pre_vs_post_fft.png" },
-    { "tab": "postsim", "title": "寄生退化分析", "role": "role_c", "image": null,
-      "caption": "顶极板寄生、比较器再生时间常数与互连功耗的退化量化。",
-      "expected": "docs/assets/role_c/parasitic_degradation.png" }
+      "expected": "docs/assets/role_c/cdac_drv_layout.png"
+    }
   ],
-
   "documents": [
-    { "id": "report", "group": "核心文档", "title": "设计报告", "desc": "指标推导、架构、子模块设计与验证方案（持续更新）", "path": "docs/SAR_ADC_Design_Report.md" },
-    { "id": "team-plan", "group": "核心文档", "title": "分工方案与接口契约", "desc": "三人分工、接口宪法、子模块指标与 Gate", "path": "docs/TEAM_PLAN_AND_SPEC.md" },
-    { "id": "readme", "group": "核心文档", "title": "仓库说明与协作流程", "desc": "目录导航、分支与签核、命名红线", "path": "README.md" },
-    { "id": "review-20261216", "group": "核心文档", "title": "联调前审查意见（2026-12-16）", "desc": "MIM 35.6 fF、全 8 拍共模、1% 寄生预算与 C 状态核实", "path": "docs/reviews/2026-12-16/SAR_ADC_联调审查.md" },
-    { "id": "dashboard-guide", "group": "核心文档", "title": "看板维护指南", "desc": "如何只改 JSON 更新本网站", "path": "site/README.md" },
-    { "id": "spec-repo", "group": "过程任务书", "title": "仓库初始化", "desc": "目录规范与入库安全红线", "path": "docs/TASK_SPEC_Repo_Setup.md" },
-    { "id": "spec-sim", "group": "过程任务书", "title": "行为级仿真", "desc": "Python 模型、FFT 评估与网表骨架", "path": "docs/TASK_SPEC_Behavioral_Sim.md" },
-    { "id": "spec-dashboard", "group": "过程任务书", "title": "工程看板", "desc": "本网站的建设建议书", "path": "docs/TASK_SPEC_Dashboard_Showcase.md" }
+    {"id": "baseline", "group": "核心文档", "title": "ABC 前仿版本与复算", "desc": "核对三方网表、端口、工况和性能边界", "path": "netlist/top/README.md"},
+    {"id": "report", "group": "核心文档", "title": "设计过程记录", "desc": "保留旧方案和历史工作，递交以课程报告为准。", "path": "docs/SAR_ADC_Design_Report.md"},
+    {"id": "team-plan", "group": "核心文档", "title": "分工方案与接口契约", "desc": "三人分工、接口宪法、子模块指标与 Gate", "path": "docs/TEAM_PLAN_AND_SPEC.md"},
+    {"id": "readme", "group": "核心文档", "title": "仓库说明与协作流程", "desc": "目录导航、分支与签核、命名红线", "path": "README.md"},
+    {
+      "id": "review-20261216",
+      "group": "核心文档",
+      "title": "联调前审查意见（2026-12-16）",
+      "desc": "MIM 35.6 fF、全 8 拍共模、1% 寄生预算与 C 状态核实",
+      "path": "docs/reviews/2026-12-16/SAR_ADC_联调审查.md"
+    },
+    {"id": "dashboard-guide", "group": "核心文档", "title": "看板维护指南", "desc": "如何只改 JSON 更新本网站", "path": "site/README.md"},
+    {"id": "spec-repo", "group": "过程任务书", "title": "仓库初始化", "desc": "目录规范与入库安全红线", "path": "docs/TASK_SPEC_Repo_Setup.md"},
+    {"id": "spec-sim", "group": "过程任务书", "title": "行为级仿真", "desc": "Python 模型、FFT 评估与网表骨架", "path": "docs/TASK_SPEC_Behavioral_Sim.md"},
+    {"id": "spec-dashboard", "group": "过程任务书", "title": "工程看板", "desc": "本网站的建设建议书", "path": "docs/TASK_SPEC_Dashboard_Showcase.md"}
   ],
-
   "resources": [
-    { "group": "核心文档", "title": "设计报告 PDF（v1）", "desc": "系统指标、架构推导与各模块设计说明", "path": "docs/SAR_ADC_Design_Report_v1.pdf", "kind": "pdf" },
-    { "group": "核心文档", "title": "设计报告（Markdown 持续更新版）", "desc": "随设计推进逐步填入仿真与版图数据", "path": "docs/SAR_ADC_Design_Report.md", "kind": "md" },
-    { "group": "核心文档", "title": "接口契约与分工", "desc": "TEAM_PLAN_AND_SPEC：端口、极性、电源域、指标预算与 Gate", "path": "docs/TEAM_PLAN_AND_SPEC.md", "kind": "md" },
-    { "group": "核心文档", "title": "加固版 Spectre 网表蓝图", "desc": "sar_adc_8b_template.scs：核对子电路端口顺序", "path": "netlist/sar_adc_8b_template.scs", "kind": "netlist" },
-    { "group": "核心文档", "title": "Verilog-A 顶层闭环上手套件", "desc": "netlist/veriloga/README.md：4 个理想 .va 模型、测试台与混合替换指南", "path": "netlist/veriloga/README.md", "kind": "md" },
-    { "group": "核心文档", "title": "联调前审查意见与验证脚本", "desc": "2026-12-16 跨角色与本地工艺核验（MIM / 共模 / 寄生 / 面积口径）", "path": "docs/reviews/2026-12-16/SAR_ADC_联调审查.md", "kind": "md" },
-    { "group": "核心文档", "title": "行为级指标汇总 JSON", "desc": "sim/outputs/metrics_summary.json（run_behavioral_sim.py 生成）", "path": "sim/outputs/metrics_summary.json", "kind": "data" },
-    { "group": "核心文档", "title": "Cadence CSV 评估脚本", "desc": "eval_cadence_csv.py：前仿 / 后仿码值 → SNDR / ENOB", "path": "sim/eval_cadence_csv.py", "kind": "code" },
-
-    { "group": "参考文献", "title": "C.-C. Liu et al., JSSC 2010", "desc": "A 10-bit 50-MS/s SAR ADC with a monotonic capacitor switching procedure", "url": "https://doi.org/10.1109/JSSC.2010.2042254", "kind": "paper", "doi": "10.1109/JSSC.2010.2042254" },
-    { "group": "参考文献", "title": "B. Razavi, SSC Magazine 2015", "desc": "The Bootstrapped Switch [A Circuit for All Seasons]", "url": "https://doi.org/10.1109/MSSC.2015.2449714", "kind": "paper", "doi": "10.1109/MSSC.2015.2449714" },
-    { "group": "参考文献", "title": "B. Razavi, SSC Magazine 2015", "desc": "The StrongARM Latch [A Circuit for All Seasons]", "url": "https://doi.org/10.1109/MSSC.2015.2418155", "kind": "paper", "doi": "10.1109/MSSC.2015.2418155" },
-    { "group": "参考文献", "title": "H.-C. Hong & G.-M. Lee, JSSC 2007", "desc": "A 65-fJ/Conversion-Step 0.9-V 200-kS/s Rail-to-Rail 8-bit Successive Approximation ADC", "url": "https://doi.org/10.1109/JSSC.2007.905237", "kind": "paper", "doi": "10.1109/JSSC.2007.905237" }
+    {"group": "核心文档", "title": "课程实验报告 PDF", "desc": "全晶体管前仿、采样与时序、静态筛查和风险说明", "path": "docs/SAR_ADC_Course_PreSim.pdf", "kind": "pdf"},
+    {"group": "核心文档", "title": "ABC 整机前仿版本", "desc": "三方共用输入、校验与复算", "path": "netlist/top/README.md", "kind": "md"},
+    {"group": "核心文档", "title": "晶体管级顶层", "desc": "实际接线与子电路端口", "path": "netlist/top/sar_adc_8b.scs", "kind": "netlist"},
+    {"group": "核心文档", "title": "设计报告 PDF（v1）", "desc": "系统指标、架构推导与各模块设计说明", "path": "docs/SAR_ADC_Design_Report_v1.pdf", "kind": "pdf"},
+    {"group": "核心文档", "title": "设计过程记录", "desc": "保留旧方案和历史扩展资料", "path": "docs/SAR_ADC_Design_Report.md", "kind": "md"},
+    {"group": "核心文档", "title": "接口契约与分工", "desc": "TEAM_PLAN_AND_SPEC：端口、极性、电源域、指标预算与 Gate", "path": "docs/TEAM_PLAN_AND_SPEC.md", "kind": "md"},
+    {"group": "核心文档", "title": "早期架构蓝图", "desc": "旧接口模板，仅供历史对照", "path": "netlist/sar_adc_8b_template.scs", "kind": "netlist"},
+    {"group": "核心文档", "title": "Verilog-A 顶层闭环上手套件", "desc": "netlist/veriloga/README.md：4 个理想 .va 模型、测试台与混合替换指南", "path": "netlist/veriloga/README.md", "kind": "md"},
+    {"group": "核心文档", "title": "联调前审查意见与验证脚本", "desc": "2026-12-16 跨角色与本地工艺核验（MIM / 共模 / 寄生 / 面积口径）", "path": "docs/reviews/2026-12-16/SAR_ADC_联调审查.md", "kind": "md"},
+    {
+      "group": "核心文档",
+      "title": "行为级指标汇总 JSON",
+      "desc": "sim/outputs/metrics_summary.json（run_behavioral_sim.py 生成）",
+      "path": "sim/outputs/metrics_summary.json",
+      "kind": "data"
+    },
+    {"group": "核心文档", "title": "Cadence CSV 评估脚本", "desc": "eval_cadence_csv.py：前仿 / 后仿码值 → SNDR / ENOB", "path": "sim/eval_cadence_csv.py", "kind": "code"},
+    {
+      "group": "参考文献",
+      "title": "C.-C. Liu et al., JSSC 2010",
+      "desc": "A 10-bit 50-MS/s SAR ADC with a monotonic capacitor switching procedure",
+      "url": "https://doi.org/10.1109/JSSC.2010.2042254",
+      "kind": "paper",
+      "doi": "10.1109/JSSC.2010.2042254"
+    },
+    {
+      "group": "参考文献",
+      "title": "B. Razavi, SSC Magazine 2015",
+      "desc": "The Bootstrapped Switch [A Circuit for All Seasons]",
+      "url": "https://doi.org/10.1109/MSSC.2015.2449714",
+      "kind": "paper",
+      "doi": "10.1109/MSSC.2015.2449714"
+    },
+    {
+      "group": "参考文献",
+      "title": "B. Razavi, SSC Magazine 2015",
+      "desc": "The StrongARM Latch [A Circuit for All Seasons]",
+      "url": "https://doi.org/10.1109/MSSC.2015.2418155",
+      "kind": "paper",
+      "doi": "10.1109/MSSC.2015.2418155"
+    },
+    {
+      "group": "参考文献",
+      "title": "H.-C. Hong & G.-M. Lee, JSSC 2007",
+      "desc": "A 65-fJ/Conversion-Step 0.9-V 200-kS/s Rail-to-Rail 8-bit Successive Approximation ADC",
+      "url": "https://doi.org/10.1109/JSSC.2007.905237",
+      "kind": "paper",
+      "doi": "10.1109/JSSC.2007.905237"
+    }
   ]
 }

@@ -72,8 +72,33 @@ def fft(codes, case):
     return {k: result[k] for k in ("ENOB", "SNDR_dB", "SFDR_dB")}
 
 
+def static_check():
+    directory = ROOT / "docs/assets/role_c/ac_followup"
+    ref = json.loads((directory / "metrics.json").read_text(encoding="utf-8"))
+    for file, key in (("a.scs", "candidate_sha256"), ("h2b.scs", "h2b_sha256"),
+                      ("role_c_export.scs", "source_c_sha256")):
+        require(ref[key] == BASE["files"][file]["sha256"], "static test version: " + file)
+    ramp = table(directory / "ramp.csv")
+    limits = table(directory / "transitions.csv")
+    for co in BASE["cases"]:
+        rows = [r for r in ramp if r["corner"] == co]
+        codes = [int(r["code"]) for r in rows]
+        require(len(rows) == 544 and codes == sorted(codes) and set(codes) == set(range(256))
+                and all(r["from_sr"] == r["code"] and not int(r["faults"]) for r in rows),
+                co + " segmented sweep")
+        boundaries = [r for r in limits if r["corner"] == co]
+        require([int(r["k"]) for r in boundaries] == list(range(1, 256)), co + " transitions")
+        for name in ("DNL", "INL"):
+            keys = (name + "_lo", name + "_hi")
+            outer = max(abs(float(r[k])) for r in boundaries for k in keys if r[k])
+            require(math.isclose(outer, ref["static"][co][name]["worst_bound"], abs_tol=1e-7),
+                    co + " " + name)
+    print("PASS  ABC source hashes, 3 x 544 static codes and conditional DNL/INL bounds")
+
+
 def verify():
     sources()
+    static_check()
     manifest = json.loads((EVIDENCE / "oa_manifest.json").read_text(encoding="utf-8"))
     for name, expected in manifest["sha256"].items():
         data = (ROOT / manifest["library"] / name).read_bytes()
@@ -126,6 +151,8 @@ def verify():
         power = sum(ref["power_uW"].values())
         measured.update(total_uW=power, walden_pJ=power*1e6/BASE["fs_Hz"]/2**measured["ENOB"],
                         min_slack_ps=min(float(r["slack_ps"]) for r in rows),
+                        D7_min_slack_ps=min(float(r["slack_ps"]) for r in rows[::8]),
+                        D0_min_slack_ps=min(float(r["slack_ps"]) for r in rows[7::8]),
                         pre_sign_diff=different["pre"], eval_sign_diff=different["eval"],
                         held_code_diff=held_diff, word_mismatch=0, frames=len(frames), beats=len(rows))
         require(overlap == ref["eval_and_held_frames"], co + " event intersection")

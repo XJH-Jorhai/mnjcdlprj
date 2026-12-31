@@ -1,123 +1,184 @@
 % !TeX program = xelatex
 \documentclass[UTF8,a4paper,zihao=-4,fontset=fandol]{ctexart}
 \usepackage{sysu-report}
-
-% 填写区：这些字段会自动出现在首页。
+\usepackage{tikz,fancyhdr}
+\usetikzlibrary{arrows.meta}
+\geometry{left=18mm,right=18mm,top=16mm,bottom=19mm,footskip=10mm}
+\definecolor{ink}{HTML}{163849}
+\definecolor{jade}{HTML}{006B65}
+\definecolor{muted}{HTML}{475D6B}
+\hypersetup{pdftitle={8 位 10 MS/s 全差分 SAR ADC 设计与前仿},pdfauthor={混合信号集成电路课程设计小组}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{.3pt}
+\fancyfoot[L]{\small\color{muted}中山大学\quad 混合信号集成电路\quad / \quad SAR ADC 前仿}
+\fancyfoot[R]{\small\color{jade}\thepage}
+\renewcommand{\arraystretch}{1.16}
+\linespread{1.21}
+\setlength{\parskip}{3bp}
+\captionsetup{skip=4pt,labelfont={bf,color=jade}}
+\setlength{\intextsep}{8pt}
+\newcommand{\tagline}[1]{\noindent{\small\color{jade}\bfseries #1}\par}
+\newcommand{\figplot}[3]{\begin{center}\includegraphics[width=#1\linewidth]{#2}\captionof{figure}{#3}\end{center}}
+\newcommand{\uW}{\ensuremath{\mathrm{\mu W}}}
+\newcommand{\um}{\ensuremath{\mathrm{\mu m}}}
+% 个人信息由组员在最终递交的副本中填写。
 \newcommand{\department}{集成电路学院}
 \newcommand{\studentid}{}
-\newcommand{\majorname}{XXXXXXXX}
-\newcommand{\studentname}{张三}
-\newcommand{\experimenttitle}{XXX}
+\newcommand{\majorname}{}
+\newcommand{\studentname}{}
+\newcommand{\experimenttitle}{8 位 10 MS/s 全差分 SAR ADC 设计与前仿}
 
 \begin{document}
+\color{ink}
 \reportheader
-
-\section*{实验分工}
 \begin{center}
-  \begin{tabular}{|p{29mm}|p{34mm}|p{65mm}|}
-    \hline
-    \textbf{学号} & \textbf{姓名} & \textbf{实验分工}\\ \hline
-    XXXXXXXX & XXXXXXXX & XXXXXXXX\\ \hline
-    & & \\ \hline
-    & & \\ \hline
-  \end{tabular}
+{\zihao{3}\bfseries\color{jade}\experimenttitle\par}
+{\small TSMC 180 nm CMOS\quad / \quad 1.8 V\quad / \quad 顶板采样与单调开关}
 \end{center}
 
-\section*{实验题目：\experimenttitle}
-\section{实验目的}
-\begin{enumerate}
-  \item 分析理解 SAR ADC 结构及原理。
-  \item 基于 SMIC 0.18\,\(\mu\mathrm{m}\) CMOS 工艺，设计、仿真和优化
-        12\,bit xx\,MS/s SAR ADC。
-\end{enumerate}
+\tagline{实验分工}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllp{94mm}@{}}
+\toprule
+角色 & \makebox[23mm]{学号} & \makebox[21mm]{姓名} & 实验内容 \\
+\midrule
+A & & & 自举开关、差分电容阵列及采样误差分析 \\
+B & & & 动态比较器、SR 锁存、整机长记录与斜坡仿真 \\
+C & & & 同步逻辑、底板驱动、联合时序核验与指标复算 \\
+\bottomrule
+\end{tabular*}
 
-\section{实验仪器及软件}
-1. CentOS 系统；2. Cadence；3. Matlab
+\section{实验目的与方法}
+设计一款每帧用十个时钟周期完成八位转换的全差分逐次逼近型 ADC。重点验证在接近奈奎斯特频率的输入下，采样、底板切换、动态比较与并行读码能否在同一闭环内满足性能和功耗目标。
 
-\section{实验内容、步骤及结果}
-\hint{（此处填写实验内容等。参照实验手册描述每个实验的内容，详细说明具体的实验设计及实验分析，并将实验结果用适当方式展示在相应实验步骤的说明之后）}
+采用 Linux、Cadence Virtuoso IC618、Spectre APS 和 Python / NumPy。电路包括两侧自举开关、实际 MIM 阵列、比较器、锁存器、同步逻辑和两组驱动，共 1,219 个 BSIM4 器件。输入、PRE、时钟、复位、电源和参考由测试台提供。
 
-\subsection{动态比较器设计及仿真}
-\experimentpart{实验内容}
-1. 用 XX 结构搭建一个图~\ref{fig:comparator} 所示动态比较器……
-
-\begin{figure}[htbp]
-  \centering
-  % 放入原理图后取消下一行的注释，并删除占位的 \vspace 行。
-  % \includegraphics[width=.68\linewidth]{assets/comparator.pdf}
-  \vspace{1\baselineskip}
-  \caption{电路图}\label{fig:comparator}
-\end{figure}
-
-\experimentpart{实验步骤}
-1. 电路结构设计
-
-\smallskip
-\hint{（此处进行简单的电路结构设计说明（结构优缺点等），展示电路搭建结果）}
-
-\medskip
-2. 具体实验步骤，包含晶体管尺寸取值考虑、性能优化等
-
-\medskip
-\hint{（在实验步骤的展示部分，需注意说明具体的实验设计方法与实验设置，包含输入信号设置、晶体管尺寸取值优化等）}
-
-\experimentpart{实验结果}
-\hint{（用文字、图、表等形式详细描述实验结果，包括延时、失调电压等，同时说明该结果的相应实验条件（负载情况等）；进行必要的性能对比，参数扫描等）}
-
-\experimentpart{实验分析}
-\hint{（可结合理论课程内容，对于实验结果及实验现象进行分析，此处也可补充实验中出现的特殊实验现象及分析、对于实验设计的调整等体现个人思考的部分）}
-
-\subsection{XXXXX}
-
-\subsection{SAR ADC 整体设计及仿真结果}
-
-\hint{＊实验报告中对于图、表、公式的排版要求}
-
-1. 表格格式：三线表。整个实验报告内的表需连续编号，表格标题位于表格上方。
-
-\begin{table}[htbp]
-  \centering
-  \caption{三极管 \(V\) 的 \(\beta\) 值计算\textcolor{red}{（本模板中的表均为示例，同学们可自行设计表格，例如添加行和列）}}
-  \label{tab:beta}
-  \zihao{5}
-  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccccccc@{}}
-    \toprule
-    \(V_{\mathrm{CC}}\) & \(U_{\mathrm B}\)(V) & \(U_{\mathrm C}\)(V)
-      & \(R_{\mathrm C}\)(k\(\Omega\)) & \(R_{\mathrm b}\)(k\(\Omega\))
-      & \(I_{\mathrm B}\)(mA) & \(I_{\mathrm C}\)(mA) & \(\beta\)\\
-    \midrule
-    \examplevalue{例：12.15} & \examplevalue{1.587} & \examplevalue{9.605}
-      & \examplevalue{5.09} & \examplevalue{139.4} & \examplevalue{0.00965}
-      & \examplevalue{0.499} & \examplevalue{51.71}\\
-    & & & & & & & \\
-    & & & & & & & \\
-    & & & & & & & \\
-    \bottomrule
-  \end{tabular*}
-\end{table}
-
-2. 图格式：图像清晰、居中，缩放后图中文字与正文大小相近。全篇图片连续编号，图题置于图片下方，使用五号字。
-
-\begin{figure}[htbp]
-  \centering
-  % \includegraphics[width=.68\linewidth]{assets/circuit.pdf}
-  \vspace{1\baselineskip}
-  \caption{电路图}\label{fig:circuit}
-\end{figure}
-
-3. 公式格式：计算步骤需将公式列出，公式居中，编号右对齐，示例如下。
+\section{结构与转换时序}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small,
+ box/.style={rectangle,rounded corners=2pt,draw=jade,fill=jade!5,line width=.7pt,align=center,minimum height=10mm,minimum width=33mm},
+ wire/.style={->,thick,color=ink},back/.style={->,thick,color=jade}]
+\node[box] (a) at (2.8,0) {自举开关与 CDAC\\双侧 $128C_u$};
+\node[box] (b) at (8,0) {H2b 比较器\\SR 锁存器};
+\node[box] (c) at (13.1,0) {同步 SAR\\八位输出寄存器};
+\node[box] (drv) at (8,-1.9) {两组七路反相驱动};
+\draw[wire] (-.15,0) -- node[above]{\scriptsize $V_{\rm in\pm}$} (a);
+\draw[wire] (a) -- node[above]{\scriptsize 顶板} (b);
+\draw[wire] (b) -- node[above]{\scriptsize OUT$\pm$} (c);
+\draw[wire] (c) -- node[above]{\scriptsize D[7:0]} (16.2,0);
+\draw[back] (c.south) |- node[pos=.71,above]{\scriptsize SP / SN} (drv);
+\draw[back] (drv) -| node[pos=.28,above]{\scriptsize 底板电压} (a.south);
+\draw[back] ([xshift=-6mm]c.north) -- (12.5,1) -| node[pos=.29,above]{\scriptsize EVAL} (b.north);
+\draw[back] ([xshift=5mm]c.north) -- (13.6,1.65) -| node[pos=.42,above]{\scriptsize SMP} (a.north);
+\end{tikzpicture}
+\captionof{figure}{全差分闭环及信号方向。绿色箭头表示返回模拟前端的控制与反馈。}
+\end{center}
+输入共模为 0.9 V，差分满量程为 3.6 V 峰峰值。每侧阵列按 $64,32,16,8,4,2,1$ 加权，另一个单位接参考，单调切换方法参考文献 [1]。首拍直接比较，之后只将选中侧的对应底板从参考电压拉低，末拍无需再切电容。
 \begin{equation}
-  r_{\mathrm i}=\frac{U_{\mathrm i}}{U_{\mathrm s}-U_{\mathrm i}}\cdot R
-  \label{eq:input-resistance}
+ T_s=\frac{10}{100\,\mathrm{MHz}}=100\,\mathrm{ns},\qquad
+ V_{\mathrm{LSB}}=\frac{2V_{\mathrm{REF}}}{2^8}=14.0625\,\mathrm{mV}.
+\end{equation}
+$q_0,q_1$ 两拍跟踪，$q_1$ 集中复位底板。$q_2$ 至 $q_9$ 顺序判决 D7 至 D0，在 $q_9$ 转 $q_0$ 的时钟上升沿并行更新。每帧输出保持至下一次更新。
+
+\newpage
+\tagline{模拟前端 \quad / \quad 满码复位与采样跟踪}
+\section{自举开关和差分电容阵列}
+自举电容采用 $22\times22$\,\um$^2$，两只泵电容各为 $12\times12$\,\um$^2$。外部 PRE 预充，SMP 由同步逻辑产生。导通时栅压随输入抬升，有助于减小通道电阻随输入的变化。若栅极先于浮置顶板升高，主开关的瞬态栅源电压仍可能过大。
+
+单位 MIM 的几何尺寸为 $4\times4$\,\um$^2$。电荷斜坡测得 TT、27\,°C 时 $C_u=35.592$\,fF，单侧约 4.56\,pF。SS、85\,°C 高容角下 $C_u=40.861$\,fF，单侧约 5.23\,pF。对前一拍七路全低的分支，同时拉回参考会通过阵列耦合抬高顶板。我们用输出序列 255、0、0、255 覆盖正负满码及翻转，分别检验底板恢复和输入跟踪。
+
+\begin{center}\small
+\captionof{table}{SS 高容角满码复位。原驱动和 M20 的最高位 NMOS / PMOS 分别为 8/16 和 6/20\,\um。}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+前端与驱动 & 顶板峰值 / V & 七路恢复 / ns & SMP 下降沿差分误差 / mV & D7 前误差 / mV\\
+\midrule
+初版与原驱动 & 3.337 & 2 帧未达 & 18.626 & 5.347\\
+优化与原驱动 & 3.113 & 6.848 & 0.232 & 1.045\\
+优化与 M20 & 3.176 & 6.385 & 0.213 & 0.993\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\figplot{.89}{../docs/assets/role_c/ac_followup/reset.png}{同一高容角下的开关开启与集中复位。表中各列取对应窗口的最坏值。}
+
+以 $q_1$ 的时钟上升沿为零点，七路均持续高于 1.793 V 记为恢复。优化后，保护管、上拉管、主开关宽度分别为 0.6、4、12\,\um，沟道长均为 0.18\,\um。M20 把七路恢复提前 0.463 ns，但两版单端跟踪进入并保持在 1 mV 内的最小时间余量均约为 162 ps。结合峰值与动态结果，后续采用优化开关及原驱动。
+
+\newpage
+\tagline{比较器与数字接口 \quad / \quad 逐拍核验}
+\section{比较、锁存与数字捕获}
+单调切换使理想共模随判决下降，八次比较约覆盖 0.9 V 到 7.03 mV。H2b 采用 PMOS 输入对，输入管宽 24\,\um，长 0.18\,\um。两只指长 3.5\,\um 的 MOM 电容交叉耦合至输入。两路反相器与交叉 NAND 锁存器配合，在比较器复位期间保留前次判决。SS 复位态下，用正反斜坡差分抵消背景电流，单端等效增量电容在 0.9 V 和 6.558 mV 共模处分别为 31.62、33.76 fF。整机直接接入 H2b。
+
+比较时钟由 $\mathrm{EVAL}=\overline{\mathrm{SMP}+\mathrm{CLK}}$ 产生，未插入额外延时。D7 至 D1 在上升沿捕获互补信号，D0 直接采 OUTP。以实际 EVAL 上升沿为时间原点，同时等待核心再生和所需 SR 输出越过 10\% 或 90\% 有效电平，再扣除接收端保守建立预算。
+\begin{equation}
+ t_{\rm slack}=t_{\mathrm{CLK}\uparrow}-t_{\mathrm{EVAL}\uparrow}
+       -\max(t_{\rm core},t_{\rm SR,valid})-t_{\rm setup}.
 \end{equation}
 
-\clearpage
-\section{实验总结}
-\hint{（包括但不限于：简述实验内容、小结实验收获、不当操作可作为未来实验的注意事项等）}
+\begin{center}\small
+\captionof{table}{同一组闭环正弦记录的接收端核验。预算按 D7 至 D1 / D0 排列。}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+工况 & 判决拍数 & 预算 / ps & D7 余量 / ns & D0 余量 / ns & SR 重组错字\\
+\midrule
+TT 27\,°C & 2,048 & 200 / 225 & 3.806 & 3.911 & 0\\
+SS 85\,°C & 2,048 & 250 / 300 & 3.423 & 3.555 & 0\\
+FF 27\,°C & 512 & 150 / 200 & 4.110 & 4.081 & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\figplot{.97}{../docs/assets/role_b/gate2/capture.png}{左图为每位最小捕获余量，右图统计 EVAL 上升沿输入符号与最终锁存值不同的次数。}
 
-\section{参考文献}
-% 需要文献时取消下面三行的注释。正文中使用 \cite{manual} 引用。
-% \begin{reportreferences}
-%   \bibitem{manual} 作者. 实验手册名称. 出版单位，年份.
-% \end{reportreferences}
+\textbf{数字捕获与模拟判决要分别检查。} 576 帧的 4,608 次判决均满足时序，按位重组结果与八位输出一致。TT 和 SS 长记录中，在时钟下降沿前 300 ps 取样，输入差分符号与最终 SR 值分别有 57、45 次不同。改在实际 EVAL 上升沿取样后降为 46、31 次。两个观察时刻之间，顶板仍可能变化。
+
+用 D7 前顶板差分理想量化得到保持参考码。长记录中，有 6 帧同时出现 EVAL 符号差异和输出偏离保持参考一码，分成三对反极性输入。这些事件未显示数字错拍，也不足以单独判定模拟误差的来源。
+
+\newpage
+\tagline{整机性能 \quad / \quad 相干采样}
+\section{动态性能与功耗}
+使用同一组晶体管网表，固定 $V_{\mathrm{DD}}=V_{\mathrm{REF}}=1.8$ V，典型 MIM，输入共模 0.9 V，差分峰值 $0.99V_{\mathrm{REF}}$。两端正弦相差 $180^\circ$。预热两帧后，每帧在 $0.99T_s$ 处以 0.9 V 门限读码。选择互质的 $M,N$，令 $f_{\rm in}=Mf_s/N$。去均值后采用矩形窗单边 FFT，将谐波计入失真功率。
+\begin{equation}
+ {\rm SNDR}=10\log_{10}\frac{P_M}{\sum_{k\ne 0,M}P_k},\quad
+ {\rm SFDR}=10\log_{10}\frac{P_M}{\max_{k\ne 0,M}P_k},\quad
+ {\rm ENOB}=\frac{{\rm SNDR}-1.76}{6.02}.
+\end{equation}
+\figplot{.95}{../docs/assets/role_b/gate2/spectrum.png}{长记录频谱。$N=256$，$M=117$，输入 4.5703125 MHz，纵轴为每个频点相对满幅的功率。}
+\begin{center}\small
+\captionof{table}{整机正弦前仿与课程设计目标。功耗单位为 \uW，FoM 单位为 pJ/step。}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+工况 & $N/M$ & SNDR / dB & SFDR / dB & ENOB / bit & 功耗 & FoM\\
+\midrule
+设计目标 & & $\ge 47.5$ & $\ge 55$ & $\ge 7.6$ & $<1200$ & $<0.6$\\
+TT 27\,°C & 256/117 & 50.08 & 62.17 & 8.027 & 419.92 & 0.161\\
+SS 85\,°C & 256/117 & 50.80 & 61.90 & 8.145 & 416.24 & 0.147\\
+FF 27\,°C & 64/29 & 50.40 & 59.06 & 8.080 & 436.70 & 0.161\\
+\bottomrule
+\end{tabular*}
+\end{center}
+对 AVDD、DVDD、VREF 按整帧积分。TT 三支路平均功耗为 141.38、165.26、113.28\,\uW。用 $\mathrm{FoM}=P/(f_s 2^{\rm ENOB})$ 计算每转换步能量，未计入外部信号源和参考缓冲器。
+
+FF 使用 4.53125 MHz 短记录。为分离频点和工艺角的影响，另取三个工艺角同为 64/29 的数据，TT、SS、FF 的 SNDR 分别为 51.28、50.15、50.40 dB。有限个相干采样点的量化误差与相位相关，折算值略高于 8 bit 仍对应 256 种输出码。
+
+\newpage
+\tagline{静态特性 \quad / \quad 结果适用范围}
+\section{码宽和线性度}
+TT 的 512 点斜坡覆盖 256 码，无回退。另在三个工艺角各扫 544 个阶梯电平，由跳变两侧电压夹定阈值 $T_k$。用首末跳变拟合码宽 $q=(T_{255}-T_1)/254$，仅对内部码计算 DNL。
+\begin{equation}
+ \mathrm{DNL}_k=\frac{T_{k+1}-T_k}{q}-1,\qquad
+ \mathrm{INL}_k=\frac{T_k-T_1}{q}-(k-1).
+\end{equation}
+\figplot{.72}{../docs/assets/role_c/ac_followup/linearity.png}{三工艺角分段阶梯与跳变区间。上下边界由实测输入夹定，保留了离散步长的不确定度。}
+
+三个工艺角均覆盖全部码。假定响应单调且可重复，计入增益不确定度后，最大绝对 DNL 上界均为 0.434 LSB。TT、SS、FF 的最大绝对 INL 上界分别为 0.431、0.272、0.431 LSB。结果满足 0.5 和 1 LSB 的筛查目标，测点间的窄回退仍可能漏检。
+
+\section{实验总结}
+优化开关配合原驱动、H2b 和直接 EVAL 时序，各工艺角动态指标、功耗和数字捕获均达标。以下因素限制了确定性前仿结果的适用范围。
+\begin{enumerate}
+\item SS 高容角下，满码复位的顶板峰值为 3.113 V。另一开启时段的主开关 $|V_{\rm GS}|$ 峰值为 2.583 V。1.98 V 仅作观察阈值，未验证脉冲寿命。
+\item 参考支路串入 1 和 10 $\Omega$ 时瞬时压降分别为 5.15 和 48.47 mV。真实参考源、PRE 发生器及互连寄生尚未计入。额外低温测试出现模型警告，未纳入主表。
+\item SS 码 182 的末拍共模约 12.2 mV，判决前差分约 $-28$\,\(\mu\mathrm V\)。确定性锁存成功仍需结合失调和噪声理解，未进行整机统计良率或芯片实测。
+\end{enumerate}
+\tagline{参考文献与数据}
+{\small\noindent [1] C.-C. Liu, S.-J. Chang, G.-Y. Huang and Y.-Z. Lin, “A 10-bit 50-MS/s SAR ADC with a monotonic capacitor switching procedure,” \textit{IEEE J. Solid-State Circuits}, 45(4), 731--740, 2010.\par
+\noindent 本组 Spectre 前仿记录与复算方法见 \texttt{netlist/top/README.md}。}
 \end{document}
