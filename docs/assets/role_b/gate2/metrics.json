@@ -1,0 +1,122 @@
+{
+  "baseline": "ABC-R06P4W12-H2b-stock-direct",
+  "archive_sha256": "db920e571e626816fad3220337d4d6eb8d4023e18d3f435d09906db4a02153c6",
+  "simulator": "Spectre 18.1.0.077 APS",
+  "source": "Role B Gate 2 / extended. Archived simulation outputs, rectangular FFT recomputed from codes. Power is the sum of VA, VD and VR only.",
+  "cases": {
+    "tt": {
+      "record": "extended/tt_long_R06P4W12",
+      "spectre_exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "notices": 5,
+      "bsim4": 1219,
+      "frames": 256,
+      "beats": 2048,
+      "word_mismatch": 0,
+      "timing_faults": 0,
+      "min_slack_ps": 3805.61365332,
+      "D7_min_slack_ps": 3805.61365332,
+      "D0_min_slack_ps": 3911.01678227,
+      "pre_sign_diff": 57,
+      "eval_sign_diff": 46,
+      "held_code_diff": 135,
+      "eval_and_held_frames": [
+        5,
+        133
+      ],
+      "power_uW": {
+        "VD:p": 165.25758609608476,
+        "VR:p": 113.28269991181426,
+        "VA:p": 141.38449799315865
+      },
+      "total_uW": 419.9247840010577,
+      "power_window_s": [
+        1.99e-07,
+        2.5798999999999998e-05
+      ],
+      "SNDR_dB": 50.08415580438199,
+      "SFDR_dB": 62.16814154252831,
+      "ENOB": 8.027268406043522,
+      "walden_pJ": 0.1609618422553034
+    },
+    "ss": {
+      "record": "extended/ss_long_R06P4W12",
+      "spectre_exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "notices": 4,
+      "bsim4": 1219,
+      "frames": 256,
+      "beats": 2048,
+      "word_mismatch": 0,
+      "timing_faults": 0,
+      "min_slack_ps": 3423.47989326,
+      "D7_min_slack_ps": 3423.47989326,
+      "D0_min_slack_ps": 3554.98036796,
+      "pre_sign_diff": 45,
+      "eval_sign_diff": 31,
+      "held_code_diff": 151,
+      "eval_and_held_frames": [
+        27,
+        76,
+        155,
+        204
+      ],
+      "power_uW": {
+        "VD:p": 162.78027663771664,
+        "VR:p": 112.96283636609435,
+        "VA:p": 140.49941576336707
+      },
+      "total_uW": 416.2425287671781,
+      "power_window_s": [
+        1.99e-07,
+        2.5798999999999998e-05
+      ],
+      "SNDR_dB": 50.795136470485566,
+      "SFDR_dB": 61.90226704716853,
+      "ENOB": 8.145371506725178,
+      "walden_pJ": 0.14700946665430847
+    },
+    "ff": {
+      "record": "extended/ff_fft_R06P4W12_stock",
+      "spectre_exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "notices": 5,
+      "bsim4": 1219,
+      "frames": 64,
+      "beats": 512,
+      "word_mismatch": 0,
+      "timing_faults": 0,
+      "min_slack_ps": 4070.10339198,
+      "D7_min_slack_ps": 4109.77624397,
+      "D0_min_slack_ps": 4080.55203984,
+      "pre_sign_diff": 9,
+      "eval_sign_diff": 7,
+      "held_code_diff": 33,
+      "eval_and_held_frames": [],
+      "power_uW": {
+        "VD:p": 175.74207815716827,
+        "VR:p": 114.1491261626722,
+        "VA:p": 146.8118189035839
+      },
+      "total_uW": 436.7030232234244,
+      "power_window_s": [
+        1.99e-07,
+        6.599e-06
+      ],
+      "SNDR_dB": 50.40344672820997,
+      "SFDR_dB": 59.06032640487715,
+      "ENOB": 8.080306765483385,
+      "walden_pJ": 0.1613509355563796
+    }
+  },
+  "tt_ramp": {
+    "record": "extended/tt_ramp_R06P4W12",
+    "frames": 512,
+    "unique_codes": 256,
+    "reversals": 0,
+    "usage": "Coverage and monotonicity screen only"
+  }
+}

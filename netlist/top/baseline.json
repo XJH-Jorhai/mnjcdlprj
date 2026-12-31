@@ -1,0 +1,45 @@
+{
+  "name": "ABC-R06P4W12-H2b-stock-direct",
+  "fs_Hz": 10000000,
+  "supply_V": 1.8,
+  "mim": "tt",
+  "driver": "stock",
+  "eval_delay_ps": 0,
+  "files": {
+    "a.scs": {
+      "path": "netlist/veriloga/a_candidates/role_a_r06p4w12.scs",
+      "sha256": "9d8ca2d591b7d341dad1c324af5dfb2c2004253aa3b7f363673e689b33fe149c"
+    },
+    "h2b.scs": {
+      "path": "netlist/role_b/oa_subckts_20261227.scs",
+      "sha256": "7c85fdc637ab1fa5260730fa2b387b9b77dfd10e9916f7dd3c6d4b0a6b5ab01b"
+    },
+    "role_c_export.scs": {
+      "path": "netlist/veriloga/role_c_export.scs",
+      "sha256": "c74273c67e878ad1f461170d0e1ba430610a8afc57052a61d29effad7fd4be51"
+    }
+  },
+  "cases": {
+    "tt": {
+      "n": 256,
+      "m": 117,
+      "temperature_C": 27,
+      "fin_Hz": 4570312.5,
+      "bench_normalized_sha256": "85064f83c9ded653d5e413b0dc7e5ecfaf654d47c7a6c3f9308b23f8446f566f"
+    },
+    "ss": {
+      "n": 256,
+      "m": 117,
+      "temperature_C": 85,
+      "fin_Hz": 4570312.5,
+      "bench_normalized_sha256": "c249843842a2655806ed6b31f357c2153c027260db10d4deec2487b64f9f5e00"
+    },
+    "ff": {
+      "n": 64,
+      "m": 29,
+      "temperature_C": 27,
+      "fin_Hz": 4531250.0,
+      "bench_normalized_sha256": "2a46da467dd4471c3685ca7a8db8b7909b1c8202cd8c42dddeeae46c5c78cf1e"
+    }
+  }
+}
