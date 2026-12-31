@@ -19,15 +19,17 @@ Xcmp (agnd avdd eval outn outp vtop_n vtop_p) strong_arm_comp_buf
 
 ## 在 Virtuoso 中打开
 
-在本地工程中把 `lib_comp_b_h2b` 映射到 [cadence/lib_comp_b_h2b](../../cadence/lib_comp_b_h2b)，沿用本地工艺库、`basic` 和 `analogLib` 映射。不要将候选库改名为 `lib_comp_b`。
+W2 的入口是 [lib_comp_b/strong_arm_comp_buf](../../cadence/lib_comp_b/strong_arm_comp_buf)。在本地工程中分别映射 `lib_comp_b`、`lib_logic_c` 和已有的 `lib_comp_b_h2b`，保留本地工艺库、`basic` 和 `analogLib`。旧 H2b 目录与新库分别保留，不要相互覆盖。检查实例绑定时，SR 选 `lib_comp_b/sr_latch_nand_buf`，反相器和与非门来自 `lib_logic_c`。
 
-| Cell | 视图 | 用途 |
-|---|---|---|
-| `strong_arm_core_p` | schematic、symbol | 比较器核心 |
-| `strong_arm_comp_buf` | schematic、symbol | 联调入口 |
-| `tb_strong_arm_comp_buf` | schematic | B 的独立测试台 |
+| Cell | 视图 |
+|---|---|
+| `strong_arm_core_p`、`strong_arm_comp_buf`、`sr_latch_nand_buf` | schematic、symbol |
+| `strong_arm_comp`、`sr_latch_nor`（早期对照） | schematic、symbol |
+| `tb_inv`、`tb_strong_arm_core_p`、`tb_strong_arm_comp`、`tb_strong_arm_comp_buf` | schematic |
 
-**OA 依赖**　顶层还引用 `lib_comp_b/sr_latch_nand_buf`。原包未附该基线库的 schematic 和 symbol，完整 OA 层次联调需由 B 补齐。当前可以先用上面的纯网表。
+**2026-12-31 补包** 已补齐旧入口缺少的 SR 两个视图。归档校验 10/10 通过。保留 44 个原生文件，跳过相同的 README，剔除 69 个 ADE 状态文件和 14 个缩略图。[清单](../../docs/assets/role_b/gate2/oa_manifest.json)记录原件和逐文件 SHA-256。器件所需的工艺库逻辑引用保留在 OA 内，不分发模型或本机路径。
+
+W2 导出经续行拼接、空白归一、门名加前缀和按实例排序后，5 个子电路与仓库闭环版相同。包内实际闭环文件与本目录网表逐字节一致。这里验证的是交付文件及导出网表，未在 Virtuoso 中重开或重新生成网表。整机仿真统一从 [ABC 顶层](../top/README.md)进入。
 
 ## 交接记录
 
