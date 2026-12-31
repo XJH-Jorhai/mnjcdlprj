@@ -102,8 +102,6 @@ def verify():
     manifest = json.loads((EVIDENCE / "oa_manifest.json").read_text(encoding="utf-8"))
     for name, expected in manifest["sha256"].items():
         data = (ROOT / manifest["library"] / name).read_bytes()
-        if name.endswith((".tag", ".oalib")):
-            data = data.replace(b"\r\n", b"\n")
         require(digest(data) == expected, "changed OA file: " + name)
     archive = json.loads((EVIDENCE / "metrics.json").read_text(encoding="utf-8"))
     require(archive["archive_sha256"] == manifest["archive_sha256"] and
