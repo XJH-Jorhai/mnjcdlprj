@@ -7,8 +7,8 @@
 | 角色 | 交付内容 | 主要复核项 |
 |---|---|---|
 | A | R06P4W12 与双侧 128 单位 MIM | 采样误差、满码复位与开启端间电压 |
-| B | H2b 和 NAND SR，W2 OA，整机长记录 | 比较器输入极性、小差分、TT / SS 频谱及斜坡 |
-| C | 同步 SAR、两组原驱动与联合验证 | 捕获、参考敏感性、静态边界与报告汇总 |
+| B | H2b 和 NAND SR、W2 OA、整机前仿收尾 | 确认最终绑定，复核[六帧](assets/role_c/ABC_TIMING_HANDOVER.md)、三工艺角频谱与静态线性度 |
+| C | 同步 SAR、两组原驱动、时序交接与课程报告 | 已复核归档，暂停重复仿真，按 B 的最终结果汇总报告 |
 | 全组 | 核对专业、学号、姓名与实验分工 | 将署名补在递交副本中，公开版留空 |
 
 ## 二、整机连接
@@ -28,13 +28,13 @@
 | `vtop_p`, `vtop_n` | A $\rightarrow$ B | 模拟电压（敏感高阻节点） | CDAC 顶极板，接比较器差分正/负输入 |
 | `clk` | 外部 $\rightarrow$ C | $100\text{ MHz}$ 方波（$0/1.8\text{ V}$） | 主时钟（周期 $10\text{ ns}$，50% 占空比） |
 | `rst` | 外部 $\rightarrow$ C | 高电平有效（Active High） | 异步复位，仅在仿真初始释放一次 |
-| `smp` | C $\rightarrow$ A | 高电平采样（`q0, q1` 拍为 `1`） | 持续 $20\text{ ns}$；`1 → 0` 下降沿为精确采样时刻 |
-| `eval` | C $\rightarrow$ B | `eval = (~smp) & (~clk)` | `eval=0` 复位预充（$5\text{ ns}$）；`eval=1` 比较判决（$5\text{ ns}$） |
+| `smp` | C $\rightarrow$ A | 高电平采样（`q0, q1` 拍为 `1`） | 由 C 的 `Xtrack` 驱动，标称 20 ns。下降沿发出关断指令，实际关断有传播延迟 |
+| `eval` | C $\rightarrow$ B | `eval = (~smp) & (~clk)` | 直连 H2b。`q2` 至 `q9` 在 `clk` 低相判决，上升沿捕获。D0 直采 `outp` |
 | `outp`, `outn` | B $\rightarrow$ C | 互补数字电平（$0/1.8\text{ V}$） | `vtop_p > vtop_n` 时 `outp=1, outn=0`；SR 锁存保持至下一拍 |
 | `sp[6:0]`, `sn[6:0]` | C 内部 | `0` 选 `vref`，`1` 选 `vss_dac` | `q1` 与复位信号取或后统一清零 |
 | `bpp[6:0]`, `bpn[6:0]` | C → A | 实际底板电压 | 从 64C 至 1C，另有一单位固定接 `vref` |
 | `pre` | 外部 → A | 0 / 1.8 V | 周期 100 ns，延迟 17 ns，双沿 500 ps，脉宽 75.5 ns |
-| `d[7:0]` | C $\rightarrow$ 外部 | $0/1.8\text{ V}$ 并行输出 | `q9 → q0` 上升沿统一更新并保持整帧（$100\text{ ns}$） |
+| `d[7:0]` | C $\rightarrow$ 外部 | $0/1.8\text{ V}$ 并行输出 | `q9 → q0` 上升沿统一更新，标称保持 100 ns，归档在帧内 99% 处读码 |
 
 ---
 

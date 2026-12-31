@@ -7,7 +7,7 @@
     "course": "混合信号集成电路课程设计 · 晶体管级前仿与实验报告",
     "currentWeek": 2,
     "totalWeeks": 2,
-    "currentStage": "ABC 顶层前仿完成，576 帧数字捕获一致。课程报告待核对署名和递交。",
+    "currentStage": "ABC 归档的 576 帧数字捕获一致。B 负责整机前仿收尾，C 已交接六帧，暂停重复仿真并汇总报告。",
     "lastUpdated": "2027-01-01",
     "repoUrl": "https://github.com/XJH-Jorhai/mnjcdlprj",
     "defaultBranch": "main",
@@ -81,7 +81,7 @@
       "short": "前仿",
       "label": "全晶体管前仿",
       "sub": "TT 27 °C · 256 点 · 4.5703125 MHz",
-      "status": "done",
+      "status": "running",
       "sndr": 50.08415580438199,
       "sfdr": 62.16814154252831,
       "enob": 8.027268406043522,
@@ -89,7 +89,7 @@
       "inl": null,
       "power_uW": 419.9247840010577,
       "fom_pJ": null,
-      "note": "TT 动态值取 B 的 256 点记录。三角分段阶梯的 |DNL| / |INL| 条件上界为 0.434 / 0.431 LSB，未作密集码密度测试。",
+      "note": "TT 动态值取 B 的 256 点归档。B 待确认最终配置和静态结果。三角分段阶梯的 |DNL| / |INL| 条件上界为 0.434 / 0.431 LSB，未作密集码密度测试。",
       "fs_Hz": 10000000
     }
   ],
@@ -103,8 +103,8 @@
     {"signal": "vtop_p, vtop_n", "from": "A", "to": "B", "level": "模拟电压（敏感高阻节点）", "timing": "CDAC 顶极板，接比较器差分正 / 负输入"},
     {"signal": "clk", "from": "外部", "to": "C", "level": "100 MHz 方波（0 / 1.8 V）", "timing": "主时钟，周期 10 ns，50% 占空比"},
     {"signal": "rst", "from": "外部", "to": "C", "level": "高电平有效", "timing": "异步复位，仅在仿真初始释放一次"},
-    {"signal": "smp", "from": "C", "to": "A", "level": "高电平采样（q0、q1 拍为 1）", "timing": "持续 20 ns；1 → 0 下降沿为精确采样时刻"},
-    {"signal": "eval", "from": "C", "to": "B", "level": "eval = (~smp) & (~clk)", "timing": "eval=0 复位预充（5 ns）；eval=1 比较判决（5 ns）"},
+    {"signal": "smp", "from": "C", "to": "A", "level": "高电平采样（q0、q1 拍为 1）", "timing": "C 的 Xtrack 驱动，标称 20 ns。下降沿发出关断指令，实际关断有传播延迟"},
+    {"signal": "eval", "from": "C", "to": "B", "level": "eval = (~smp) & (~clk)", "timing": "直连 H2b。q2 至 q9 在 clk 低相判决，上升沿捕获。D0 直采 outp"},
     {"signal": "outp, outn", "from": "B", "to": "C", "level": "互补数字电平（0 / 1.8 V）", "timing": "vtop_p > vtop_n 时 outp=1、outn=0；SR 锁存保持至下一拍"},
     {
       "signal": "sp[6:0], sn[6:0]",
@@ -113,8 +113,8 @@
       "level": "C 内部控制。0 接 vref，1 接 vss_dac",
       "timing": "sp6/sn6 控制 64C … sp0/sn0 控制 1C；cdac_rst = q1 | rst 在 q1 拍统一清零"
     },
-    {"signal": "d[7:0]", "from": "C", "to": "外部", "level": "0 / 1.8 V 并行输出", "timing": "q9 → q0 上升沿统一更新并保持整帧（100 ns）"},
-    {"signal": "pre", "level": "0 / 1.8 V", "timing": "外部预充，周期 100 ns，延迟 17 ns，脉宽 75.5 ns", "to": "A", "from": "外部"},
+    {"signal": "d[7:0]", "from": "C", "to": "外部", "level": "0 / 1.8 V 并行输出", "timing": "q9 → q0 上升沿统一更新，标称保持 100 ns，归档在帧内 99% 处读码"},
+    {"signal": "pre", "level": "0 / 1.8 V", "timing": "外部预充，周期 100 ns，延迟 17 ns，双沿 500 ps，脉宽 75.5 ns", "to": "A", "from": "外部"},
     {"signal": "bpp[6:0], bpn[6:0]", "level": "vref / vss_dac", "timing": "每侧 64、32、16、8、4、2、1 单位 MIM 的底板", "to": "A", "from": "C"}
   ],
   "modules": [
@@ -134,7 +134,7 @@
       "ports": [
         {"name": "vip, vin", "dir": "in", "desc": "差分模拟输入，0 ~ 1.8 V，Vcm = 0.9 V"},
         {"name": "pre", "dir": "in", "desc": "测试台提供的预充信号"},
-        {"name": "smp", "dir": "in", "desc": "高电平采样（来自 C），1 → 0 下降沿为采样时刻"},
+        {"name": "smp", "dir": "in", "desc": "来自 C，高电平跟踪，下降沿启动关断"},
         {"name": "bpp[6:0], bpn[6:0]", "dir": "in", "desc": "来自 C 的实际底板电压"},
         {"name": "vtop_p, vtop_n", "dir": "out", "desc": "CDAC 顶极板，送比较器差分输入（高阻敏感节点）"},
         {"name": "vref", "dir": "supply", "desc": "每侧固定一个单位接参考"},
@@ -196,7 +196,7 @@
         {"name": "outp, outn", "dir": "in", "desc": "比较器判决结果（来自 B）"},
         {"name": "smp", "dir": "out", "desc": "q0、q1 拍为 1（20 ns 采样窗），寄存输出防毛刺"},
         {"name": "eval", "dir": "out", "desc": "eval = (~smp) & (~clk)"},
-        {"name": "d[7:0]", "dir": "out", "desc": "q9 → q0 上升沿统一更新，标称保持一帧，严格交点保持窗待复验"},
+        {"name": "d[7:0]", "dir": "out", "desc": "q9 → q0 上升沿更新，标称保持一帧。整机 576 帧读码与 SR 一致"},
         {"name": "dvdd, dgnd", "dir": "supply", "desc": "数字域"},
         {"name": "bpp[6:0], bpn[6:0]", "dir": "out", "desc": "两侧反相驱动器输出"},
         {"name": "vref, vss_dac", "dir": "supply", "desc": "独立底板参考域"}
@@ -256,14 +256,14 @@
       "week": 2,
       "days": "",
       "title": "Gate 2 · 整机前仿与报告",
-      "criteria": "按统一网表复核前仿。报告列明性能、测试边界和风险，补齐署名后递交。",
+      "criteria": "B 确认最终网表与整机前仿结论。C 汇总性能、测试边界和风险，全组补齐署名后递交。",
       "status": "active",
       "signedDate": null,
       "tag": "",
       "tasks": {
         "role_a": [{"text": "复核满码复位与开关端间电压", "done": true}],
-        "role_b": [{"text": "长记录和斜坡前仿交接", "done": true}],
-        "role_c": [{"text": "复算频谱、静态区间及逐拍时序", "done": true}, {"text": "生成课程报告 PDF", "done": true}, {"text": "全组核对姓名、学号和专业，递交课程报告", "done": false}]
+        "role_b": [{"text": "长记录和斜坡前仿交接", "done": true}, {"text": "核定顶层绑定，复核六帧、三工艺角结果及 DNL/INL，完成整机前仿", "done": false}],
+        "role_c": [{"text": "复算频谱、静态区间及逐拍时序，交接六帧", "done": true}, {"text": "生成课程报告 PDF 初稿", "done": true}, {"text": "根据 B 的收尾结论定稿", "done": false}, {"text": "全组核对姓名、学号和专业，递交课程报告", "done": false}]
       }
     }
   ],
@@ -483,6 +483,7 @@
   ],
   "documents": [
     {"id": "baseline", "group": "核心文档", "title": "ABC 前仿版本与复算", "desc": "核对三方网表、端口、工况和性能边界", "path": "netlist/top/README.md"},
+    {"id": "abc-timing", "group": "核心文档", "title": "C → B 整机时序与六帧定位", "desc": "对照实际边沿、标记位、末位和下一帧 D7", "path": "docs/assets/role_c/ABC_TIMING_HANDOVER.md"},
     {"id": "report", "group": "核心文档", "title": "设计过程记录", "desc": "保留旧方案和历史工作，递交以课程报告为准。", "path": "docs/SAR_ADC_Design_Report.md"},
     {"id": "team-plan", "group": "核心文档", "title": "分工方案与接口契约", "desc": "三人分工、接口宪法、子模块指标与 Gate", "path": "docs/TEAM_PLAN_AND_SPEC.md"},
     {"id": "readme", "group": "核心文档", "title": "仓库说明与协作流程", "desc": "目录导航、分支与签核、命名红线", "path": "README.md"},
