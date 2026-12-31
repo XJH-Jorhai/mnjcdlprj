@@ -8,12 +8,14 @@
 
 | 角色 | 联调输入 | 核对重点 |
 |---|---|---|
-| A | [R06P4W12 自举开关和 MIM 阵列](netlist/veriloga/a_candidates/role_a_r06p4w12.scs) | 每侧 128 单位，优化开关为独立网表。保留原 OA。 |
+| A | [R06P4W12 自举开关和 MIM 阵列](netlist/veriloga/a_candidates/role_a_r06p4w12.scs) | 每侧 128 单位。联调用 R06P4W12 独立网表，未回写 OA。`netlist/role_a/` 中的 W6 版本保留作对照。 |
 | B | [H2b 和 NAND 型 SR](netlist/role_b/) | W2 的 [OA 库](cadence/lib_comp_b/) 已补齐 SR。联调用加前缀的闭环网表。 |
 | C | [同步 SAR 与两组底板驱动](netlist/veriloga/role_c_export.scs) | 最高位 8/16 µm，eval 直连。 |
-| 整机 | [顶层封装](netlist/top/sar_adc_8b.scs) · [Spectre 测试台](netlist/top/bench.scs) | 使用 [版本清单](netlist/top/baseline.json) 核对子电路和测试条件。外部提供 PRE、时钟、输入与理想供电。 |
+| 整机 | [顶层封装](netlist/top/sar_adc_8b.scs) · [Spectre 测试台](netlist/top/bench.scs) | 用[版本清单](netlist/top/baseline.json)核对子电路和测试条件。外部提供 PRE、时钟、输入与理想供电。SMP 和 eval 来自 C。 |
 
 在仓库根目录运行 `python netlist/top/run.py --check`。该命令离线复核已归档的三组整机前仿与 TT 斜坡，无需工艺模型。TT 和 SS 各 256 点，FF 64 点，合计 576 帧数字捕获一致。前仿数据见 [复算结果](docs/assets/role_b/gate2/metrics.json) 和 [复位与三角静态区间](docs/assets/role_c/ac_followup/README.md)。满码过冲、器件应力和小差分判决的适用范围见课程报告。
+
+B 负责整机前仿收尾。C 已交接[六帧时序核对与波形定位](docs/assets/role_c/ABC_TIMING_HANDOVER.md)，暂停重复仿真，按最终结果汇总报告。
 
 ## 本地快速上手
 
@@ -30,7 +32,9 @@ python sim/run_behavioral_sim.py
 python sim/eval_cadence_csv.py codes.csv --fs 10000000 --count 1024 --fin-bin 293
 ```
 
-在 Cadence 工作站加载 IC618 环境，从仓库根目录执行 `cp cds.lib.template cds.lib`。在本地 `cds.lib` 中取消 `DEFINE tsmc18rf` 行的注释，将占位符替换为本人获授权的工艺库目录。工艺库逻辑名全员统一保持 `tsmc18rf`，不得改名，否则其他成员打开你的库时找不到关联的工艺库。确认机房默认库配置可由 `SOFTINCLUDE` 读取，再从该目录启动 Virtuoso，在 Library Manager 核对工艺库和四个团队库。首次建库时按机房流程关联对应工艺库。
+**整机复现**请从 [Spectre 顶层](netlist/top/README.md) 进入。仓库中的 `cadence/lib_fe_a/` 和 `cadence/lib_top/` 目前只有说明文件，无法直接打开 R06P4W12 或整机的 OA 原理图。若另用本地 Virtuoso 顶层，请核对实际导出的三份网表和 config 绑定。
+
+**浏览 B、C 的 OA 原理图**时，在 IC618 环境中检查本地 `cds.lib`。首次配置且文件不存在时，可从 `cds.lib.template` 复制。保留本机原有设置，按授权目录映射工艺库 `tsmc18rf`，确认默认库可用。按 [B 的 W2 绑定说明](netlist/role_b/README.md) 核对 `lib_comp_b` 和 `lib_logic_c`。如需对照旧库，另行映射 `lib_comp_b_h2b`。在 Library Manager 中打开 `lib_comp_b/strong_arm_comp_buf` 和 `lib_logic_c/sar_logic_8b_sync`。
 
 ## 协作与文件范围
 

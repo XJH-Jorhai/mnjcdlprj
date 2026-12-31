@@ -125,11 +125,11 @@
       "name": "自举开关 + 8-bit CDAC",
       "nameEn": "Bootstrapped Switch + CDAC",
       "owner": "角色 A",
-      "lib": "cadence/lib_fe_a",
+      "lib": "netlist/veriloga/a_candidates",
       "branch": "main",
       "assetsDir": "docs/assets/role_a",
       "status": "integrated",
-      "summary": "R06P4W12 独立网表，双侧 128 单位 MIM。开关保护管、上拉管、主开关宽度为 0.6 / 4 / 12 µm。",
+      "summary": "当前使用 role_a_r06p4w12.scs，每侧 128 单位 MIM。保护管、上拉管、主开关宽度为 0.6 / 4 / 12 µm。该版本未回写 OA。",
       "subckts": ["bootstrap_sw_a (vin vout pre smp VDD agnd)", "cdac_array_diff (vtop_p vtop_n bpp6 bpp5 bpp4 bpp3 bpp2 bpp1 bpp0 bpn6 bpn5 bpn4 bpn3 bpn2 bpn1 bpn0 vref)"],
       "ports": [
         {"name": "vip, vin", "dir": "in", "desc": "差分模拟输入，0 ~ 1.8 V，Vcm = 0.9 V"},
@@ -217,7 +217,7 @@
       "branch": "main",
       "assetsDir": "docs/assets/role_b",
       "status": "integrated",
-      "summary": "R06P4W12 + H2b + 原驱动与直接 eval。课程交付止于前仿和报告。",
+      "summary": "R06P4W12 + H2b + 原驱动与直接 eval。仓库提供 Spectre 顶层和测试台，未提供整机 OA 视图。课程交付止于前仿和报告。",
       "subckts": ["sar_adc_8b (vip vin pre clk rst d7 d6 d5 d4 d3 d2 d1 d0 avdd agnd dvdd dgnd vref vss_dac)"],
       "ports": [
         {"name": "vip, vin", "dir": "in", "desc": "差分模拟输入"},
